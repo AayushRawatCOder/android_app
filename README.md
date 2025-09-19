@@ -2,7 +2,7 @@
 
 A React Native gaming application built with enterprise-level architecture and TypeScript support.
 
-## Table of Contents
+## Table of Contents Below
 
 - [Project Overview](#project-overview)
 - [Tech Stack](#tech-stack)
