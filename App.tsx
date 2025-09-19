@@ -1,9 +1,10 @@
-// App.tsx - Updated with all new auth screens
+// App.tsx - Complete integration with all wallet, support, and profile screens
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { StatusBar, Platform } from 'react-native';
 
-// Auth Screens - Updated with all new screens
+// Auth Screens
 import LandingScreen from './src/screens/auth/LandingScreen';
 import LoginScreen from './src/screens/auth/LoginScreen';
 import SignupScreen from './src/screens/auth/SignupScreen';
@@ -17,57 +18,208 @@ import SuccessScreen from './src/screens/auth/SuccessScreen';
 // Main Tab Navigator
 import MainTabNavigator from './src/navigation/MainTabNavigator';
 
-// Modal/Stack Screens
+// Original Wallet Screens
 import AddFundsScreen from './src/screens/wallet/AddFundsScreen';
 import WithdrawScreen from './src/screens/wallet/WithdrawScreen';
-import GameDetailsScreen from './src/screens/games/GameDetailsScreen';
+import PaymentSuccessScreen from './src/screens/wallet/PaymentSuccessScreen';
+
+// Withdrawal Flow Screens
+import WithdrawPolicyScreen from './src/screens/wallet/WithdrawPolicyScreen';
+import WithdrawFundMainScreen from './src/screens/wallet/WithdrawFundMainScreen';
+import WithdrawalSuccessScreen from './src/screens/wallet/WithdrawalSuccessScreen';
+import WithdrawalSuccessModal from './src/screens/wallet/WithdrawalSuccessModal';
+import WithdrawalClosedModal from './src/screens/wallet/WithdrawalClosedModal';
+
+// Payment Status Modals
+import PaymentFailedScreen from './src/screens/wallet/PaymentFailedScreen';
+import PaymentProcessingScreen from './src/screens/wallet/PaymentProcessingScreen';
+
+// Bank Management Screens
+import AddBankScreen from './src/screens/wallet/AddBankScreen';
+import EnhancedAddBankScreen from './src/screens/wallet/EnhancedAddBankScreen';
+import BankAddedSuccessScreen from './src/screens/wallet/BankAddedSuccessScreen';
+import SelectBankAccountScreen from './src/screens/wallet/SelectBankAccountScreen';
+import NoBankAddedScreen from './src/screens/wallet/NoBankAddedScreen';
+
+// History Screens
+import BankDetailsHistoryScreen from './src/screens/wallet/BankDetailsHistoryScreen';
+import EmptyBankHistoryScreen from './src/screens/wallet/EmptyBankHistoryScreen';
+import DepositHistoryScreen from './src/screens/wallet/DepositHistoryScreen';
+import EmptyDepositHistoryScreen from './src/screens/wallet/EmptyDepositHistoryScreen';
+import WithdrawalHistoryScreen from './src/screens/wallet/WithdrawalHistoryScreen';
+import EmptyWithdrawalHistoryScreen from './src/screens/wallet/EmptyWithdrawalHistoryScreen';
+
+// Help & Support Screens
+import HelpSupportScreen from './src/screens/support/HelpSupportScreen';
+import HelpTypeSelectionModal from './src/screens/support/HelpTypeSelectionModal';
+import CallSupportScreen from './src/screens/support/CallSupportScreen';
+import CallingScreen from './src/screens/support/CallingScreen';
+import ChatSupportScreen from './src/screens/support/ChatSupportScreen';
+import VoiceRecordingChatScreen from './src/screens/support/VoiceRecordingChatScreen';
+import ChatAttachmentScreen from './src/screens/support/ChatAttachmentScreen';
+
+// Profile Screens
+import ProfileScreen from './src/screens/profile/ProfileScreen';
+import AboutScreen from './src/screens/profile/AboutScreen';
+import EnhancedOffersScreen from './src/screens/profile/EnhancedOffersScreen';
+import FeedbackScreen from './src/screens/profile/FeedbackScreen';
+import GameRateScreen from './src/screens/profile/GameRateScreen';
+import NotificationsScreen from './src/screens/profile/NotificationsScreen';
+import OffersScreen from './src/screens/profile/OffersScreen';
+import ReferEarnScreen from './src/screens/profile/ReferEarnScreen';
+import SetReminderScreen from './src/screens/profile/SetReminderScreen';
 import SettingsScreen from './src/screens/profile/SettingsScreen';
+import SidebarMenuScreen from './src/screens/profile/SidebarMenuScreen';
+import TermsConditionsScreen from './src/screens/profile/TermsConditionsScreen';
+import VIPRewardsScreen from './src/screens/profile/VIPRewardsScreen';
+
+// Other Screens
+import GameDetailsScreen from './src/screens/games/GameDetailsScreen';
 
 const Stack = createStackNavigator();
 
 const App: React.FC = () => {
   return (
-    <NavigationContainer>
-      <Stack.Navigator
-        initialRouteName="Landing"
-        screenOptions={{
-          headerShown: false,
-          cardStyle: { backgroundColor: '#FFFFFF' }
-        }}
-      >
-        {/* Authentication Flow - Complete Sequence */}
-        <Stack.Screen name="Landing" component={LandingScreen} />
-        <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="SignUp" component={SignupScreen} />
-        <Stack.Screen name="OTP" component={OTPScreen} />
-        <Stack.Screen name="PersonalDetails" component={PersonalDetailsScreen} />
-        <Stack.Screen name="SetMPIN" component={SetMPINScreen} />
-        <Stack.Screen name="LoginWithMPIN" component={LoginWithMPINScreen} />
-        <Stack.Screen name="ChangeMPIN" component={ChangeMPINScreen} />
-        <Stack.Screen
-          name="Success"
-          component={SuccessScreen}
-          options={{ gestureEnabled: false }}
-        />
+    <>
+      <StatusBar
+        backgroundColor="transparent"
+        barStyle="dark-content"
+        translucent={true}
+      />
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="Landing"
+          screenOptions={{
+            headerShown: false,
+            cardStyle: { backgroundColor: '#FFFFFF' }
+          }}
+        >
+          {/* Authentication Flow */}
+          <Stack.Screen name="Landing" component={LandingScreen} />
+          <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="SignUp" component={SignupScreen} />
+          <Stack.Screen name="OTP" component={OTPScreen} />
+          <Stack.Screen name="PersonalDetails" component={PersonalDetailsScreen} />
+          <Stack.Screen name="SetMPIN" component={SetMPINScreen} />
+          <Stack.Screen name="LoginWithMPIN" component={LoginWithMPINScreen} />
+          <Stack.Screen name="ChangeMPIN" component={ChangeMPINScreen} />
+          <Stack.Screen
+            name="Success"
+            component={SuccessScreen}
+            options={{ gestureEnabled: false }}
+          />
 
-        {/* Main App with Bottom Tabs */}
-        <Stack.Screen name="MainTabs" component={MainTabNavigator} />
+          {/* Main App with Bottom Tabs */}
+          <Stack.Screen name="MainTabs" component={MainTabNavigator} />
 
-        {/* Modal/Stack Screens (accessible from any tab) */}
-        <Stack.Screen
-          name="AddFunds"
-          component={AddFundsScreen}
-          options={{ presentation: 'modal' }}
-        />
-        <Stack.Screen
-          name="Withdraw"
-          component={WithdrawScreen}
-          options={{ presentation: 'modal' }}
-        />
-        <Stack.Screen name="GameDetails" component={GameDetailsScreen} />
-        <Stack.Screen name="Settings" component={SettingsScreen} />
-      </Stack.Navigator>
-    </NavigationContainer>
+          {/* Original Wallet Screens */}
+          <Stack.Screen
+            name="AddFunds"
+            component={AddFundsScreen}
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen
+            name="Withdraw"
+            component={WithdrawScreen}
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen
+            name="PaymentSuccess"
+            component={PaymentSuccessScreen}
+            options={{ presentation: 'modal' }}
+          />
+
+          {/* Withdrawal Flow Screens */}
+          <Stack.Screen name="WithdrawPolicy" component={WithdrawPolicyScreen} />
+          <Stack.Screen name="WithdrawFundMain" component={WithdrawFundMainScreen} />
+          <Stack.Screen name="WithdrawalSuccess" component={WithdrawalSuccessScreen} />
+          <Stack.Screen
+            name="WithdrawalSuccessModal"
+            component={WithdrawalSuccessModal}
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen
+            name="WithdrawalClosedModal"
+            component={WithdrawalClosedModal}
+            options={{ presentation: 'modal' }}
+          />
+
+          {/* Payment Status Modals */}
+          <Stack.Screen
+            name="PaymentFailed"
+            component={PaymentFailedScreen}
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen
+            name="PaymentProcessing"
+            component={PaymentProcessingScreen}
+            options={{ presentation: 'modal' }}
+          />
+
+          {/* Bank Management Screens */}
+          <Stack.Screen name="AddBank" component={AddBankScreen} />
+          <Stack.Screen name="EnhancedAddBank" component={EnhancedAddBankScreen} />
+          <Stack.Screen
+            name="BankAddedSuccess"
+            component={BankAddedSuccessScreen}
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen name="SelectBankAccount" component={SelectBankAccountScreen} />
+          <Stack.Screen
+            name="NoBankAdded"
+            component={NoBankAddedScreen}
+            options={{ presentation: 'modal' }}
+          />
+
+          {/* History Screens */}
+          <Stack.Screen name="BankDetailsHistory" component={BankDetailsHistoryScreen} />
+          <Stack.Screen name="EmptyBankHistory" component={EmptyBankHistoryScreen} />
+          <Stack.Screen name="DepositHistory" component={DepositHistoryScreen} />
+          <Stack.Screen name="EmptyDepositHistory" component={EmptyDepositHistoryScreen} />
+          <Stack.Screen name="WithdrawalHistory" component={WithdrawalHistoryScreen} />
+          <Stack.Screen name="EmptyWithdrawalHistory" component={EmptyWithdrawalHistoryScreen} />
+
+          {/* Help & Support Screens */}
+          <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
+          <Stack.Screen
+            name="HelpTypeSelection"
+            component={HelpTypeSelectionModal}
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen name="CallSupport" component={CallSupportScreen} />
+          <Stack.Screen
+            name="CallingScreen"
+            component={CallingScreen}
+            options={{ presentation: 'fullScreenModal' }}
+          />
+          <Stack.Screen name="ChatSupport" component={ChatSupportScreen} />
+          <Stack.Screen
+            name="VoiceRecordingChat"
+            component={VoiceRecordingChatScreen}
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen name="ChatAttachment" component={ChatAttachmentScreen} />
+
+          {/* Profile Screens */}
+          <Stack.Screen name="Profile" component={ProfileScreen} />
+          <Stack.Screen name="AboutScreen" component={AboutScreen} />
+          <Stack.Screen name="EnhancedOffersScreen" component={EnhancedOffersScreen} />
+          <Stack.Screen name="FeedbackScreen" component={FeedbackScreen} />
+          <Stack.Screen name="GameRateScreen" component={GameRateScreen} />
+          <Stack.Screen name="NotificationsScreen" component={NotificationsScreen} />
+          <Stack.Screen name="OffersScreen" component={OffersScreen} />
+          <Stack.Screen name="ReferEarnScreen" component={ReferEarnScreen} />
+          <Stack.Screen name="SetReminderScreen" component={SetReminderScreen} />
+          <Stack.Screen name="SettingsScreen" component={SettingsScreen} />
+          <Stack.Screen name="SidebarMenuScreen" component={SidebarMenuScreen} />
+          <Stack.Screen name="TermsConditionsScreen" component={TermsConditionsScreen} />
+          <Stack.Screen name="VIPRewardsScreen" component={VIPRewardsScreen} />
+
+          {/* Other Screens */}
+          <Stack.Screen name="GameDetails" component={GameDetailsScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </>
   );
 };
 

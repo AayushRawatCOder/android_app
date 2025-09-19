@@ -22,20 +22,96 @@ const ProfileScreen: React.FC<NavigationProps> = ({ navigation }) => {
   };
 
   const menuItems = [
-    { id: 1, title: 'Edit Profile', icon: '👤', action: () => Alert.alert('Coming Soon', 'Edit Profile feature coming soon') },
-    { id: 2, title: 'Bank Details', icon: '🏦', action: () => Alert.alert('Coming Soon', 'Bank Details feature coming soon') },
-    { id: 3, title: 'Transaction History', icon: '💰', action: () => Alert.alert('Coming Soon', 'Transaction History feature coming soon') },
-    { id: 4, title: 'Game Results', icon: '🎯', action: () => Alert.alert('Coming Soon', 'Game Results feature coming soon') },
-    { id: 5, title: 'Referral Program', icon: '👥', action: () => Alert.alert('Coming Soon', 'Referral program will be available soon') },
-    { id: 6, title: 'Help & Support', icon: '❓', action: () => Alert.alert('Coming Soon', 'Help & Support feature coming soon') },
-    { id: 7, title: 'Settings', icon: '⚙️', action: () => navigation.navigate('Settings') },
-    { id: 8, title: 'Terms & Conditions', icon: '📄', action: () => Alert.alert('Coming Soon', 'Terms & Conditions feature coming soon') },
+    {
+      id: 1,
+      title: 'About Screen',
+      icon: '👤',
+      action: () => navigation.navigate('AboutScreen')
+    },
+    {
+      id: 2,
+      title: 'Enhanced Offers',
+      icon: '🎁',
+      action: () => navigation.navigate('EnhancedOffersScreen')
+    },
+    {
+      id: 3,
+      title: 'Feedback',
+      icon: '💬',
+      action: () => navigation.navigate('FeedbackScreen')
+    },
+    {
+      id: 4,
+      title: 'Game Rate',
+      icon: '🎯',
+      action: () => navigation.navigate('GameRateScreen')
+    },
+    {
+      id: 5,
+      title: 'Notifications',
+      icon: '🔔',
+      action: () => navigation.navigate('NotificationsScreen')
+    },
+    {
+      id: 6,
+      title: 'Offers',
+      icon: '🏷️',
+      action: () => navigation.navigate('OffersScreen')
+    },
+    {
+      id: 7,
+      title: 'Refer & Earn',
+      icon: '👥',
+      action: () => navigation.navigate('ReferEarnScreen')
+    },
+    {
+      id: 8,
+      title: 'Set Reminder',
+      icon: '⏰',
+      action: () => navigation.navigate('SetReminderScreen')
+    },
+    {
+      id: 9,
+      title: 'Settings',
+      icon: '⚙️',
+      action: () => navigation.navigate('SettingsScreen')
+    },
+    {
+      id: 10,
+      title: 'Sidebar Menu',
+      icon: '☰',
+      action: () => navigation.navigate('SidebarMenuScreen')
+    },
+    {
+      id: 11,
+      title: 'Terms & Conditions',
+      icon: '📄',
+      action: () => navigation.navigate('TermsConditionsScreen')
+    },
+    {
+      id: 12,
+      title: 'VIP Rewards',
+      icon: '👑',
+      action: () => navigation.navigate('VIPRewardsScreen')
+    },
   ];
 
   const quickActions = [
-    { title: 'Add Funds', action: () => navigation.navigate('AddFunds'), color: '#4CAF50' },
-    { title: 'Withdraw', action: () => navigation.navigate('Withdraw'), color: '#FF9800' },
-    { title: 'History', action: () => Alert.alert('Coming Soon', 'History feature coming soon'), color: '#2196F3' },
+    {
+      title: 'Add Funds',
+      action: () => navigation.navigate('AddFunds'),
+      color: '#4CAF50'
+    },
+    {
+      title: 'Withdraw',
+      action: () => navigation.navigate('Withdraw'),
+      color: '#FF9800'
+    },
+    {
+      title: 'History',
+      action: () => navigation.navigate('DepositHistory'),
+      color: '#2196F3'
+    },
   ];
 
   const handleLogout = () => {
@@ -108,7 +184,7 @@ const ProfileScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
 
         <View style={styles.menuSection}>
-          <Text style={styles.sectionTitle}>Account Settings</Text>
+          <Text style={styles.sectionTitle}>Profile Features</Text>
           {menuItems.map((item, index) => (
             <TouchableOpacity
               key={item.id}

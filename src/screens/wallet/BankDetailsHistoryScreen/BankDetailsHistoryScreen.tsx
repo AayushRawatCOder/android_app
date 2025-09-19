@@ -1,0 +1,184 @@
+// src/screens/wallet/BankDetailsHistoryScreen/BankDetailsHistoryScreen.tsx
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  SafeAreaView,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
+import { styles } from './BankDetailsHistoryScreen.styles';
+import { NavigationProps } from '../../../types';
+
+interface BankHistoryItem {
+  id: string;
+  accountHolderName: string;
+  accountNumber: string;
+  bankName: string;
+  ifscCode: string;
+  dateAdded: string;
+  status: 'active' | 'disabled';
+  isVerified: boolean;
+}
+
+const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 67;
+
+  const bankHistory: BankHistoryItem[] = [
+    {
+      id: '1',
+      accountHolderName: 'Karan singh',
+      accountNumber: '031810099799',
+      bankName: 'INDIA POST PAYMENT BANK',
+      ifscCode: 'IPOS0000001',
+      dateAdded: '19/06/2025 [ 11:18:10 PM ]',
+      status: 'active',
+      isVerified: true
+    },
+    {
+      id: '2',
+      accountHolderName: 'Karan singh',
+      accountNumber: '031810099799',
+      bankName: 'INDIA POST PAYMENT BANK',
+      ifscCode: 'IPOS0000001',
+      dateAdded: '19/06/2025 [ 11:18:10 PM ]',
+      status: 'disabled',
+      isVerified: true
+    }
+  ];
+
+  const handleBack = () => {
+    navigation.goBack();
+  };
+
+  const handlePreviousPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  const handlePageNumber = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+          <Text style={styles.backIcon}>←</Text>
+          <Text style={styles.backText}>BANK DETAILS HISTORY</Text>
+        </TouchableOpacity>
+      </View>
+
+      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        {bankHistory.map((bank) => (
+          <View key={bank.id} style={styles.bankCard}>
+            <View style={[
+              styles.statusBanner,
+              bank.status === 'active' ? styles.activeStatus : styles.disabledStatus
+            ]}>
+              <Text style={styles.statusText}>
+                {bank.status === 'active' ? 'Currently Active' : 'Currently Disable'}
+              </Text>
+            </View>
+
+            <View style={styles.bankInfo}>
+              <Text style={styles.dateText}>{bank.dateAdded}</Text>
+
+              {bank.isVerified && (
+                <View style={styles.verifiedBadge}>
+                  <Text style={styles.verifiedText}>⚠️ VERIFIED</Text>
+                </View>
+              )}
+            </View>
+
+            <View style={styles.bankDetails}>
+              <View style={styles.detailRow}>
+                <Text style={styles.detailLabel}>Account Holder Name</Text>
+                <Text style={styles.detailLabel}>Account Number</Text>
+              </View>
+
+              <View style={styles.detailRow}>
+                <Text style={styles.detailValue}>{bank.accountHolderName}</Text>
+                <Text style={styles.detailValue}>{bank.accountNumber}</Text>
+              </View>
+
+              <View style={styles.detailRow}>
+                <Text style={styles.detailLabel}>Bank Name :</Text>
+                <Text style={styles.detailLabel}>IFSC Code</Text>
+              </View>
+
+              <View style={styles.detailRow}>
+                <Text style={styles.detailValue}>{bank.bankName}</Text>
+                <Text style={styles.detailValue}>{bank.ifscCode}</Text>
+              </View>
+            </View>
+          </View>
+        ))}
+
+        <View style={styles.pagination}>
+          <TouchableOpacity
+            style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
+            onPress={handlePreviousPage}
+            disabled={currentPage === 1}
+          >
+            <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
+              ← Previous
+            </Text>
+          </TouchableOpacity>
+
+          <View style={styles.pageNumbers}>
+            <TouchableOpacity
+              style={[styles.pageButton, currentPage === 1 && styles.activePageButton]}
+              onPress={() => handlePageNumber(1)}
+            >
+              <Text style={[styles.pageText, currentPage === 1 && styles.activePageText]}>1</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.pageButton, currentPage === 2 && styles.activePageButton]}
+              onPress={() => handlePageNumber(2)}
+            >
+              <Text style={[styles.pageText, currentPage === 2 && styles.activePageText]}>2</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.pageButton, currentPage === 3 && styles.activePageButton]}
+              onPress={() => handlePageNumber(3)}
+            >
+              <Text style={[styles.pageText, currentPage === 3 && styles.activePageText]}>3</Text>
+            </TouchableOpacity>
+
+            <Text style={styles.ellipsis}>...</Text>
+
+            <TouchableOpacity
+              style={styles.pageButton}
+              onPress={() => handlePageNumber(totalPages)}
+            >
+              <Text style={styles.pageText}>{totalPages}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <TouchableOpacity
+            style={[styles.paginationButton, currentPage === totalPages && styles.disabledButton]}
+            onPress={handleNextPage}
+            disabled={currentPage === totalPages}
+          >
+            <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
+              Next →
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default BankDetailsHistoryScreen;

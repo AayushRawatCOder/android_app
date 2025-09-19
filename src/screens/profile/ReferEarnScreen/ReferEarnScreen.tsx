@@ -1,0 +1,136 @@
+// src/screens/profile/ReferEarnScreen/ReferEarnScreen.tsx
+import React from 'react';
+import {
+  View,
+  Text,
+  SafeAreaView,
+  ScrollView,
+  TouchableOpacity,
+  Share,
+  Clipboard,
+  Alert,
+} from 'react-native';
+import { styles } from './ReferEarnScreen.styles';
+import { NavigationProps } from '../../../types';
+import Button from '../../../components/common/Button';
+
+const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
+  const referralCode = 'SATTA2024';
+
+  const handleBack = () => {
+    navigation.goBack();
+  };
+
+  const handleCopyCode = () => {
+    Clipboard.setString(referralCode);
+    Alert.alert('Copied!', 'Referral code copied to clipboard');
+  };
+
+  const handleShare = async (platform: string) => {
+    const message = `Join SANA777 with my referral code ${referralCode} and get ₹100 bonus on first deposit! Download now and start earning.`;
+
+    try {
+      await Share.share({
+        message: message,
+        title: 'Join SANA777 and Earn Money!',
+      });
+    } catch (error) {
+      Alert.alert('Error', 'Unable to share at the moment');
+    }
+  };
+
+  const steps = [
+    {
+      number: '1',
+      title: 'Share Your Code',
+      description: 'Send your referral code to friends',
+      color: '#E91E63'
+    },
+    {
+      number: '2',
+      title: 'Friend Joins',
+      description: 'They sign up using your code',
+      color: '#E91E63'
+    },
+    {
+      number: '3',
+      title: 'Earn Rewards',
+      description: 'Get ₹100 when they make first deposit',
+      color: '#E91E63'
+    }
+  ];
+
+  const shareOptions = [
+    { name: 'WhatsApp', icon: '💬', color: '#25D366', platform: 'whatsapp' },
+    { name: 'Telegram', icon: '✈️', color: '#0088CC', platform: 'telegram' },
+    { name: 'Facebook', icon: '📘', color: '#1877F2', platform: 'facebook' },
+    { name: 'More', icon: '📤', color: '#999', platform: 'more' }
+  ];
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+          <Text style={styles.backIcon}>←</Text>
+          <Text style={styles.backText}>REFER & EARN</Text>
+        </TouchableOpacity>
+      </View>
+
+      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        <View style={styles.heroSection}>
+          <View style={styles.giftIcon}>
+            <Text style={styles.giftText}>🎁</Text>
+          </View>
+          <Text style={styles.heroTitle}>Invite Friends & Win Big!</Text>
+          <Text style={styles.heroSubtitle}>
+            Share your referral code and earn rewards for every friend who joins & deposit
+          </Text>
+        </View>
+
+        <View style={styles.referralCodeSection}>
+          <Text style={styles.codeLabel}>Your Referral Code</Text>
+          <View style={styles.codeContainer}>
+            <Text style={styles.codeText}>{referralCode}</Text>
+            <TouchableOpacity style={styles.copyButton} onPress={handleCopyCode}>
+              <Text style={styles.copyIcon}>📄</Text>
+              <Text style={styles.copyText}>Copy</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <View style={styles.stepsSection}>
+          <Text style={styles.stepsTitle}>How it Works</Text>
+          {steps.map((step) => (
+            <View key={step.number} style={styles.stepItem}>
+              <View style={[styles.stepNumber, { backgroundColor: step.color }]}>
+                <Text style={styles.stepNumberText}>{step.number}</Text>
+              </View>
+              <View style={styles.stepContent}>
+                <Text style={styles.stepTitle}>{step.title}</Text>
+                <Text style={styles.stepDescription}>{step.description}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.shareSection}>
+          <Text style={styles.shareTitle}>Share via</Text>
+          <View style={styles.shareOptions}>
+            {shareOptions.map((option) => (
+              <TouchableOpacity
+                key={option.platform}
+                style={[styles.shareButton, { backgroundColor: option.color }]}
+                onPress={() => handleShare(option.platform)}
+              >
+                <Text style={styles.shareIcon}>{option.icon}</Text>
+                <Text style={styles.shareName}>{option.name}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default ReferEarnScreen;

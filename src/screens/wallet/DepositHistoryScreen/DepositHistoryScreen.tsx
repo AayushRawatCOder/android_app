@@ -1,0 +1,217 @@
+// src/screens/wallet/DepositHistoryScreen/DepositHistoryScreen.tsx
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  SafeAreaView,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
+import { styles } from './DepositHistoryScreen.styles';
+import { NavigationProps } from '../../../types';
+
+interface DepositHistoryItem {
+  id: string;
+  orderId: string;
+  amount: number;
+  requestType: string;
+  depositMode: string;
+  status: 'success' | 'failed' | 'processing' | 'pending';
+  dateTime: string;
+}
+
+const DepositHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = 67;
+
+  const depositHistory: DepositHistoryItem[] = [
+    {
+      id: '1',
+      orderId: 'GPOS8R605S9NWGD',
+      amount: 1000.0,
+      requestType: 'Credit',
+      depositMode: 'UPI / Gpay',
+      status: 'success',
+      dateTime: '19/06/2025 [ 11:18:10 PM ]'
+    },
+    {
+      id: '2',
+      orderId: 'GPOS8R605S9NWGD',
+      amount: 1000.0,
+      requestType: 'Credit',
+      depositMode: 'UPI / Gpay',
+      status: 'failed',
+      dateTime: '19/06/2025 [ 11:18:10 PM ]'
+    },
+    {
+      id: '3',
+      orderId: 'GPOS8R605S9NWGD',
+      amount: 1000.0,
+      requestType: 'Credit',
+      depositMode: 'UPI / Gpay',
+      status: 'processing',
+      dateTime: '19/06/2025 [ 11:18:10 PM ]'
+    },
+    {
+      id: '4',
+      orderId: 'GPOS8R605S9NWGD',
+      amount: 1000.0,
+      requestType: 'Credit',
+      depositMode: 'UPI / Gpay',
+      status: 'pending',
+      dateTime: '19/06/2025 [ 11:18:10 PM ]'
+    }
+  ];
+
+  const handleBack = () => {
+    navigation.goBack();
+  };
+
+  const handlePreviousPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  const handlePageNumber = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'success':
+        return '#4CAF50';
+      case 'failed':
+        return '#F44336';
+      case 'processing':
+        return '#FF9800';
+      case 'pending':
+        return '#FF9800';
+      default:
+        return '#999';
+    }
+  };
+
+  const getStatusText = (status: string) => {
+    switch (status) {
+      case 'success':
+        return 'SUCCESS';
+      case 'failed':
+        return 'FAILED';
+      case 'processing':
+        return 'PROCESSING';
+      case 'pending':
+        return 'PENDING';
+      default:
+        return status.toUpperCase();
+    }
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+          <Text style={styles.backIcon}>←</Text>
+          <Text style={styles.backText}>DEPOSIT HISTORY</Text>
+        </TouchableOpacity>
+      </View>
+
+      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        {depositHistory.map((deposit) => (
+          <View key={deposit.id} style={styles.depositCard}>
+            <View style={styles.cardHeader}>
+              <Text style={styles.dateText}>{deposit.dateTime}</Text>
+              <View style={[styles.statusBadge, { backgroundColor: getStatusColor(deposit.status) }]}>
+                <Text style={styles.statusText}>{getStatusText(deposit.status)}</Text>
+              </View>
+            </View>
+
+            <View style={styles.orderInfo}>
+              <View style={styles.orderIcon}>
+                <Text style={styles.orderIconText}>G</Text>
+              </View>
+              <View style={styles.orderDetails}>
+                <Text style={styles.orderIdLabel}>Order ID:</Text>
+                <Text style={styles.orderIdValue}>{deposit.orderId}</Text>
+                <Text style={styles.amountText}>₹ {deposit.amount.toFixed(1)}</Text>
+              </View>
+            </View>
+
+            <View style={styles.transactionDetails}>
+              <View style={styles.detailRow}>
+                <Text style={styles.detailLabel}>Request Type</Text>
+                <Text style={styles.detailLabel}>Deposit Mode</Text>
+              </View>
+              <View style={styles.detailRow}>
+                <Text style={styles.detailValue}>{deposit.requestType}</Text>
+                <Text style={styles.detailValue}>{deposit.depositMode}</Text>
+              </View>
+            </View>
+          </View>
+        ))}
+
+        <View style={styles.pagination}>
+          <TouchableOpacity
+            style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
+            onPress={handlePreviousPage}
+            disabled={currentPage === 1}
+          >
+            <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
+              ← Previous
+            </Text>
+          </TouchableOpacity>
+
+          <View style={styles.pageNumbers}>
+            <TouchableOpacity
+              style={[styles.pageButton, currentPage === 1 && styles.activePageButton]}
+              onPress={() => handlePageNumber(1)}
+            >
+              <Text style={[styles.pageText, currentPage === 1 && styles.activePageText]}>1</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.pageButton, currentPage === 2 && styles.activePageButton]}
+              onPress={() => handlePageNumber(2)}
+            >
+              <Text style={[styles.pageText, currentPage === 2 && styles.activePageText]}>2</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.pageButton, currentPage === 3 && styles.activePageButton]}
+              onPress={() => handlePageNumber(3)}
+            >
+              <Text style={[styles.pageText, currentPage === 3 && styles.activePageText]}>3</Text>
+            </TouchableOpacity>
+
+            <Text style={styles.ellipsis}>...</Text>
+
+            <TouchableOpacity
+              style={styles.pageButton}
+              onPress={() => handlePageNumber(totalPages)}
+            >
+              <Text style={styles.pageText}>{totalPages}</Text>
+            </TouchableOpacity>
+          </View>
+
+          <TouchableOpacity
+            style={[styles.paginationButton, currentPage === totalPages && styles.disabledButton]}
+            onPress={handleNextPage}
+            disabled={currentPage === totalPages}
+          >
+            <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
+              Next →
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default DepositHistoryScreen;

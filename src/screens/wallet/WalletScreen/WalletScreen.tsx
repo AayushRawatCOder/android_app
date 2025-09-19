@@ -1,27 +1,152 @@
-// src/screens/wallet/WalletScreen/WalletScreen.tsx
+// src/screens/wallet/WalletScreen/WalletScreen.tsx - Integrated with all wallet screens
 import React from 'react';
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  SafeAreaView,
+  TouchableOpacity,
+  StatusBar,
+} from 'react-native';
 import { styles } from './WalletScreen.styles';
 import { NavigationProps } from '../../../types';
-import Button from '../../../components/common/Button';
 
 const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
+  const walletOptions = [
+    {
+      id: 'addFunds',
+      title: 'Add Funds',
+      subtitle: 'Add money to your wallet instantly and securely',
+      icon: '💳',
+      backgroundColor: '#E91E63',
+      onPress: () => navigation.navigate('AddFunds'),
+    },
+    {
+      id: 'withdrawFunds',
+      title: 'Withdraw Funds',
+      subtitle: 'Withdraw your balance to your bank account',
+      icon: '💳',
+      backgroundColor: '#E91E63',
+      onPress: () => handleWithdrawFunds(),
+    },
+    {
+      id: 'addBankDetails',
+      title: 'Add Bank Details',
+      subtitle: 'Add your bank account to enable withdrawals',
+      icon: '🏦',
+      backgroundColor: '#E91E63',
+      onPress: () => handleAddBankDetails(),
+    },
+    {
+      id: 'bankDetailsHistory',
+      title: 'Bank Details History',
+      subtitle: 'View and manage your previously added bank accounts',
+      icon: '📋',
+      backgroundColor: '#E91E63',
+      onPress: () => handleBankHistory(),
+    },
+    {
+      id: 'depositHistory',
+      title: 'Deposit History',
+      subtitle: 'Track all your past fund additions in one place',
+      icon: '💰',
+      backgroundColor: '#E91E63',
+      onPress: () => handleDepositHistory(),
+    },
+    {
+      id: 'withdrawHistory',
+      title: 'Withdraw History',
+      subtitle: 'Check the complete record of your withdrawals',
+      icon: '💸',
+      backgroundColor: '#E91E63',
+      onPress: () => handleWithdrawHistory(),
+    },
+  ];
+
+  const handleWithdrawFunds = () => {
+    // Navigate to withdraw policy first
+    navigation.navigate('WithdrawPolicy');
+  };
+
+  const handleAddBankDetails = () => {
+    // Navigate to enhanced add bank screen
+    navigation.navigate('EnhancedAddBank');
+  };
+
+  const handleBankHistory = () => {
+    // Check if there are bank details, show appropriate screen
+    const hasBankHistory = true; // This would come from your app state/API
+
+    if (hasBankHistory) {
+      navigation.navigate('BankDetailsHistory');
+    } else {
+      navigation.navigate('EmptyBankHistory');
+    }
+  };
+
+  const handleDepositHistory = () => {
+    // Check if there are deposits, show appropriate screen
+    const hasDepositHistory = true; // This would come from your app state/API
+
+    if (hasDepositHistory) {
+      navigation.navigate('DepositHistory');
+    } else {
+      navigation.navigate('EmptyDepositHistory');
+    }
+  };
+
+  const handleWithdrawHistory = () => {
+    // Check if there are withdrawals, show appropriate screen
+    const hasWithdrawalHistory = true; // This would come from your app state/API
+
+    if (hasWithdrawalHistory) {
+      navigation.navigate('WithdrawalHistory');
+    } else {
+      navigation.navigate('EmptyWithdrawalHistory');
+    }
+  };
+
+  const renderWalletOption = (option: any) => (
+    <TouchableOpacity
+      key={option.id}
+      style={styles.optionCard}
+      onPress={option.onPress}
+    >
+      <View style={[styles.optionIcon, { backgroundColor: option.backgroundColor }]}>
+        <Text style={styles.optionIconText}>{option.icon}</Text>
+      </View>
+      <View style={styles.optionContent}>
+        <Text style={styles.optionTitle}>{option.title}</Text>
+        <Text style={styles.optionSubtitle}>{option.subtitle}</Text>
+      </View>
+      <View style={styles.arrowContainer}>
+        <Text style={styles.arrowIcon}>›</Text>
+      </View>
+    </TouchableOpacity>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
+      <StatusBar backgroundColor="#E91E63" barStyle="light-content" />
+
+      {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Wallet</Text>
+        <View style={styles.headerLeft}>
+          <View style={styles.headerIcon}>
+            <Text style={styles.headerIconText}>📊</Text>
+          </View>
+          <Text style={styles.headerTitle}>FUND</Text>
+        </View>
+        <View style={styles.balanceContainer}>
+          <Text style={styles.balanceIcon}>₹</Text>
+          <Text style={styles.balanceText}>100.0</Text>
+        </View>
       </View>
 
-      <ScrollView style={styles.content}>
-        <View style={styles.balanceCard}>
-          <Text style={styles.balanceLabel}>Current Balance</Text>
-          <Text style={styles.balanceAmount}>₹ 1,250.00</Text>
-        </View>
-
-        <View style={styles.quickActions}>
-          <Button title="Add Funds" onPress={() => navigation.navigate('AddFunds')} variant="primary" size="medium" />
-          <View style={styles.spacing} />
-          <Button title="Withdraw" onPress={() => navigation.navigate('Withdraw')} variant="outline" size="medium" />
+      {/* Content */}
+      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        <View style={styles.optionsContainer}>
+          {walletOptions.map(renderWalletOption)}
         </View>
       </ScrollView>
     </SafeAreaView>
