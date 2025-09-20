@@ -1,4 +1,4 @@
-// App.tsx - Complete integration with all wallet, support, and profile screens
+// App.tsx - Corrected imports
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
@@ -75,6 +75,10 @@ import VIPRewardsScreen from './src/screens/profile/VIPRewardsScreen';
 
 // Other Screens
 import GameDetailsScreen from './src/screens/games/GameDetailsScreen';
+import BidHistoryScreen from './src/screens/mybids/BidHistoryScreen/BidHistoryScreen';
+
+// CORRECTED: Fix the import path for BidHistoryScreen
+
 
 const Stack = createStackNavigator();
 
@@ -217,6 +221,7 @@ const App: React.FC = () => {
 
           {/* Other Screens */}
           <Stack.Screen name="GameDetails" component={GameDetailsScreen} />
+          <Stack.Screen name="BidHistory" component={BidHistoryScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     </>

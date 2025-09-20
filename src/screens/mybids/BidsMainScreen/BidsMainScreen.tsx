@@ -1,4 +1,4 @@
-// src/screens/history/HistoryScreen/HistoryScreen.tsx - My Bids design
+// src/screens/history/HistoryScreen/BidsMainScreen.tsx - Production Version
 import React, { useState } from 'react';
 import {
   View,
@@ -8,10 +8,10 @@ import {
   TouchableOpacity,
   StatusBar,
 } from 'react-native';
-import { styles } from './HistoryScreen.styles';
+import { styles } from './BidsMainScreen.styles';
 import { NavigationProps } from '../../../types';
 
-const HistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
+const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [activeTab, setActiveTab] = useState('bid');
 
   const bidCategories = [
@@ -21,6 +21,7 @@ const HistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market bids with full details in one place',
       icon: '🏆',
       backgroundColor: '#E91E63',
+      screen: 'BidHistory'
     },
     {
       id: 'starlineHistory',
@@ -28,6 +29,7 @@ const HistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market bids with full details in one place',
       icon: '⭐',
       backgroundColor: '#E91E63',
+      screen: 'StarlineBidHistory'
     },
     {
       id: 'jackpotHistory',
@@ -35,6 +37,7 @@ const HistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market bids with full details in one place',
       icon: '🎰',
       backgroundColor: '#E91E63',
+      screen: 'JackpotBidHistory'
     },
     {
       id: 'digitOneHistory',
@@ -42,6 +45,7 @@ const HistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market bids with full details in one place',
       icon: '🔢',
       backgroundColor: '#E91E63',
+      screen: 'DigitOneBidHistory'
     },
   ];
 
@@ -52,6 +56,7 @@ const HistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market result with full details in one place',
       icon: '🏆',
       backgroundColor: '#E91E63',
+      screen: 'MarketResultHistory'
     },
     {
       id: 'starlineResult',
@@ -59,6 +64,7 @@ const HistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market result with full details in one place',
       icon: '⭐',
       backgroundColor: '#E91E63',
+      screen: 'StarlineResultHistory'
     },
     {
       id: 'jackpotResult',
@@ -66,6 +72,7 @@ const HistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market result with full details in one place',
       icon: '🎰',
       backgroundColor: '#E91E63',
+      screen: 'JackpotResultHistory'
     },
     {
       id: 'digitOneResult',
@@ -73,19 +80,26 @@ const HistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market result with full details in one place',
       icon: '🔢',
       backgroundColor: '#E91E63',
+      screen: 'DigitOneResultHistory'
     },
   ];
 
-  const handleCategoryPress = (categoryId: string) => {
-    // Navigate to specific history detail screen
-    console.log('Pressed category:', categoryId);
+  const handleCategoryPress = (category: any) => {
+    if (!navigation) return;
+
+    if (category.screen === 'BidHistory') {
+      navigation.navigate('BidHistory');
+    } else {
+      // For other categories, you can create similar screens later
+      console.log('Navigate to:', category.screen, '- Coming soon');
+    }
   };
 
   const renderCategoryCard = (category: any) => (
     <TouchableOpacity
       key={category.id}
       style={styles.categoryCard}
-      onPress={() => handleCategoryPress(category.id)}
+      onPress={() => handleCategoryPress(category)}
     >
       <View style={[styles.categoryIcon, { backgroundColor: category.backgroundColor }]}>
         <Text style={styles.categoryIconText}>{category.icon}</Text>
@@ -151,4 +165,4 @@ const HistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   );
 };
 
-export default HistoryScreen;
+export default BidsMainScreen;

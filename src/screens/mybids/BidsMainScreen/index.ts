@@ -1,2 +1,2 @@
 // src/screens/history/HistoryScreen/index.ts
-export { default } from './HistoryScreen';
+export { default } from './BidsMainScreen';

@@ -35,6 +35,15 @@ export const styles = StyleSheet.create({
     marginRight: 15,
     padding: 4,
   },
+  menuButton: {
+    marginRight: 15,
+    padding: 8,
+  },
+  menuIcon: {
+    fontSize: 24,
+    color: '#333',
+    fontWeight: 'bold',
+  },
   dashboardGrid: {
     width: 28,
     height: 28,

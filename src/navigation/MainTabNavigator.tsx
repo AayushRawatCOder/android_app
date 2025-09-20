@@ -64,9 +64,9 @@ const MainTabNavigator = () => {
           ),
         }}
       >
-        {() => (
+        {({ navigation, route }) => (
           <ScreenWithHeader>
-            <HistoryScreen />
+            <HistoryScreen navigation={navigation} route={route} />
           </ScreenWithHeader>
         )}
       </Tab.Screen>

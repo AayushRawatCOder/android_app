@@ -1,4 +1,4 @@
-// src/screens/history/HistoryScreen/HistoryScreen.styles.ts - My Bids design
+// src/screens/history/HistoryScreen/BidsMainScreen.tsx.styles.ts - My Bids design
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({

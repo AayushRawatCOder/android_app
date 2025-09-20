@@ -1,134 +1,167 @@
-// Combined Styles for all screens
 // src/screens/profile/SidebarMenuScreen/SidebarMenuScreen.styles.ts
-import { StyleSheet, Dimensions } from 'react-native';
+import { StyleSheet, Dimensions, Platform } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
 export const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  },
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    width: width * 0.8,
+    backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#FFFFFF',
-    padding: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E0E0E0',
-  },
-  userSection: {
+    backgroundColor: '#E91E63',
+    paddingTop: Platform.OS === 'android' ? 25 : 0,
+    paddingBottom: 15,
+    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 15,
-  },
-  userAvatar: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    backgroundColor: '#4A90E2',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-  },
-  avatarText: {
-    fontSize: 24,
-    color: '#FFFFFF',
-  },
-  userInfo: {
-    flex: 1,
-  },
-  userName: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 2,
-  },
-  userPhone: {
-    fontSize: 14,
-    color: '#666',
-  },
-  closeButton: {
-    padding: 5,
-  },
-  closeIcon: {
-    fontSize: 20,
-    color: '#666',
-  },
-  balanceSection: {
-    flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
   },
-  balanceLabel: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#E91E63',
-  },
-  notificationIcon: {
+  backButton: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  backIcon: {
+    fontSize: 20,
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+  },
+  headerTitle: {
+    fontSize: 18,
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    letterSpacing: 0.5,
+  },
+  placeholder: {
+    width: 40,
+    height: 40,
+  },
+  profileSection: {
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 30,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    marginBottom: 20,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+  },
+  profileImageContainer: {
+    marginBottom: 15,
+    position: 'relative',
+  },
+  profileImage: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     backgroundColor: '#E91E63',
     justifyContent: 'center',
     alignItems: 'center',
+    elevation: 3,
+    shadowColor: '#E91E63',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
   },
-  notificationBell: {
-    fontSize: 18,
+  profileImageText: {
+    fontSize: 28,
     color: '#FFFFFF',
+    fontWeight: 'bold',
   },
-  menuContent: {
-    flex: 1,
-    paddingTop: 10,
+  profileName: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 5,
+    textAlign: 'center',
+  },
+  profilePhone: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+  balanceContainer: {
+    backgroundColor: '#F8F8F8',
+    borderRadius: 12,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+  },
+  balanceLabel: {
+    fontSize: 12,
+    color: '#666',
+    marginBottom: 4,
+  },
+  balanceAmount: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#E91E63',
+  },
+  menuSection: {
+    backgroundColor: '#FFFFFF',
+    marginHorizontal: 16,
+    borderRadius: 12,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    overflow: 'hidden',
   },
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: 20,
-    paddingVertical: 15,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0F0F0',
+  },
+  lastMenuItem: {
+    borderBottomWidth: 0,
+  },
+  menuItemLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
   },
   menuIcon: {
     fontSize: 20,
-    width: 30,
     marginRight: 15,
-    color: '#4A90E2',
+    width: 25,
+    textAlign: 'center',
   },
   menuText: {
     fontSize: 16,
     color: '#333',
+    fontWeight: '500',
     flex: 1,
   },
-  darkModeSection: {
-    flexDirection: 'row',
+  menuArrow: {
+    fontSize: 20,
+    color: '#999',
+    fontWeight: 'bold',
+  },
+  versionContainer: {
     alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-    borderTopWidth: 1,
-    borderTopColor: '#E0E0E0',
-    marginTop: 10,
+    paddingVertical: 30,
+    marginTop: 20,
   },
-  toggle: {
-    width: 50,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: '#E0E0E0',
-    justifyContent: 'center',
-    marginLeft: 'auto',
-  },
-  toggleActive: {
-    backgroundColor: '#E91E63',
-  },
-  toggleThumb: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: '#FFFFFF',
-    marginLeft: 2,
-  },
-  toggleThumbActive: {
-    marginLeft: 24,
+  versionText: {
+    fontSize: 14,
+    color: '#999',
+    fontWeight: '500',
   },
 });

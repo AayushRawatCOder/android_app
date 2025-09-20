@@ -12,11 +12,13 @@ import { styles } from './AppHeader.styles';
 interface AppHeaderProps {
   balance?: number;
   navigation?: any;
+  showMenuButton?: boolean;
 }
 
 const AppHeader: React.FC<AppHeaderProps> = ({
   balance = 100,
   navigation,
+  showMenuButton = false,
 }) => {
   const handleProfilePress = () => {
     if (navigation) {
@@ -30,6 +32,12 @@ const AppHeader: React.FC<AppHeaderProps> = ({
     }
   };
 
+  const handleMenuPress = () => {
+    if (navigation) {
+      navigation.navigate('SidebarMenuScreen');
+    }
+  };
+
   return (
     <View style={styles.container}>
       {/* Status Bar Spacer */}
@@ -37,16 +45,22 @@ const AppHeader: React.FC<AppHeaderProps> = ({
 
       {/* Header Content */}
       <View style={styles.headerContent}>
-        {/* Left Side - Dashboard Icon + SANA777 Logo */}
+        {/* Left Side - Dashboard Icon or Menu Button + SANA777 Logo */}
         <View style={styles.leftSection}>
-          <TouchableOpacity style={styles.dashboardButton} onPress={handleProfilePress}>
-            <View style={styles.dashboardGrid}>
-              <View style={[styles.gridSquare, { backgroundColor: '#E91E63' }]} />
-              <View style={[styles.gridSquare, { backgroundColor: '#666' }]} />
-              <View style={[styles.gridSquare, { backgroundColor: '#666' }]} />
-              <View style={[styles.gridSquare, { backgroundColor: '#E91E63' }]} />
-            </View>
-          </TouchableOpacity>
+          {showMenuButton ? (
+            <TouchableOpacity style={styles.menuButton} onPress={handleMenuPress}>
+              <Text style={styles.menuIcon}>☰</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity style={styles.dashboardButton} onPress={handleProfilePress}>
+              <View style={styles.dashboardGrid}>
+                <View style={[styles.gridSquare, { backgroundColor: '#E91E63' }]} />
+                <View style={[styles.gridSquare, { backgroundColor: '#666' }]} />
+                <View style={[styles.gridSquare, { backgroundColor: '#666' }]} />
+                <View style={[styles.gridSquare, { backgroundColor: '#E91E63' }]} />
+              </View>
+            </TouchableOpacity>
+          )}
 
           <Text style={styles.logoText}>
             <Text style={styles.sanaText}>SANA</Text>
