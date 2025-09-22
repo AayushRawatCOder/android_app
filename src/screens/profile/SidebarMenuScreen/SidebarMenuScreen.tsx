@@ -36,7 +36,8 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
       handleLogout();
     } else if (screenName === 'HowToPlay') {
       // Navigate to a how to play screen or show alert
-      Alert.alert('How To Play', 'How to play feature coming soon!');
+      // Alert.alert('How To Play', 'How to play feature coming soon!');
+      navigation.navigate('HowToPlay');
     } else if (screenName === 'SetReminder') {
       navigation.navigate('SetReminderScreen');
     } else if (screenName === 'GameRate') {
