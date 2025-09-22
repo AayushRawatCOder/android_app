@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { styles } from './GameDetailsScreen.styles';
 import { NavigationProps, Game } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => {
   const game: Game = route?.params?.game || {
