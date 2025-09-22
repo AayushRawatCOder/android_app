@@ -1,23 +1,15 @@
-// src/screens/games/GameDetailsScreen/GameDetailsScreen.tsx
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  SafeAreaView,
-  ScrollView,
-  TouchableOpacity,
-  Alert,
-} from 'react-native';
+import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { styles } from './GameDetailsScreen.styles';
-import { NavigationProps } from '../../../types';
+import { NavigationProps, Game } from '../../../types';
 import Button from '../../../components/common/Button';
 
 const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => {
-  const game = route?.params?.game || {
+  const game: Game = route?.params?.game || {
     name: 'KALYAN MORNING',
     time: '09:30 AM',
     status: 'open',
-    result: '124-49-679'
+    result: '124-49-679',
   };
 
   const [selectedBetType, setSelectedBetType] = useState('single');
@@ -47,38 +39,37 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
       return;
     }
 
-    Alert.alert(
-      'Confirm Bet',
-      `Place bet of ₹${amount} on ${game.name}?`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Confirm',
-          onPress: () => {
-            Alert.alert('Success', 'Bet placed successfully!');
-            navigation.goBack();
-          }
-        }
-      ]
-    );
+    Alert.alert('Confirm Bet', `Place bet of ₹${amount} on ${game.name}?`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Confirm',
+        onPress: () => {
+          Alert.alert('Success', 'Bet placed successfully!');
+          navigation.goBack();
+        },
+      },
+    ]);
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'open': return '#4CAF50';
-      case 'close': return '#F44336';
-      case 'betting': return '#FF9800';
-      default: return '#757575';
+      case 'open':
+        return '#4CAF50';
+      case 'closed':
+      case 'close':
+        return '#F44336';
+      case 'running':
+      case 'betting':
+        return '#FF9800';
+      default:
+        return '#757575';
     }
   };
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => navigation.goBack()}
-        >
+        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Text style={styles.backButtonText}>‹ Back</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Game Details</Text>
@@ -97,7 +88,9 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
           <View style={styles.gameDetails}>
             <View style={styles.detailItem}>
               <Text style={styles.detailLabel}>Market Time:</Text>
-              <Text style={styles.detailValue}>{game.time}</Text>
+              <Text style={styles.detailValue}>
+                {game.openTime ? `Open: ${game.openTime} - Close: ${game.closeTime}` : game.time}
+              </Text>
             </View>
             <View style={styles.detailItem}>
               <Text style={styles.detailLabel}>Last Result:</Text>
@@ -108,27 +101,21 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
 
         <View style={styles.bettingSection}>
           <Text style={styles.sectionTitle}>Select Bet Type</Text>
-
           <View style={styles.betTypesGrid}>
             {betTypes.map((type) => (
               <TouchableOpacity
                 key={type.id}
-                style={[
-                  styles.betTypeCard,
-                  selectedBetType === type.id && styles.selectedBetType,
-                ]}
+                style={[styles.betTypeCard, selectedBetType === type.id && styles.selectedBetType]}
                 onPress={() => handleBetTypeSelect(type.id)}
               >
-                <Text style={[
-                  styles.betTypeName,
-                  selectedBetType === type.id && styles.selectedBetTypeName,
-                ]}>
+                <Text
+                  style={[styles.betTypeName, selectedBetType === type.id && styles.selectedBetTypeName]}
+                >
                   {type.name}
                 </Text>
-                <Text style={[
-                  styles.betTypeAmount,
-                  selectedBetType === type.id && styles.selectedBetTypeAmount,
-                ]}>
+                <Text
+                  style={[styles.betTypeAmount, selectedBetType === type.id && styles.selectedBetTypeAmount]}
+                >
                   Min: ₹{type.minAmount}
                 </Text>
               </TouchableOpacity>
@@ -138,21 +125,16 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
 
         <View style={styles.amountSection}>
           <Text style={styles.sectionTitle}>Bet Amount</Text>
-
           <View style={styles.quickAmounts}>
             {quickAmounts.map((quickAmount) => (
               <TouchableOpacity
                 key={quickAmount}
-                style={[
-                  styles.amountButton,
-                  amount === quickAmount.toString() && styles.selectedAmount,
-                ]}
+                style={[styles.amountButton, amount === quickAmount.toString() && styles.selectedAmount]}
                 onPress={() => handleAmountSelect(quickAmount)}
               >
-                <Text style={[
-                  styles.amountButtonText,
-                  amount === quickAmount.toString() && styles.selectedAmountText,
-                ]}>
+                <Text
+                  style={[styles.amountButtonText, amount === quickAmount.toString() && styles.selectedAmountText]}
+                >
                   ₹{quickAmount}
                 </Text>
               </TouchableOpacity>
@@ -172,7 +154,7 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
             onPress={handlePlaceBet}
             variant="primary"
             size="large"
-            disabled={game.status === 'close'}
+            disabled={game.status === 'close' || game.status === 'closed'}
           />
         </View>
       </ScrollView>

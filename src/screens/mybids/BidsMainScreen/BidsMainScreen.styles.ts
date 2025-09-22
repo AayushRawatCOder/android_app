@@ -1,4 +1,3 @@
-// src/screens/history/HistoryScreen/BidsMainScreen.tsx.styles.ts - My Bids design
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -7,17 +6,18 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems:'flex-end',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
+    height:90,
   },
   headerLeft: {
     flexDirection: 'row',
@@ -27,10 +27,14 @@ export const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
+  },
+  illusImage: {
+    width: 30,
+    height: 30,
+    resizeMode: 'contain',
   },
   headerIconText: {
     fontSize: 16,
@@ -38,7 +42,7 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: 400,
     color: '#FFFFFF',
     letterSpacing: 1,
   },
@@ -63,7 +67,7 @@ export const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   tabContainer: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#f0ececff',
     flexDirection: 'row',
     paddingHorizontal: 16,
     paddingVertical: 8,
@@ -71,27 +75,28 @@ export const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
-    elevation: 2,
+    borderRadius:20,
+    marginTop:40,
   },
   tab: {
     flex: 1,
-    paddingVertical: 12,
+    paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 25,
     alignItems: 'center',
-    marginHorizontal: 4,
   },
   activeTab: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
+    color:'#FFFFFF'
   },
   tabText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#666',
-  },
-  activeTabText: {
-    color: '#FFFFFF',
-  },
+  fontSize: 14,
+  fontWeight: '600',
+  color: '#000000ff', 
+},
+activeTabText: {
+  color: '#fffefeff', 
+},
   content: {
     flex: 1,
     backgroundColor: '#F5F5F5',
@@ -99,56 +104,78 @@ export const styles = StyleSheet.create({
   categoriesContainer: {
     paddingHorizontal: 16,
     paddingTop: 16,
-    paddingBottom: 100,
+    paddingBottom: 80,
   },
   categoryCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
+    padding: 12,
+    marginBottom: 8,
     flexDirection: 'row',
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 1,
   },
   categoryIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
+    width: 40,
+    height: 40,
+    borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 16,
+    backgroundColor: '#D70F2F',
   },
+  cardImage: {
+  width: 24, 
+  height: 24,
+  resizeMode: 'contain', 
+},
   categoryIconText: {
     fontSize: 20,
     color: '#FFFFFF',
   },
   categoryContent: {
     flex: 1,
+    paddingLeft: 12,
   },
   categoryTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: 'bold',
     color: '#333',
-    marginBottom: 4,
   },
   categorySubtitle: {
-    fontSize: 13,
+    fontSize: 12,
     color: '#666',
-    lineHeight: 18,
+    lineHeight: 16,
   },
   arrowContainer: {
-    width: 32,
-    height: 32,
+    width: 24,
+    height: 24,
     justifyContent: 'center',
     alignItems: 'center',
   },
   arrowIcon: {
-    fontSize: 24,
-    color: '#CCC',
-    fontWeight: 'bold',
+    fontSize: 20,
+    color: '#999',
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingVertical: 8,
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: 1,
+    borderTopColor: '#E0E0E0',
+  },
+  footerItem: {
+    alignItems: 'center',
+  },
+  footerText: {
+    fontSize: 12,
+    color: '#666',
+  },
+  activeFooterText: {
+    color: '#D70F2F',
   },
 });

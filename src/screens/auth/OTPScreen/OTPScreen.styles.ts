@@ -1,85 +1,152 @@
-// src/screens/auth/OTPScreen/OTPScreen.styles.ts - Individual digit boxes
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
+
+const CRIMSON = '#D70F2F';
+const TEXT_DARK = '#1C1B1F';
+const TEXT_MUTED = '#6B6B6B';
+const BG = '#FFFFFF';
+const CARD_BG = '#FFFFFF';
+const LINE_DARK = '#14121E';
+const LINE_MUTED = '#C9C9CF';
+const TIMER = '#E77833';
+const ERROR = '#FF3B30';
+const footer= '#9E9E9E';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
-  content: {
-    flex: 1,
+    backgroundColor: BG,
     paddingHorizontal: 20,
-    paddingVertical: 40,
-    justifyContent: 'space-between',
+    paddingTop: 16,
+  },
+  keyboardAvoidingView: {
+    flex: 1,
   },
   header: {
-    alignItems: 'center',
-    marginBottom: 40,
-  },
-  iconContainer: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#FFE5E5',
-    justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     marginBottom: 16,
   },
-  icon: {
-    fontSize: 24,
-    color: '#E91E63',
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+    gap: 8,
+  },
+  titleIcon: {
+    width: 28,
+    height: 28,
+    borderRadius: 6,
   },
   title: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#E91E63',
-    letterSpacing: 1,
-    marginBottom: 16,
+    fontWeight: '800',
+    color: CRIMSON,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
   },
   subtitle: {
+    marginTop:40,
     fontSize: 14,
-    color: '#666',
-    textAlign: 'center',
+    color: TEXT_DARK,
     lineHeight: 20,
+    fontWeight: '600',
   },
   formContainer: {
-    flex: 2,
-    justifyContent: 'center',
-    alignItems: 'center',
+    marginTop: 30,
+    width: '100%',
+    backgroundColor: CARD_BG,
+    borderRadius: 16,
+    paddingVertical: 20,
+    paddingHorizontal: 16,
+    shadowColor: '#000',
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 4, 
   },
   inputLabel: {
     fontSize: 12,
-    color: '#999',
-    marginBottom: 30,
+    color: TEXT_MUTED,
+    marginBottom: 12,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  inputLabelError: {
+    color: ERROR,
+  },
+  errorText: {
+    fontSize: 12,
+    color: ERROR,
+    marginBottom: 8,
     textAlign: 'center',
   },
+  otpWrapper: {
+    width: '100%',
+    backgroundColor: '#F7F7F9',
+    borderRadius: 18,
+    paddingVertical: 18,
+    paddingHorizontal: 14,
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 2, 
+    marginBottom: 12,
+  },
   otpContainer: {
-    alignItems: 'center',
-    marginBottom: 40,
-    position: 'relative',
-  },
-  otpRow: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: 10,
+    gap: 8,
   },
-  otpBox: {
-    width: 45,
-    height: 45,
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
+  slot: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 48,
     borderRadius: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#FAFAFA',
-    margin: 5,
+    backgroundColor: '#FFFFFF',
   },
-  otpDigit: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#E91E63',
+  slotActive: {
+    backgroundColor: '#FFE6E8',
+  },
+  slotError: {
+    backgroundColor: '#FFF1F0',
+    borderColor: ERROR,
+    borderWidth: 1,
+  },
+  baseline: {
+    width: '80%',
+    height: 2,
+    borderRadius: 1,
+    backgroundColor: LINE_DARK,
+  },
+  baselineMuted: {
+    backgroundColor: LINE_MUTED,
+  },
+  baselineFilled: {
+    backgroundColor: LINE_DARK,
+  },
+  baselineActive: {
+    backgroundColor: CRIMSON,
+    transform: [{ scaleX: 1.1 }],
+  },
+  baselineError: {
+    backgroundColor: ERROR,
+  },
+  digit: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: LINE_DARK,
+    transform: [{ translateY: -2 }],
+  },
+  digitActive: {
+    color: CRIMSON,
+  },
+  digitError: {
+    color: ERROR,
+  },
+  digitFilled: {
+    color: LINE_DARK,
   },
   hiddenInput: {
     position: 'absolute',
@@ -87,35 +154,67 @@ export const styles = StyleSheet.create({
     width: 1,
     height: 1,
   },
-  resendContainer: {
+  resendRow: {
+    marginTop: 6,
+    flexDirection: 'row',
+    justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 40,
+    gap: 8,
   },
   resendText: {
-    fontSize: 14,
-    color: '#666',
-    marginBottom: 5,
-    textAlign: 'center',
+    fontSize: 13,
+    color: TEXT_MUTED,
   },
   resendLink: {
-    fontSize: 14,
-    color: '#E91E63',
-    fontWeight: 'bold',
+    fontSize: 13,
+    color: CRIMSON,
+    fontWeight: '700',
   },
-  resendDisabled: {
-    color: '#999',
+  resendLinkDisabled: {
+    color: TEXT_MUTED,
+    opacity: 0.6,
   },
-  buttonContainer: {
-    width: '100%',
+  timer: {
+    fontSize: 13,
+    color: TIMER,
+    marginLeft: 6,
+    fontWeight: '600',
   },
-  footerContainer: {
+  button: {
+    marginTop: 18,
+    height: 54,
+    borderRadius: 27,
+    backgroundColor: CRIMSON,
     alignItems: 'center',
-    paddingBottom: 20,
+    justifyContent: 'center',
+    shadowColor: '#D70F2F',
+    shadowOpacity: 0.35,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 4,
+  },
+  buttonDisabled: {
+    backgroundColor: '#E5E5EA',
+    shadowOpacity: 0,
+    elevation: 0,
+  },
+  buttonText: {
+    fontSize: 16,
+    color: '#FFFFFF',
+    fontWeight: '800',
+    letterSpacing: 0.5,
+    textTransform: 'uppercase',
+  },
+    footer: {
+    marginTop: 'auto',
+    paddingTop: 18,
+    paddingBottom: Platform.select({ ios: 8, android: 16 }),
+    alignItems: 'center',
   },
   footerText: {
-    fontSize: 12,
-    color: '#999',
-    textAlign: 'center',
+    fontSize: 11,
     lineHeight: 16,
+    color: footer,
+    textAlign: 'center',
   },
 });

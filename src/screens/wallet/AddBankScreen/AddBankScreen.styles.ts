@@ -1,13 +1,12 @@
-// src/screens/wallet/AddBankScreen/AddBankScreen.styles.ts
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#E0E0E0',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 15,
@@ -34,7 +33,7 @@ export const styles = StyleSheet.create({
     padding: 20,
   },
   inputSection: {
-    marginBottom: 20,
+    marginBottom: 15,
   },
   inputLabel: {
     fontSize: 16,
@@ -49,11 +48,6 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 15,
     paddingVertical: 12,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
     borderWidth: 1,
     borderColor: '#E0E0E0',
   },
@@ -67,19 +61,6 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     color: '#333',
     paddingVertical: 8,
-  },
-  noteContainer: {
-    backgroundColor: '#FFF3E0',
-    padding: 15,
-    borderRadius: 8,
-    marginBottom: 30,
-    borderLeftWidth: 4,
-    borderLeftColor: '#FF9800',
-  },
-  noteText: {
-    fontSize: 14,
-    color: '#E65100',
-    lineHeight: 20,
   },
   addBankButton: {
     marginTop: 20,

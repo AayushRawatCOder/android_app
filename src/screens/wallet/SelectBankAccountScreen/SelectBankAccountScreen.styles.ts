@@ -7,10 +7,12 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 15,
+    height:80,
+    justifyContent:'flex-end'
   },
   backButton: {
     flexDirection: 'row',
@@ -48,7 +50,7 @@ export const styles = StyleSheet.create({
     shadowRadius: 4,
   },
   selectedBankCard: {
-    borderColor: '#E91E63',
+    borderColor: '#D70F2F',
     backgroundColor: '#FFF0F5',
   },
   radioContainer: {
@@ -62,12 +64,12 @@ export const styles = StyleSheet.create({
     height: 20,
     borderRadius: 10,
     borderWidth: 2,
-    borderColor: '#E91E63',
+    borderColor: '#D70F2F',
     justifyContent: 'center',
     alignItems: 'center',
   },
   radioButtonSelected: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
   },
   radioButtonInner: {
     width: 8,

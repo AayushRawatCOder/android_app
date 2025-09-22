@@ -1,25 +1,25 @@
-// src/screens/games/BidHistoryScreen/BidHistoryScreen.styles.ts
 import { StyleSheet, Dimensions } from 'react-native';
 
-const { width } = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#E0E0E0',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     elevation: 3,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
+    height:90,
   },
   headerLeft: {
     flexDirection: 'row',
@@ -34,22 +34,21 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: 400,
     color: '#FFFFFF',
     letterSpacing: 0.5,
   },
   filterButton: {
     width: 36,
     height: 36,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
     borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  filterIcon: {
-    fontSize: 18,
-    color: '#FFFFFF',
-    fontWeight: 'bold',
+ illusImage: {
+    width: 30,
+    height: 30,
+    resizeMode: 'contain',
   },
   listContainer: {
     padding: 16,
@@ -131,9 +130,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 20,
     paddingHorizontal: 16,
-    backgroundColor: '#333',
+    backgroundColor: '#FFFFFF',
     marginTop: 16,
     borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
   },
   paginationButton: {
     paddingHorizontal: 12,
@@ -141,34 +142,18 @@ export const styles = StyleSheet.create({
   },
   paginationText: {
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#D70F2F',
     fontWeight: '500',
   },
   pageNumbers: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-  pageNumber: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginHorizontal: 4,
-  },
-  activePage: {
-    backgroundColor: '#E91E63',
-  },
   pageNumberText: {
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#666',
+    marginHorizontal: 8,
   },
-  activePageText: {
-    fontSize: 14,
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-  },
-  // Filter Modal Styles
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
@@ -178,10 +163,10 @@ export const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    maxHeight: '80%',
+    height: height * 0.7,
   },
   filterHeader: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingVertical: 16,
     alignItems: 'center',
     borderTopLeftRadius: 20,
@@ -231,8 +216,8 @@ export const styles = StyleSheet.create({
     marginRight: 8,
   },
   checked: {
-    backgroundColor: '#E91E63',
-    borderColor: '#E91E63',
+    backgroundColor: '#D70F2F',
+    borderColor: '#D70F2F',
   },
   checkboxLabel: {
     fontSize: 14,
@@ -280,7 +265,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginLeft: 8,
     borderRadius: 6,
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
   },
   summaryContainer: {
     backgroundColor: '#FFFFFF',
@@ -295,17 +280,27 @@ export const styles = StyleSheet.create({
   summaryText: {
     fontSize: 14,
     color: '#666',
-    flex: 1,
   },
-  filteredText: {
-    fontStyle: 'italic',
-    color: '#E91E63',
+  clearFiltersButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
   },
   clearFiltersText: {
-    fontSize: 12,
-    color: '#E91E63',
+    fontSize: 14,
+    color: '#D70F2F',
     fontWeight: '500',
     textDecorationLine: 'underline',
+  },
+  appliedFiltersContainer: {
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0F0F0',
+  },
+  appliedFiltersText: {
+    fontSize: 12,
+    color: '#666',
   },
   emptyContainer: {
     alignItems: 'center',

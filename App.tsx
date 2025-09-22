@@ -76,6 +76,12 @@ import VIPRewardsScreen from './src/screens/profile/VIPRewardsScreen';
 // Other Screens
 import GameDetailsScreen from './src/screens/games/GameDetailsScreen';
 import BidHistoryScreen from './src/screens/mybids/BidHistoryScreen/BidHistoryScreen';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import MarketResultHistory from './src/screens/mybids/MarketResultHistory/MarketResultHistory';
+import DigitOneResultHistory from './src/screens/mybids/DigitOneResultHistory/DigitOneResultHistory';
+import JackpotResultHistory from './src/screens/mybids/JackpotResultHistory/JackpotResultHistory';
+import SingleResultHistory from './src/screens/mybids/StarlineResultHistory/StarlineResultHistory';
+import StarlineResultHistory from './src/screens/mybids/StarlineResultHistory/StarlineResultHistory';
 
 // CORRECTED: Fix the import path for BidHistoryScreen
 
@@ -85,7 +91,8 @@ const Stack = createStackNavigator();
 const App: React.FC = () => {
   return (
     <>
-      <StatusBar
+  <SafeAreaProvider>
+          <StatusBar
         backgroundColor="transparent"
         barStyle="dark-content"
         translucent={true}
@@ -134,7 +141,7 @@ const App: React.FC = () => {
           />
 
           {/* Withdrawal Flow Screens */}
-          <Stack.Screen name="WithdrawPolicy" component={WithdrawPolicyScreen} />
+          <Stack.Screen name="WithdrawPolicyScreen" component={WithdrawPolicyScreen} />
           <Stack.Screen name="WithdrawFundMain" component={WithdrawFundMainScreen} />
           <Stack.Screen name="WithdrawalSuccess" component={WithdrawalSuccessScreen} />
           <Stack.Screen
@@ -182,6 +189,10 @@ const App: React.FC = () => {
           <Stack.Screen name="EmptyDepositHistory" component={EmptyDepositHistoryScreen} />
           <Stack.Screen name="WithdrawalHistory" component={WithdrawalHistoryScreen} />
           <Stack.Screen name="EmptyWithdrawalHistory" component={EmptyWithdrawalHistoryScreen} />
+          <Stack.Screen name="MarketResultHistory" component={MarketResultHistory}/>
+          <Stack.Screen name="DigitOneResultHistory" component={DigitOneResultHistory}/>
+          <Stack.Screen name="JackpotResultHistory" component={JackpotResultHistory}/>
+          <Stack.Screen name="StarlineResultHistory" component={StarlineResultHistory}/>
 
           {/* Help & Support Screens */}
           <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
@@ -224,6 +235,7 @@ const App: React.FC = () => {
           <Stack.Screen name="BidHistory" component={BidHistoryScreen} />
         </Stack.Navigator>
       </NavigationContainer>
+  </SafeAreaProvider>
     </>
   );
 };

@@ -1,14 +1,13 @@
-// src/screens/wallet/DepositHistoryScreen/DepositHistoryScreen.tsx
 import React, { useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
 import { styles } from './DepositHistoryScreen.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface DepositHistoryItem {
   id: string;
@@ -31,7 +30,7 @@ const DepositHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       amount: 1000.0,
       requestType: 'Credit',
       depositMode: 'UPI / Gpay',
-      status: 'success',
+      status: 'failed',
       dateTime: '19/06/2025 [ 11:18:10 PM ]'
     },
     {
@@ -40,20 +39,11 @@ const DepositHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       amount: 1000.0,
       requestType: 'Credit',
       depositMode: 'UPI / Gpay',
-      status: 'failed',
-      dateTime: '19/06/2025 [ 11:18:10 PM ]'
-    },
-    {
-      id: '3',
-      orderId: 'GPOS8R605S9NWGD',
-      amount: 1000.0,
-      requestType: 'Credit',
-      depositMode: 'UPI / Gpay',
       status: 'processing',
       dateTime: '19/06/2025 [ 11:18:10 PM ]'
     },
     {
-      id: '4',
+      id: '3',
       orderId: 'GPOS8R605S9NWGD',
       amount: 1000.0,
       requestType: 'Credit',
@@ -163,7 +153,7 @@ const DepositHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
             disabled={currentPage === 1}
           >
             <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
-              ← Previous
+              Previous
             </Text>
           </TouchableOpacity>
 
@@ -205,7 +195,7 @@ const DepositHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
             disabled={currentPage === totalPages}
           >
             <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
-              Next →
+              Next
             </Text>
           </TouchableOpacity>
         </View>

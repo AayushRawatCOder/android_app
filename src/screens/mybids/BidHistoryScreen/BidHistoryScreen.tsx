@@ -1,17 +1,19 @@
-// src/screens/games/BidHistoryScreen/BidHistoryScreen.tsx
 import React, { useState, useMemo } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   FlatList,
   Modal,
-  StatusBar
+  StatusBar,
+  Dimensions,
+  Image,
 } from 'react-native';
 import { styles } from './BidHistoryScreen.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import FilterIcon from '../../../assets/icons/filter-f 1.png';
 
 interface BidHistoryItem {
   id: number;
@@ -38,7 +40,7 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [filterModalVisible, setFilterModalVisible] = useState(false);
   const [selectedFilters, setSelectedFilters] = useState<FilterState>({
     gameType: { open: false, close: false },
-    winningStatus: { placed: false, win: false, loss: false, hold: false },
+    winningStatus: { placed: false, win: true, loss: false, hold: false },
     games: {
       krantiMorning: true,
       kalyaniMorning: false,
@@ -53,7 +55,7 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       madhurNight: false,
       milanNight: false,
       rajdhaniNight: false,
-    }
+    },
   });
 
   const allBidHistory: BidHistoryItem[] = [
@@ -66,10 +68,10 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       date: '19/06/2025',
       time: '11:18:10 PM',
       playType: 'Open',
-      bidId: 'Sow4guceBrrmgejap',
+      bidId: 'Sow4guce8Binnrjcjeje',
       status: 'win',
-      statusText: 'Congratulations ! 50000.0 ! You Win 🎉',
-      backgroundColor: '#4CAF50'
+      statusText: 'Congratulations ! 30000.0 ! You Win 🎉',
+      backgroundColor: '#4CAF50',
     },
     {
       id: 2,
@@ -80,10 +82,10 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       date: '19/06/2025',
       time: '11:18:10 PM',
       playType: 'Close',
-      bidId: 'Sow4guceBrrmgejap',
+      bidId: 'Sow4guce8Binnrjcjeje',
       status: 'pending',
       statusText: 'Best Of Luck 🏆',
-      backgroundColor: '#E91E63'
+      backgroundColor: '#E91E63',
     },
     {
       id: 3,
@@ -94,59 +96,16 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       date: '19/06/2025',
       time: '11:18:10 PM',
       playType: 'Close',
-      bidId: 'Sow4guceBrrmgejap',
+      bidId: 'Sow4guce8Binnrjcjeje',
       status: 'loss',
       statusText: 'Better Luck Next Time 🤞',
-      backgroundColor: '#F44336'
+      backgroundColor: '#F44336',
     },
-    {
-      id: 4,
-      game: 'NANDINI MORNING',
-      gameType: 'Single Pana',
-      points: 50,
-      digit: '456',
-      date: '18/06/2025',
-      time: '10:30 AM',
-      playType: 'Open',
-      bidId: 'Abc123DefGhi456',
-      status: 'win',
-      statusText: 'Congratulations ! 2500.0 ! You Win 🎉',
-      backgroundColor: '#4CAF50'
-    },
-    {
-      id: 5,
-      game: 'TIME BAZAR',
-      gameType: 'Jodi',
-      points: 200,
-      digit: '67',
-      date: '18/06/2025',
-      time: '02:00 PM',
-      playType: 'Close',
-      bidId: 'TimeBzr789Xyz',
-      status: 'hold',
-      statusText: 'Result on Hold ⏳',
-      backgroundColor: '#FF9800'
-    },
-    {
-      id: 6,
-      game: 'MILAN DAY',
-      gameType: 'Single Digit',
-      points: 25,
-      digit: '8',
-      date: '17/06/2025',
-      time: '01:45 PM',
-      playType: 'Open',
-      bidId: 'MilanDay456Abc',
-      status: 'loss',
-      statusText: 'Better Luck Next Time 🤞',
-      backgroundColor: '#F44336'
-    }
   ];
 
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
-  // Game name mapping for filter
   const gameNameMapping: { [key: string]: string } = {
     krantiMorning: 'KRANTI MORNING',
     kalyaniMorning: 'KALYANI MORNING',
@@ -163,11 +122,9 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
     rajdhaniNight: 'RAJDHANI NIGHT',
   };
 
-  // Apply filters to bid history
   const filteredBidHistory = useMemo(() => {
     let filtered = allBidHistory;
 
-    // Filter by game type
     if (selectedFilters.gameType.open || selectedFilters.gameType.close) {
       filtered = filtered.filter(bid => {
         if (selectedFilters.gameType.open && bid.playType === 'Open') return true;
@@ -176,7 +133,6 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       });
     }
 
-    // Filter by winning status
     const statusFilters = selectedFilters.winningStatus;
     if (statusFilters.placed || statusFilters.win || statusFilters.loss || statusFilters.hold) {
       filtered = filtered.filter(bid => {
@@ -188,7 +144,6 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       });
     }
 
-    // Filter by games
     const selectedGames = Object.entries(selectedFilters.games)
       .filter(([_, selected]) => selected)
       .map(([key, _]) => gameNameMapping[key])
@@ -204,30 +159,21 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const toggleGameFilter = (game: string) => {
     setSelectedFilters(prev => ({
       ...prev,
-      games: {
-        ...prev.games,
-        [game]: !prev.games[game]
-      }
+      games: { ...prev.games, [game]: !prev.games[game] },
     }));
   };
 
   const toggleGameTypeFilter = (type: 'open' | 'close') => {
     setSelectedFilters(prev => ({
       ...prev,
-      gameType: {
-        ...prev.gameType,
-        [type]: !prev.gameType[type]
-      }
+      gameType: { ...prev.gameType, [type]: !prev.gameType[type] },
     }));
   };
 
   const toggleWinningStatusFilter = (status: 'placed' | 'win' | 'loss' | 'hold') => {
     setSelectedFilters(prev => ({
       ...prev,
-      winningStatus: {
-        ...prev.winningStatus,
-        [status]: !prev.winningStatus[status]
-      }
+      winningStatus: { ...prev.winningStatus, [status]: !prev.winningStatus[status] },
     }));
   };
 
@@ -237,14 +183,27 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       winningStatus: { placed: false, win: false, loss: false, hold: false },
       games: Object.keys(selectedFilters.games).reduce((acc, key) => ({
         ...acc,
-        [key]: false
-      }), {} as { [key: string]: boolean })
+        [key]: false,
+      }), {}),
     });
   };
 
   const applyFilters = () => {
     setFilterModalVisible(false);
-    setCurrentPage(1); // Reset to first page when filters are applied
+    setCurrentPage(1);
+  };
+
+  const getAppliedFiltersSummary = () => {
+    const filters = [];
+    if (selectedFilters.gameType.open) filters.push('Open');
+    if (selectedFilters.gameType.close) filters.push('Close');
+    Object.entries(selectedFilters.winningStatus)
+      .filter(([_, value]) => value)
+      .forEach(([key]) => filters.push(key.charAt(0).toUpperCase() + key.slice(1)));
+    Object.entries(selectedFilters.games)
+      .filter(([_, value]) => value)
+      .forEach(([key]) => filters.push(gameNameMapping[key]));
+    return filters.length > 0 ? filters.join(', ') : 'No filters applied';
   };
 
   const renderBidCard = ({ item }: { item: BidHistoryItem }) => (
@@ -252,13 +211,11 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       <View style={[styles.bidHeader, { backgroundColor: item.backgroundColor }]}>
         <Text style={styles.gameName}>{item.game}</Text>
       </View>
-
       <View style={styles.bidContent}>
         <View style={styles.bidInfoRow}>
           <Text style={styles.dateText}>{item.date} | {item.time}</Text>
           <Text style={styles.playTypeText}>Play Type: {item.playType}</Text>
         </View>
-
         <View style={styles.gameDetailsRow}>
           <View style={styles.gameDetail}>
             <Text style={styles.detailLabel}>Game Type</Text>
@@ -273,7 +230,6 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
             <Text style={styles.detailValue}>{item.digit}</Text>
           </View>
         </View>
-
         <Text style={styles.bidId}>BID ID: {item.bidId}</Text>
         <Text style={[styles.statusMessage, { color: item.backgroundColor }]}>
           {item.statusText}
@@ -294,9 +250,7 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.filterHeader}>
             <Text style={styles.filterTitle}>FILTER TYPE</Text>
           </View>
-
           <ScrollView style={styles.filterContent}>
-            {/* Game Type Filter */}
             <View style={styles.filterSection}>
               <Text style={styles.filterSectionTitle}>By Game Type</Text>
               <View style={styles.checkboxRow}>
@@ -316,8 +270,6 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 </TouchableOpacity>
               </View>
             </View>
-
-            {/* Winning Status Filter */}
             <View style={styles.filterSection}>
               <Text style={styles.filterSectionTitle}>By Winning Status</Text>
               <View style={styles.checkboxGrid}>
@@ -351,8 +303,6 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 </TouchableOpacity>
               </View>
             </View>
-
-            {/* Games Filter */}
             <View style={styles.filterSection}>
               <Text style={styles.filterSectionTitle}>By Games</Text>
               <View style={styles.gamesGrid}>
@@ -363,15 +313,12 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
                     onPress={() => toggleGameFilter(key)}
                   >
                     <View style={[styles.checkboxInner, value && styles.checked]} />
-                    <Text style={styles.gameCheckboxLabel}>
-                      {gameNameMapping[key] || key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
-                    </Text>
+                    <Text style={styles.gameCheckboxLabel}>{gameNameMapping[key]}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
             </View>
           </ScrollView>
-
           <View style={styles.filterActions}>
             <TouchableOpacity
               style={styles.cancelButton}
@@ -405,52 +352,23 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
           disabled={currentPage === 1}
         >
           <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
-            ← Previous
+            Previous
           </Text>
         </TouchableOpacity>
-
         <View style={styles.pageNumbers}>
-          <TouchableOpacity style={[styles.pageNumber, styles.activePage]}>
-            <Text style={styles.activePageText}>{currentPage}</Text>
-          </TouchableOpacity>
+          <Text style={styles.pageNumberText}>{currentPage}</Text>
           {currentPage < totalPages && (
-            <>
-              <TouchableOpacity
-                style={styles.pageNumber}
-                onPress={() => setCurrentPage(currentPage + 1)}
-              >
-                <Text style={styles.pageNumberText}>{currentPage + 1}</Text>
-              </TouchableOpacity>
-              {currentPage + 1 < totalPages && (
-                <TouchableOpacity
-                  style={styles.pageNumber}
-                  onPress={() => setCurrentPage(currentPage + 2)}
-                >
-                  <Text style={styles.pageNumberText}>{currentPage + 2}</Text>
-                </TouchableOpacity>
-              )}
-              {totalPages > currentPage + 2 && (
-                <>
-                  <Text style={styles.pageNumberText}>...</Text>
-                  <TouchableOpacity
-                    style={styles.pageNumber}
-                    onPress={() => setCurrentPage(totalPages)}
-                  >
-                    <Text style={styles.pageNumberText}>{totalPages}</Text>
-                  </TouchableOpacity>
-                </>
-              )}
-            </>
+            <Text style={styles.pageNumberText}>...</Text>
           )}
+          <Text style={styles.pageNumberText}>{totalPages}</Text>
         </View>
-
         <TouchableOpacity
           style={styles.paginationButton}
           onPress={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
           disabled={currentPage === totalPages}
         >
           <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
-            Next →
+            Next
           </Text>
         </TouchableOpacity>
       </View>
@@ -459,8 +377,7 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="#E91E63" barStyle="light-content" />
-
+      <StatusBar backgroundColor="#D70F2F" barStyle="light-content" />
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.headerLeft}
@@ -473,27 +390,22 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
           style={styles.filterButton}
           onPress={() => setFilterModalVisible(true)}
         >
-          <Text style={styles.filterIcon}>⚏</Text>
+          <Image source={FilterIcon} style={styles.illusImage} />
         </TouchableOpacity>
       </View>
-
-      {/* Results Summary */}
       <View style={styles.summaryContainer}>
         <Text style={styles.summaryText}>
-          Showing {filteredBidHistory.length} results
-          {filteredBidHistory.length !== allBidHistory.length && (
-            <Text style={styles.filteredText}> (filtered from {allBidHistory.length})</Text>
-          )}
+          {filteredBidHistory.length} x 886
         </Text>
-        {(selectedFilters.gameType.open || selectedFilters.gameType.close ||
-          Object.values(selectedFilters.winningStatus).some(Boolean) ||
-          Object.values(selectedFilters.games).some(Boolean)) && (
-          <TouchableOpacity onPress={resetFilters}>
-            <Text style={styles.clearFiltersText}>Clear All Filters</Text>
-          </TouchableOpacity>
-        )}
+        <TouchableOpacity onPress={resetFilters} style={styles.clearFiltersButton}>
+          <Text style={styles.clearFiltersText}>Clear Filter</Text>
+        </TouchableOpacity>
       </View>
-
+      <View style={styles.appliedFiltersContainer}>
+        <Text style={styles.appliedFiltersText}>
+          Applied Filters: {getAppliedFiltersSummary()}
+        </Text>
+      </View>
       <FlatList
         data={filteredBidHistory.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)}
         renderItem={renderBidCard}
@@ -508,7 +420,6 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </View>
         )}
       />
-
       {renderFilterModal()}
     </SafeAreaView>
   );

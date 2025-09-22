@@ -9,10 +9,12 @@ export const styles = StyleSheet.create({
     backgroundColor: '#4CAF50',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 15,
+    height:80,
+    justifyContent:'flex-end'
   },
   backButton: {
     flexDirection: 'row',
@@ -55,7 +57,7 @@ export const styles = StyleSheet.create({
   userBalance: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#E91E63',
+    color: '#D70F2F',
   },
   successContainer: {
     flex: 1,

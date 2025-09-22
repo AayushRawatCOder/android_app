@@ -13,10 +13,12 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 15,
+    height:80,
+    justifyContent:'flex-end'
   },
   backButton: {
     flexDirection: 'row',
@@ -137,7 +139,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 15,
     borderWidth: 1,
-    borderColor: '#E91E63',
+    borderColor: '#D70F2F',
   },
   liveChatIcon: {
     fontSize: 24,
@@ -149,7 +151,7 @@ export const styles = StyleSheet.create({
   liveChatTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#E91E63',
+    color: '#D70F2F',
     marginBottom: 4,
   },
   liveChatSubtitle: {

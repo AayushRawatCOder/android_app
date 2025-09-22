@@ -6,12 +6,14 @@ import { useNavigation } from '@react-navigation/native';
 
 // Import your existing tab screens
 import HomeScreen from '../screens/home/HomeScreen';
-import HistoryScreen from '../screens/history/HistoryScreen';
+// import HistoryScreen from '../screens/history/HistoryScreen';
 import WalletScreen from '../screens/wallet/WalletScreen';
 import HelpSupportScreen from '../screens/support/HelpSupportScreen';
 
 // Import the new AppHeader
 import AppHeader from '../components/common/AppHeader';
+import BidHistoryScreen from '../screens/mybids/BidHistoryScreen';
+import BidsMainScreen from '../screens/mybids/BidsMainScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -36,6 +38,7 @@ const MainTabNavigator = () => {
 
   return (
     <Tab.Navigator
+    initialRouteName="Home"
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
@@ -65,28 +68,24 @@ const MainTabNavigator = () => {
         }}
       >
         {({ navigation, route }) => (
-          <ScreenWithHeader>
-            <HistoryScreen navigation={navigation} route={route} />
-          </ScreenWithHeader>
+            <BidsMainScreen navigation={navigation} route={route} />
         )}
       </Tab.Screen>
 
       <Tab.Screen
-        name="Passbook"
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <Text style={{ fontSize: 20, color: focused ? '#E91E63' : '#999' }}>
-              📖
-            </Text>
-          ),
-        }}
-      >
-        {() => (
-          <ScreenWithHeader>
-            <WalletScreen />
-          </ScreenWithHeader>
-        )}
-      </Tab.Screen>
+  name="Passbook"
+  options={{
+    tabBarIcon: ({ focused }) => (
+      <Text style={{ fontSize: 20, color: focused ? '#E91E63' : '#999' }}>
+        📖
+      </Text>
+    ),
+  }}
+>
+  {(props) => (
+      <WalletScreen {...props} />
+  )}
+</Tab.Screen>
 
       <Tab.Screen
         name="Home"
@@ -123,11 +122,9 @@ const MainTabNavigator = () => {
           ),
         }}
       >
-        {() => (
-          <ScreenWithHeader>
-            <WalletScreen />
-          </ScreenWithHeader>
-        )}
+        {(props) => (
+      <WalletScreen {...props} />
+  )}
       </Tab.Screen>
 
       <Tab.Screen
@@ -140,10 +137,8 @@ const MainTabNavigator = () => {
           ),
         }}
       >
-        {() => (
-          <ScreenWithHeader>
-            <HelpSupportScreen />
-          </ScreenWithHeader>
+        {(props) => (
+            <HelpSupportScreen {...props} />
         )}
       </Tab.Screen>
     </Tab.Navigator>

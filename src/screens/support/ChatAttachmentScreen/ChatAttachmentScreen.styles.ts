@@ -7,13 +7,14 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 15,
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    height:80,
+    justifyContent:'flex-end'
   },
   backButton: {
     flexDirection: 'row',
@@ -69,7 +70,7 @@ export const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -189,13 +190,13 @@ export const styles = StyleSheet.create({
   },
   attachmentIcon: {
     fontSize: 20,
-    color: '#E91E63',
+    color: '#D70F2F',
   },
   voiceButton: {
     padding: 8,
   },
   voiceIcon: {
     fontSize: 20,
-    color: '#E91E63',
+    color: '#D70F2F',
   },
 });

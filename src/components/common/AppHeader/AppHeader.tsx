@@ -8,6 +8,7 @@ import {
   Platform,
 } from 'react-native';
 import { styles } from './AppHeader.styles';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface AppHeaderProps {
   balance?: number;
@@ -39,7 +40,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       {/* Status Bar Spacer */}
       <View style={styles.statusBarSpacer} />
 
@@ -84,7 +85,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({
           </TouchableOpacity>
         </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 

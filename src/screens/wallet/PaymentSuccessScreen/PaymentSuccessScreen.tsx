@@ -3,13 +3,13 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TouchableOpacity,
   StatusBar,
 } from 'react-native';
 import { styles } from './PaymentSuccessScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface PaymentSuccessScreenProps extends NavigationProps {
   route?: {

@@ -1,9 +1,7 @@
-// src/screens/wallet/AddBankScreen/AddBankScreen.tsx
 import React, { useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   TextInput,
@@ -12,41 +10,34 @@ import {
 import { styles } from './AddBankScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [accountHolderName, setAccountHolderName] = useState('');
   const [accountNumber, setAccountNumber] = useState('');
   const [ifscCode, setIfscCode] = useState('');
+  const [bankName, setBankName] = useState('');
+  const [branchName, setBranchName] = useState('');
+  const [bankState, setBankState] = useState('');
+  const [bankCity, setBankCity] = useState('');
 
   const handleAddBank = () => {
-    // Validation
     if (!accountHolderName.trim()) {
       Alert.alert('Error', 'Please enter account holder name');
       return;
     }
-
     if (!accountNumber.trim() || accountNumber.length < 8) {
       Alert.alert('Error', 'Please enter a valid account number');
       return;
     }
-
     if (!ifscCode.trim() || ifscCode.length !== 11) {
       Alert.alert('Error', 'Please enter a valid IFSC code (11 characters)');
       return;
     }
-
-    // Success flow
     Alert.alert(
       'Success',
       'Bank account added successfully!',
-      [
-        {
-          text: 'OK',
-          onPress: () => {
-            navigation.goBack();
-          }
-        }
-      ]
+      [{ text: 'OK', onPress: () => navigation.goBack() }]
     );
   };
 
@@ -66,7 +57,6 @@ const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Text style={styles.backText}>ADD BANK</Text>
         </TouchableOpacity>
       </View>
-
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.formContainer}>
           <View style={styles.inputSection}>
@@ -83,7 +73,6 @@ const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
               />
             </View>
           </View>
-
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>Account Number</Text>
             <View style={styles.inputContainer}>
@@ -99,7 +88,6 @@ const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
               />
             </View>
           </View>
-
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>IFSC Code</Text>
             <View style={styles.inputContainer}>
@@ -115,14 +103,58 @@ const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
               />
             </View>
           </View>
-
-          <View style={styles.noteContainer}>
-            <Text style={styles.noteText}>
-              Note: Please ensure all bank details are correct.
-              Incorrect details may cause withdrawal delays.
-            </Text>
+          <View style={styles.inputSection}>
+            <Text style={styles.inputLabel}>Bank Name</Text>
+            <View style={styles.inputContainer}>
+              <Text style={styles.inputIcon}>🏦</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="Bank Name"
+                value={bankName}
+                onChangeText={setBankName}
+                placeholderTextColor="#999"
+              />
+            </View>
           </View>
-
+          <View style={styles.inputSection}>
+            <Text style={styles.inputLabel}>Branch Name</Text>
+            <View style={styles.inputContainer}>
+              <Text style={styles.inputIcon}>🌿</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="Branch Name"
+                value={branchName}
+                onChangeText={setBranchName}
+                placeholderTextColor="#999"
+              />
+            </View>
+          </View>
+          <View style={styles.inputSection}>
+            <Text style={styles.inputLabel}>Bank State</Text>
+            <View style={styles.inputContainer}>
+              <Text style={styles.inputIcon}>🌐</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="Bank State"
+                value={bankState}
+                onChangeText={setBankState}
+                placeholderTextColor="#999"
+              />
+            </View>
+          </View>
+          <View style={styles.inputSection}>
+            <Text style={styles.inputLabel}>Bank City</Text>
+            <View style={styles.inputContainer}>
+              <Text style={styles.inputIcon}>🏙️</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="Bank City"
+                value={bankCity}
+                onChangeText={setBankCity}
+                placeholderTextColor="#999"
+              />
+            </View>
+          </View>
           <View style={styles.addBankButton}>
             <Button
               title="ADD BANK"

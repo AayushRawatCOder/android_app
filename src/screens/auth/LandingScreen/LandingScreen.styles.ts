@@ -1,10 +1,9 @@
-// src/screens/auth/LandingScreen/LandingScreen.styles.ts - Fixed to match Figma design
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F8F8F8',
   },
   content: {
     flex: 1,
@@ -19,17 +18,24 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
   },
+  logoImage: {
+    width: 300, 
+    height: 200, 
+    marginRight: 10, 
+  },
   logoSana: {
     fontSize: 48,
-    fontWeight: 'bold',
-    color: '#E91E63', // Pink color for SANA
-    letterSpacing: 2,
+    fontWeight: '700',
+    color: '#060707ff',
+    letterSpacing: 1,
+    fontFamily: 'Montserrat-Bold',
   },
   logo777: {
     fontSize: 48,
-    fontWeight: 'bold',
-    color: '#000000', // Black color for 777
-    letterSpacing: 2,
+    fontWeight: '700',
+    color: '#DC2626',
+    letterSpacing: 1,
+    fontFamily: 'Montserrat-Bold',
   },
   welcomeContainer: {
     flex: 1,
@@ -57,5 +63,16 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: '#757575',
     fontWeight: '500',
+    marginBottom: 8,
+  },
+  versionText: {
+    fontSize: 12,
+    color: '#9E9E9E',
+    marginBottom: 4,
+  },
+  copyrightText: {
+    fontSize: 10,
+    color: '#9E9E9E',
+    textAlign: 'center',
   },
 });

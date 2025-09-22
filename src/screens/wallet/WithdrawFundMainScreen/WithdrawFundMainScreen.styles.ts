@@ -7,13 +7,14 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 15,
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    height:80,
+    justifyContent:'flex-end'
   },
   backButton: {
     flexDirection: 'row',
@@ -66,7 +67,7 @@ export const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -88,7 +89,7 @@ export const styles = StyleSheet.create({
   userBalance: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#E91E63',
+    color: '#D70F2F',
   },
   bankSection: {
     backgroundColor: '#FFFFFF',
@@ -109,7 +110,7 @@ export const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 15,
@@ -180,7 +181,7 @@ export const styles = StyleSheet.create({
   rupeeSymbol: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#E91E63',
+    color: '#D70F2F',
     marginRight: 10,
   },
   amountInput: {

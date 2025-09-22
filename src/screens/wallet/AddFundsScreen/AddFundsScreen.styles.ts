@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -93,7 +93,7 @@ export const styles = StyleSheet.create({
   balanceContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
@@ -130,8 +130,8 @@ export const styles = StyleSheet.create({
     marginBottom: 12,
   },
   selectedAmountButton: {
-    backgroundColor: '#E91E63',
-    borderColor: '#E91E63',
+    backgroundColor: '#D70F2F',
+    borderColor: '#D70F2F',
   },
   amountButtonText: {
     fontSize: 16,
@@ -161,7 +161,7 @@ export const styles = StyleSheet.create({
   },
   rupeeSymbol: {
     fontSize: 18,
-    color: '#E91E63',
+    color: '#D70F2F',
     fontWeight: 'bold',
     marginRight: 8,
   },

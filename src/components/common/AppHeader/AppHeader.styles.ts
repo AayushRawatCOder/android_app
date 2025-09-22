@@ -5,7 +5,7 @@ const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight || 2
 
 export const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#E8ECEF',
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -14,17 +14,16 @@ export const styles = StyleSheet.create({
     zIndex: 1000,
   },
   statusBarSpacer: {
-    height: statusBarHeight,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#E8ECEF',
   },
   headerContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
-    paddingVertical: 15,
-    backgroundColor: '#FFFFFF',
-    minHeight: 70,
+    paddingVertical: 10,
+    backgroundColor: '#E8ECEF',
+    minHeight: 60,
   },
   leftSection: {
     flexDirection: 'row',
@@ -58,7 +57,7 @@ export const styles = StyleSheet.create({
     borderRadius: 2,
   },
   logoText: {
-    fontSize: 36,
+    fontSize: 28,
     fontWeight: '900',
     letterSpacing: -1,
   },
@@ -67,7 +66,7 @@ export const styles = StyleSheet.create({
     fontWeight: '900',
   },
   numberText: {
-    color: '#E91E63', // Red color matching design
+    color: '#E91E63', // Red color
     fontWeight: '900',
   },
   rightSection: {
@@ -78,13 +77,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderWidth: 2.5,
+    borderWidth: 2,
     borderColor: '#E91E63',
-    borderRadius: 30,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    marginRight: 15,
-    minWidth: 100,
+    borderRadius: 20,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    marginRight: 10,
   },
   walletIconContainer: {
     marginRight: 8,
@@ -94,15 +92,15 @@ export const styles = StyleSheet.create({
     color: '#E91E63',
   },
   balanceText: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
-    color: '#000',
+    color: '#E91E63',
     letterSpacing: 0.5,
   },
   notificationButton: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: '#E91E63',
     justifyContent: 'center',
     alignItems: 'center',
@@ -113,7 +111,7 @@ export const styles = StyleSheet.create({
     shadowRadius: 4,
   },
   bellIcon: {
-    fontSize: 22,
+    fontSize: 18,
     color: '#FFFFFF',
   },
 });
