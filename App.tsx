@@ -60,6 +60,12 @@ import ChatAttachmentScreen from './src/screens/support/ChatAttachmentScreen';
 
 // Profile Screens
 import ProfileScreen from './src/screens/profile/ProfileScreen';
+import HowToPlayScreen from './src/screens/profile/HowToPlayScreen';
+import ChartsScreen from './src/screens/profile/ChartsScreen';
+import MarketChart from './src/screens/profile/ChartsScreen/MarketChart';
+import StarlineChart from './src/screens/profile/ChartsScreen/StarlineChart';
+import JackpotChart from './src/screens/profile/ChartsScreen/JackpotChart';
+import DigitOneChart from './src/screens/profile/ChartsScreen/DigitOneChart';
 import AboutScreen from './src/screens/profile/AboutScreen';
 import EnhancedOffersScreen from './src/screens/profile/EnhancedOffersScreen';
 import FeedbackScreen from './src/screens/profile/FeedbackScreen';
@@ -79,7 +85,6 @@ import BidHistoryScreen from './src/screens/mybids/BidHistoryScreen/BidHistorySc
 
 // CORRECTED: Fix the import path for BidHistoryScreen
 
-
 const Stack = createStackNavigator();
 
 const App: React.FC = () => {
@@ -95,7 +100,7 @@ const App: React.FC = () => {
           initialRouteName="Landing"
           screenOptions={{
             headerShown: false,
-            cardStyle: { backgroundColor: '#FFFFFF' }
+            cardStyle: { backgroundColor: '#FFFFFF' },
           }}
         >
           {/* Authentication Flow */}
@@ -103,7 +108,10 @@ const App: React.FC = () => {
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="SignUp" component={SignupScreen} />
           <Stack.Screen name="OTP" component={OTPScreen} />
-          <Stack.Screen name="PersonalDetails" component={PersonalDetailsScreen} />
+          <Stack.Screen
+            name="PersonalDetails"
+            component={PersonalDetailsScreen}
+          />
           <Stack.Screen name="SetMPIN" component={SetMPINScreen} />
           <Stack.Screen name="LoginWithMPIN" component={LoginWithMPINScreen} />
           <Stack.Screen name="ChangeMPIN" component={ChangeMPINScreen} />
@@ -134,9 +142,18 @@ const App: React.FC = () => {
           />
 
           {/* Withdrawal Flow Screens */}
-          <Stack.Screen name="WithdrawPolicy" component={WithdrawPolicyScreen} />
-          <Stack.Screen name="WithdrawFundMain" component={WithdrawFundMainScreen} />
-          <Stack.Screen name="WithdrawalSuccess" component={WithdrawalSuccessScreen} />
+          <Stack.Screen
+            name="WithdrawPolicy"
+            component={WithdrawPolicyScreen}
+          />
+          <Stack.Screen
+            name="WithdrawFundMain"
+            component={WithdrawFundMainScreen}
+          />
+          <Stack.Screen
+            name="WithdrawalSuccess"
+            component={WithdrawalSuccessScreen}
+          />
           <Stack.Screen
             name="WithdrawalSuccessModal"
             component={WithdrawalSuccessModal}
@@ -162,13 +179,19 @@ const App: React.FC = () => {
 
           {/* Bank Management Screens */}
           <Stack.Screen name="AddBank" component={AddBankScreen} />
-          <Stack.Screen name="EnhancedAddBank" component={EnhancedAddBankScreen} />
+          <Stack.Screen
+            name="EnhancedAddBank"
+            component={EnhancedAddBankScreen}
+          />
           <Stack.Screen
             name="BankAddedSuccess"
             component={BankAddedSuccessScreen}
             options={{ presentation: 'modal' }}
           />
-          <Stack.Screen name="SelectBankAccount" component={SelectBankAccountScreen} />
+          <Stack.Screen
+            name="SelectBankAccount"
+            component={SelectBankAccountScreen}
+          />
           <Stack.Screen
             name="NoBankAdded"
             component={NoBankAddedScreen}
@@ -176,12 +199,30 @@ const App: React.FC = () => {
           />
 
           {/* History Screens */}
-          <Stack.Screen name="BankDetailsHistory" component={BankDetailsHistoryScreen} />
-          <Stack.Screen name="EmptyBankHistory" component={EmptyBankHistoryScreen} />
-          <Stack.Screen name="DepositHistory" component={DepositHistoryScreen} />
-          <Stack.Screen name="EmptyDepositHistory" component={EmptyDepositHistoryScreen} />
-          <Stack.Screen name="WithdrawalHistory" component={WithdrawalHistoryScreen} />
-          <Stack.Screen name="EmptyWithdrawalHistory" component={EmptyWithdrawalHistoryScreen} />
+          <Stack.Screen
+            name="BankDetailsHistory"
+            component={BankDetailsHistoryScreen}
+          />
+          <Stack.Screen
+            name="EmptyBankHistory"
+            component={EmptyBankHistoryScreen}
+          />
+          <Stack.Screen
+            name="DepositHistory"
+            component={DepositHistoryScreen}
+          />
+          <Stack.Screen
+            name="EmptyDepositHistory"
+            component={EmptyDepositHistoryScreen}
+          />
+          <Stack.Screen
+            name="WithdrawalHistory"
+            component={WithdrawalHistoryScreen}
+          />
+          <Stack.Screen
+            name="EmptyWithdrawalHistory"
+            component={EmptyWithdrawalHistoryScreen}
+          />
 
           {/* Help & Support Screens */}
           <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
@@ -202,21 +243,50 @@ const App: React.FC = () => {
             component={VoiceRecordingChatScreen}
             options={{ presentation: 'modal' }}
           />
-          <Stack.Screen name="ChatAttachment" component={ChatAttachmentScreen} />
+          <Stack.Screen
+            name="ChatAttachment"
+            component={ChatAttachmentScreen}
+          />
 
           {/* Profile Screens */}
           <Stack.Screen name="Profile" component={ProfileScreen} />
+          <Stack.Screen
+            name="HowToPlay"
+            component={HowToPlayScreen}
+            // options={{ title: 'How to Play' }}
+          />
+          <Stack.Screen name="ChartsScreen" component={ChartsScreen} />
+          {/* <Stack.Screen name="ChartsScreen" component={ChartsScreen} /> */}
+          <Stack.Screen name="MarketChart" component={MarketChart} />
+          <Stack.Screen name="StarlineChart" component={StarlineChart} />
+          <Stack.Screen name="JackpotChart" component={JackpotChart} />
+          <Stack.Screen name="DigitOneChart" component={DigitOneChart} />
           <Stack.Screen name="AboutScreen" component={AboutScreen} />
-          <Stack.Screen name="EnhancedOffersScreen" component={EnhancedOffersScreen} />
+          <Stack.Screen
+            name="EnhancedOffersScreen"
+            component={EnhancedOffersScreen}
+          />
           <Stack.Screen name="FeedbackScreen" component={FeedbackScreen} />
           <Stack.Screen name="GameRateScreen" component={GameRateScreen} />
-          <Stack.Screen name="NotificationsScreen" component={NotificationsScreen} />
+          <Stack.Screen
+            name="NotificationsScreen"
+            component={NotificationsScreen}
+          />
           <Stack.Screen name="OffersScreen" component={OffersScreen} />
           <Stack.Screen name="ReferEarnScreen" component={ReferEarnScreen} />
-          <Stack.Screen name="SetReminderScreen" component={SetReminderScreen} />
+          <Stack.Screen
+            name="SetReminderScreen"
+            component={SetReminderScreen}
+          />
           <Stack.Screen name="SettingsScreen" component={SettingsScreen} />
-          <Stack.Screen name="SidebarMenuScreen" component={SidebarMenuScreen} />
-          <Stack.Screen name="TermsConditionsScreen" component={TermsConditionsScreen} />
+          <Stack.Screen
+            name="SidebarMenuScreen"
+            component={SidebarMenuScreen}
+          />
+          <Stack.Screen
+            name="TermsConditionsScreen"
+            component={TermsConditionsScreen}
+          />
           <Stack.Screen name="VIPRewardsScreen" component={VIPRewardsScreen} />
 
           {/* Other Screens */}
