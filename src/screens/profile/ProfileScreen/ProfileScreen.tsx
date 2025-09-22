@@ -22,91 +22,110 @@ const ProfileScreen: React.FC<NavigationProps> = ({ navigation }) => {
   };
 
   const menuItems = [
-    {
-      id: 1,
-      title: 'About Screen',
-      icon: '👤',
-      action: () => navigation.navigate('AboutScreen'),
-    },
-    {
-      id: 2,
-      title: 'Enhanced Offers',
-      icon: '🎁',
-      action: () => navigation.navigate('EnhancedOffersScreen'),
-    },
-    {
-      id: 3,
-      title: 'Feedback',
-      icon: '💬',
-      action: () => navigation.navigate('FeedbackScreen'),
-    },
-    {
-      id: 4,
-      title: 'Game Rate',
-      icon: '🎯',
-      action: () => navigation.navigate('GameRateScreen'),
-    },
-    {
-      id: 5,
-      title: 'How to Play', // Added How to Play menu item
-      icon: '❓',
-      action: () => navigation.navigate('HowToPlay'),
-    },
-    {
-      id: 6,
-      title: 'Notifications',
-      icon: '🔔',
-      action: () => navigation.navigate('NotificationsScreen'),
-    },
-    {
-      id: 7,
-      title: 'Offers',
-      icon: '🏷️',
-      action: () => navigation.navigate('OffersScreen'),
-    },
-    {
-      id: 8,
-      title: 'Refer & Earn',
-      icon: '👥',
-      action: () => navigation.navigate('ReferEarnScreen'),
-    },
-    {
-      id: 9,
-      title: 'Set Reminder',
-      icon: '⏰',
-      action: () => navigation.navigate('SetReminderScreen'),
-    },
-    {
-      id: 10,
-      title: 'Settings',
-      icon: '⚙️',
-      action: () => navigation.navigate('SettingsScreen'),
-    },
-    {
-      id: 11,
-      title: 'Sidebar Menu',
-      icon: '☰',
-      action: () => navigation.navigate('SidebarMenuScreen'),
-    },
-    {
-      id: 12,
-      title: 'Terms & Conditions',
-      icon: '📄',
-      action: () => navigation.navigate('TermsConditionsScreen'),
-    },
-    {
-      id: 13,
-      title: 'VIP Rewards',
-      icon: '👑',
-      action: () => navigation.navigate('VIPRewardsScreen'),
-    },
-    {
-      id: 14,
-      title: 'Charts',
-      icon: '📊',
-      action: () => navigation.navigate('ChartsScreen'),
-    },
-  ];
+  // Primary Navigation & User Account
+  {
+    id: 14,
+    title: 'VIP Rewards',
+    icon: '👑',
+    action: () => navigation.navigate('VIPRewardsScreen'),
+  },
+  {
+    id: 9,
+    title: 'Refer & Earn',
+    icon: '👥',
+    action: () => navigation.navigate('ReferEarnScreen'),
+  },
+  {
+    id: 8,
+    title: 'Offers',
+    icon: '🏷️',
+    action: () => navigation.navigate('OffersScreen'),
+  },
+  {
+    id: 2,
+    title: 'Enhanced Offers',
+    icon: '🎁',
+    action: () => navigation.navigate('EnhancedOffersScreen'),
+  },
+  {
+    id: 7,
+    title: 'Notifications',
+    icon: '🔔',
+    action: () => navigation.navigate('NotificationsScreen'),
+  },
+
+  // ---
+
+  // Settings & App Configuration
+  {
+    id: 11,
+    title: 'Settings',
+    icon: '⚙️',
+    action: () => navigation.navigate('SettingsScreen'),
+  },
+  {
+    id: 6,
+    title: 'Language',
+    icon: '🌐',
+    action: () => navigation.navigate('LanguageScreen'),
+  },
+  {
+    id: 10,
+    title: 'Set Reminder',
+    icon: '⏰',
+    action: () => navigation.navigate('SetReminderScreen'),
+  },
+  {
+    id: 4,
+    title: 'Game Rate',
+    icon: '🎯',
+    action: () => navigation.navigate('GameRateScreen'),
+  },
+
+  // ---
+
+  // Help & Information
+  {
+    id: 5,
+    title: 'How to Play',
+    icon: '❓',
+    action: () => navigation.navigate('HowToPlay'),
+  },
+  {
+    id: 3,
+    title: 'Feedback',
+    icon: '💬',
+    action: () => navigation.navigate('FeedbackScreen'),
+  },
+  {
+    id: 1,
+    title: 'About Screen',
+    icon: '👤',
+    action: () => navigation.navigate('AboutScreen'),
+  },
+
+  // ---
+
+  // Miscellaneous
+  {
+    id: 15,
+    title: 'Charts',
+    icon: '📊',
+    action: () => navigation.navigate('ChartsScreen'),
+  },
+  {
+    id: 12,
+    title: 'Sidebar Menu',
+    icon: '☰',
+    action: () => navigation.navigate('SidebarMenuScreen'),
+  },
+  {
+    id: 13,
+    title: 'Terms & Conditions',
+    icon: '📄',
+    action: () => navigation.navigate('TermsConditionsScreen'),
+  },
+];
 
   const quickActions = [
     {

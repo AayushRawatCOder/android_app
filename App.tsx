@@ -70,11 +70,16 @@ import AboutScreen from './src/screens/profile/AboutScreen';
 import EnhancedOffersScreen from './src/screens/profile/EnhancedOffersScreen';
 import FeedbackScreen from './src/screens/profile/FeedbackScreen';
 import GameRateScreen from './src/screens/profile/GameRateScreen';
+import MarketRateScreen from './src/screens/profile/GameRateScreen/MarketRateScreen';
+import StarlineRateScreen from './src/screens/profile/GameRateScreen/StarlineRateScreen';
+import JackpotRateScreen from './src/screens/profile/GameRateScreen/JackpotRateScreen';
+import DigitOneRateScreen from './src/screens/profile/GameRateScreen/DigitOneRateScreen';
 import NotificationsScreen from './src/screens/profile/NotificationsScreen';
 import OffersScreen from './src/screens/profile/OffersScreen';
 import ReferEarnScreen from './src/screens/profile/ReferEarnScreen';
 import SetReminderScreen from './src/screens/profile/SetReminderScreen';
 import SettingsScreen from './src/screens/profile/SettingsScreen';
+import LanguageScreen from './src/screens/profile/LanguageScreen/LanguageScreen'
 import SidebarMenuScreen from './src/screens/profile/SidebarMenuScreen';
 import TermsConditionsScreen from './src/screens/profile/TermsConditionsScreen';
 import VIPRewardsScreen from './src/screens/profile/VIPRewardsScreen';
@@ -268,6 +273,10 @@ const App: React.FC = () => {
           />
           <Stack.Screen name="FeedbackScreen" component={FeedbackScreen} />
           <Stack.Screen name="GameRateScreen" component={GameRateScreen} />
+          <Stack.Screen name="MarketRateScreen" component={MarketRateScreen} />
+        <Stack.Screen name="StarlineRateScreen" component={StarlineRateScreen} />
+        <Stack.Screen name="JackpotRateScreen" component={JackpotRateScreen} />
+        <Stack.Screen name="DigitOneRateScreen" component={DigitOneRateScreen} />
           <Stack.Screen
             name="NotificationsScreen"
             component={NotificationsScreen}
@@ -279,6 +288,7 @@ const App: React.FC = () => {
             component={SetReminderScreen}
           />
           <Stack.Screen name="SettingsScreen" component={SettingsScreen} />
+          <Stack.Screen name="LanguageScreen" component={LanguageScreen} />
           <Stack.Screen
             name="SidebarMenuScreen"
             component={SidebarMenuScreen}
