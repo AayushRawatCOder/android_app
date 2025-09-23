@@ -1,9 +1,14 @@
+// src/screens/HomeScreen.tsx
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList, Modal, Dimensions } from 'react-native';
-import Icon from 'react-native-vector-icons/Feather';
+import { View } from 'react-native';
+import AppHeader from '../../../components/common/AppHeader';
+import SidebarMenuScreen from '../../profile/SidebarMenuScreen';
 import { styles } from './HomeScreen.styles';
 import { useNavigation } from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/Feather';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import { FlatList, Modal, TouchableOpacity, Text, Dimensions } from 'react-native';
+import AnimatedSidebar from '../../profile/SidebarMenuScreen/AnimatedSidebar';
 
 type Game = {
   id: string;
@@ -21,6 +26,7 @@ type Game = {
 type RootStackParamList = {
   Home: undefined;
   GameDetails: { game: Game };
+  SidebarMenuScreen: undefined; 
 };
 
 type HomeScreenNav = NativeStackNavigationProp<RootStackParamList, 'Home'>;
@@ -28,6 +34,7 @@ type HomeScreenNav = NativeStackNavigationProp<RootStackParamList, 'Home'>;
 const HomeScreen: React.FC = () => {
   const [selectedGame, setSelectedGame] = useState<Game | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const navigation = useNavigation<HomeScreenNav>();
 
@@ -106,6 +113,14 @@ const HomeScreen: React.FC = () => {
     setSelectedGame(null);
   };
 
+  const handleMenuToggle = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
+  const handleSidebarClose = () => {
+    setIsSidebarOpen(false);
+  };
+
   const renderGameCard = ({ item }: { item: Game }) => (
     <TouchableOpacity
       style={[styles.gameCard, item.status === 'closed' ? styles.gameCardDisabled : null]}
@@ -142,6 +157,12 @@ const HomeScreen: React.FC = () => {
 
   return (
     <View style={styles.homeContainer}>
+       <AppHeader
+        balance={100}
+        navigation={navigation}
+        showMenuButton={true}
+        onMenuPress={handleMenuToggle}
+      /> 
       <View style={styles.actionButtons}>
         <TouchableOpacity style={[styles.pillButton, { backgroundColor: '#D70F2F' }]} activeOpacity={0.9}>
           <Ionicons name="play-circle" size={18} color="#FFFFFF" style={styles.pillIconLeft} />
@@ -204,6 +225,21 @@ const HomeScreen: React.FC = () => {
           </View>
         </View>
       </Modal>
+
+      {isSidebarOpen && (
+        <SidebarMenuScreen
+          navigation={navigation}
+          onClose={handleSidebarClose}
+        />
+      )}
+
+      <AnimatedSidebar
+  visible={isSidebarOpen}
+  onClose={handleSidebarClose}
+  navigation={navigation}
+  widthPct={0.84}
+  backdropOpacity={0.45}
+/>
     </View>
   );
 };

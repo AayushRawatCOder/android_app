@@ -23,11 +23,6 @@ const MainTabNavigator = () => {
 
     return (
       <View style={{ flex: 1, backgroundColor: '#F5F5F5' }}>
-        <AppHeader
-          balance={1500} // Example balance - you can make this dynamic
-          navigation={navigation}
-          showMenuButton={showMenuButton}
-        />
         <View style={{ flex: 1 }}>{children}</View>
       </View>
     );

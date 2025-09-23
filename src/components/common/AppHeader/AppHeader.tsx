@@ -6,20 +6,24 @@ import {
   TouchableOpacity,
   StatusBar,
   Platform,
+  Image,
 } from 'react-native';
 import { styles } from './AppHeader.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import appsIcon from '../../../assets/icons/firrapps.png';
 
 interface AppHeaderProps {
   balance?: number;
   navigation?: any;
   showMenuButton?: boolean;
+  onMenuPress?: () => void;
 }
 
 const AppHeader: React.FC<AppHeaderProps> = ({
   balance = 100,
   navigation,
   showMenuButton = false,
+  onMenuPress,
 }) => {
   const handleProfilePress = () => {
     if (navigation) {
@@ -34,23 +38,19 @@ const AppHeader: React.FC<AppHeaderProps> = ({
   };
 
   const handleMenuPress = () => {
-    if (navigation) {
-      navigation.navigate('SidebarMenuScreen');
+    if (onMenuPress) {
+      onMenuPress();
     }
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Status Bar Spacer */}
       <View style={styles.statusBarSpacer} />
-
-      {/* Header Content */}
       <View style={styles.headerContent}>
-        {/* Left Side - Dashboard Icon or Menu Button + SANA777 Logo */}
         <View style={styles.leftSection}>
           {showMenuButton ? (
             <TouchableOpacity style={styles.menuButton} onPress={handleMenuPress}>
-              <Text style={styles.menuIcon}>☰</Text>
+              <Image source={appsIcon} style={styles.illusImage} />
             </TouchableOpacity>
           ) : (
             <TouchableOpacity style={styles.dashboardButton} onPress={handleProfilePress}>
@@ -62,24 +62,18 @@ const AppHeader: React.FC<AppHeaderProps> = ({
               </View>
             </TouchableOpacity>
           )}
-
           <Text style={styles.logoText}>
             <Text style={styles.sanaText}>SANA</Text>
             <Text style={styles.numberText}>777</Text>
           </Text>
         </View>
-
-        {/* Right Side - Balance and Notification */}
         <View style={styles.rightSection}>
-          {/* Balance Display */}
           <View style={styles.balanceContainer}>
             <View style={styles.walletIconContainer}>
               <Text style={styles.walletIcon}>💳</Text>
             </View>
             <Text style={styles.balanceText}>₹{balance}</Text>
           </View>
-
-          {/* Notification Bell */}
           <TouchableOpacity style={styles.notificationButton} onPress={handleNotificationPress}>
             <Text style={styles.bellIcon}>🔔</Text>
           </TouchableOpacity>

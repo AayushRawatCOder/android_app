@@ -2,13 +2,13 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   Alert,
 } from 'react-native';
 import { styles } from './ProfileScreen.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../../../components/common/Button';
 
 const ProfileScreen: React.FC<NavigationProps> = ({ navigation }) => {
