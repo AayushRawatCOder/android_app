@@ -3,11 +3,11 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
 import { styles } from './GameRateScreen.styles';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
 
 const gameRates = [

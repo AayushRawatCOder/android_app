@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   Modal,
@@ -11,6 +10,7 @@ import {
 import { styles } from './VIPRewardsScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const VIPRewardsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [showThankYouModal, setShowThankYouModal] = useState(false);

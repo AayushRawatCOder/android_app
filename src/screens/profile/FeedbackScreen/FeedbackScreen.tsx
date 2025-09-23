@@ -3,12 +3,12 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TextInput,
   TouchableOpacity,
   Alert,
 } from 'react-native';
 import { styles } from './FeedbackScreen.styles';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
 

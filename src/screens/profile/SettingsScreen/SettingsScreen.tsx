@@ -3,13 +3,13 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   Switch,
   Alert,
 } from 'react-native';
 import { styles } from './SettingsScreen.styles';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
 
 const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {

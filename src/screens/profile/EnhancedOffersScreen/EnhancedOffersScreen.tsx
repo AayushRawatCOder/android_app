@@ -3,13 +3,13 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   Modal,
 } from 'react-native';
 import { styles } from './EnhancedOffersScreen.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../../../components/common/Button';
 
 interface OfferModal {

@@ -1,15 +1,42 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, FlatList, Image } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  FlatList,
+  Image,
+} from 'react-native';
 import { styles } from './ChartsScreen.styles';
 import { NavigationProps } from '../../../types';
 import Ionicons from 'react-native-vector-icons/Ionicons';
- // For arrow icon
+import { SafeAreaView } from 'react-native-safe-area-context';
+// For arrow icon
 
 const chartOptions = [
-  { id: 'market', title: 'Market Charts', description: 'Review your market charts with full details in one place', route: 'MarketChart' },
-  { id: 'starline', title: 'Starline Charts', description: 'Review your starline charts with full details in one place', route: 'StarlineChart' },
-  { id: 'jackpot', title: 'Jackpot Charts', description: 'Review your jackpot charts with full details in one place', route: 'JackpotChart' },
-  { id: 'digit', title: 'Digit One Charts', description: 'Review your digit One charts with full details in one place', route: 'DigitOneChart' },
+  {
+    id: 'market',
+    title: 'Market Charts',
+    description: 'Review your market charts with full details in one place',
+    route: 'MarketChart',
+  },
+  {
+    id: 'starline',
+    title: 'Starline Charts',
+    description: 'Review your starline charts with full details in one place',
+    route: 'StarlineChart',
+  },
+  {
+    id: 'jackpot',
+    title: 'Jackpot Charts',
+    description: 'Review your jackpot charts with full details in one place',
+    route: 'JackpotChart',
+  },
+  {
+    id: 'digit',
+    title: 'Digit One Charts',
+    description: 'Review your digit One charts with full details in one place',
+    route: 'DigitOneChart',
+  },
 ];
 
 const ChartsScreen: React.FC<NavigationProps> = ({ navigation }) => {
@@ -17,7 +44,10 @@ const ChartsScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+        <TouchableOpacity
+          onPress={() => navigation.goBack()}
+          style={styles.backButton}
+        >
           {/* <Ionicons name="arrow-back" size={22} color="#fff" /> */}
           <Text style={styles.backIcon}>←</Text>
         </TouchableOpacity>
@@ -28,7 +58,7 @@ const ChartsScreen: React.FC<NavigationProps> = ({ navigation }) => {
       {/* List */}
       <FlatList
         data={chartOptions}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         renderItem={({ item }) => (
           <TouchableOpacity
             style={styles.card}

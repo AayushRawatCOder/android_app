@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { View, Text, TouchableOpacity, FlatList, StyleSheet, Alert } from "react-native";
 import Ionicons from 'react-native-vector-icons/Ionicons';
-
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const languages = [
   "English",
@@ -36,6 +36,8 @@ const LanguageScreen = () => {
   };
 
   return (
+    <>
+     <SafeAreaView style={styles.safeArea}>
     <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
@@ -46,7 +48,6 @@ const LanguageScreen = () => {
       {/* Card */}
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Language Setting</Text>
-
         <FlatList
           data={languages}
           keyExtractor={(item) => item}
@@ -73,12 +74,18 @@ const LanguageScreen = () => {
         <Text style={styles.saveButtonText}>Save</Text>
       </TouchableOpacity>
     </View>
-  );
-};
+  </SafeAreaView>
+  </>
+);
+}
 
 export default LanguageScreen;
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#yourBackgroundColor', // Add a background color if needed
+  },
   container: {
     flex: 1,
     backgroundColor: "#d0e2d0",
