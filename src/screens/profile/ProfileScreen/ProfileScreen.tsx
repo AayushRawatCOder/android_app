@@ -1,4 +1,3 @@
-// src/screens/profile/ProfileScreen/ProfileScreen.tsx
 import React from 'react';
 import {
   View,
@@ -13,127 +12,160 @@ import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
 
 const ProfileScreen: React.FC<NavigationProps> = ({ navigation }) => {
+  
   const userData = {
     name: 'John Doe',
     phone: '+91 9876543210',
     email: 'john.doe@email.com',
-    balance: 1250.50,
+    balance: 1250.5,
     joinDate: 'March 2024',
   };
 
   const menuItems = [
-    {
-      id: 1,
-      title: 'About Screen',
-      icon: '👤',
-      action: () => navigation.navigate('AboutScreen')
-    },
-    {
-      id: 2,
-      title: 'Enhanced Offers',
-      icon: '🎁',
-      action: () => navigation.navigate('EnhancedOffersScreen')
-    },
-    {
-      id: 3,
-      title: 'Feedback',
-      icon: '💬',
-      action: () => navigation.navigate('FeedbackScreen')
-    },
-    {
-      id: 4,
-      title: 'Game Rate',
-      icon: '🎯',
-      action: () => navigation.navigate('GameRateScreen')
-    },
-    {
-      id: 5,
-      title: 'Notifications',
-      icon: '🔔',
-      action: () => navigation.navigate('NotificationsScreen')
-    },
-    {
-      id: 6,
-      title: 'Offers',
-      icon: '🏷️',
-      action: () => navigation.navigate('OffersScreen')
-    },
-    {
-      id: 7,
-      title: 'Refer & Earn',
-      icon: '👥',
-      action: () => navigation.navigate('ReferEarnScreen')
-    },
-    {
-      id: 8,
-      title: 'Set Reminder',
-      icon: '⏰',
-      action: () => navigation.navigate('SetReminderScreen')
-    },
-    {
-      id: 9,
-      title: 'Settings',
-      icon: '⚙️',
-      action: () => navigation.navigate('SettingsScreen')
-    },
-    {
-      id: 10,
-      title: 'Sidebar Menu',
-      icon: '☰',
-      action: () => navigation.navigate('SidebarMenuScreen')
-    },
-    {
-      id: 11,
-      title: 'Terms & Conditions',
-      icon: '📄',
-      action: () => navigation.navigate('TermsConditionsScreen')
-    },
-    {
-      id: 12,
-      title: 'VIP Rewards',
-      icon: '👑',
-      action: () => navigation.navigate('VIPRewardsScreen')
-    },
-  ];
+  // Primary Navigation & User Account
+  {
+    id: 14,
+    title: 'VIP Rewards',
+    icon: '👑',
+    action: () => navigation.navigate('VIPRewardsScreen'),
+  },
+  {
+    id: 9,
+    title: 'Refer & Earn',
+    icon: '👥',
+    action: () => navigation.navigate('ReferEarnScreen'),
+  },
+  {
+    id: 8,
+    title: 'Offers',
+    icon: '🏷️',
+    action: () => navigation.navigate('OffersScreen'),
+  },
+  {
+    id: 2,
+    title: 'Enhanced Offers',
+    icon: '🎁',
+    action: () => navigation.navigate('EnhancedOffersScreen'),
+  },
+  {
+    id: 7,
+    title: 'Notifications',
+    icon: '🔔',
+    action: () => navigation.navigate('NotificationsScreen'),
+  },
+
+  // ---
+
+  // Settings & App Configuration
+  {
+    id: 11,
+    title: 'Settings',
+    icon: '⚙️',
+    action: () => navigation.navigate('SettingsScreen'),
+  },
+  {
+    id: 6,
+    title: 'Language',
+    icon: '🌐',
+    action: () => navigation.navigate('LanguageScreen'),
+  },
+  {
+    id: 10,
+    title: 'Set Reminder',
+    icon: '⏰',
+    action: () => navigation.navigate('SetReminderScreen'),
+  },
+  {
+    id: 4,
+    title: 'Game Rate',
+    icon: '🎯',
+    action: () => navigation.navigate('GameRateScreen'),
+  },
+
+  // ---
+
+  // Help & Information
+  {
+    id: 5,
+    title: 'How to Play',
+    icon: '❓',
+    action: () => navigation.navigate('HowToPlay'),
+  },
+  {
+    id: 3,
+    title: 'Feedback',
+    icon: '💬',
+    action: () => navigation.navigate('FeedbackScreen'),
+  },
+  {
+    id: 1,
+    title: 'About Screen',
+    icon: '👤',
+    action: () => navigation.navigate('AboutScreen'),
+  },
+
+  // ---
+
+  // Miscellaneous
+  {
+    id: 15,
+    title: 'Charts',
+    icon: '📊',
+    action: () => navigation.navigate('ChartsScreen'),
+  },
+  {
+    id: 12,
+    title: 'Sidebar Menu',
+    icon: '☰',
+    action: () => navigation.navigate('SidebarMenuScreen'),
+  },
+  {
+    id: 13,
+    title: 'Terms & Conditions',
+    icon: '📄',
+    action: () => navigation.navigate('TermsConditionsScreen'),
+  },
+];
 
   const quickActions = [
     {
       title: 'Add Funds',
       action: () => navigation.navigate('AddFunds'),
-      color: '#4CAF50'
+      color: '#4CAF50',
     },
     {
       title: 'Withdraw',
       action: () => navigation.navigate('Withdraw'),
-      color: '#FF9800'
+      color: '#FF9800',
     },
     {
       title: 'History',
       action: () => navigation.navigate('DepositHistory'),
-      color: '#2196F3'
+      color: '#2196F3',
     },
   ];
 
   const handleLogout = () => {
-    Alert.alert(
-      'Logout',
-      'Are you sure you want to logout?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Logout',
-          style: 'destructive',
-          onPress: () => navigation.reset({
+    Alert.alert('Logout', 'Are you sure you want to logout?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Logout',
+        style: 'destructive',
+        onPress: () =>
+          navigation.reset({
             index: 0,
             routes: [{ name: 'Landing' }],
-          })
-        }
-      ]
-    );
+          }),
+      },
+    ]);
   };
 
   const getInitials = (name: string) => {
-    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+    return name
+      .split(' ')
+      .map(n => n[0])
+      .join('')
+      .toUpperCase();
   };
 
   return (
@@ -162,7 +194,9 @@ const ProfileScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
           <View style={styles.balanceContainer}>
             <Text style={styles.balanceLabel}>Wallet Balance</Text>
-            <Text style={styles.balanceAmount}>₹ {userData.balance.toFixed(2)}</Text>
+            <Text style={styles.balanceAmount}>
+              ₹ {userData.balance.toFixed(2)}
+            </Text>
           </View>
         </View>
 
@@ -172,7 +206,10 @@ const ProfileScreen: React.FC<NavigationProps> = ({ navigation }) => {
             {quickActions.map((action, index) => (
               <TouchableOpacity
                 key={index}
-                style={[styles.quickActionButton, { borderColor: action.color }]}
+                style={[
+                  styles.quickActionButton,
+                  { borderColor: action.color },
+                ]}
                 onPress={action.action}
               >
                 <Text style={[styles.quickActionText, { color: action.color }]}>

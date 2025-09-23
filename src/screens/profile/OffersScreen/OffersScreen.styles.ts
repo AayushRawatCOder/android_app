@@ -1,223 +1,325 @@
-// src/screens/profile/OffersScreen/OffersScreen.styles.ts
-
+// // src/screens/profile/OffersScreen/OffersScreen.styles.ts
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#f5f5f5',
+  },
+  
+  // Header Styles
+  headerContainer: {
+    backgroundColor: '#E53E3E', // Red background matching the image
+    paddingBottom: 10,
   },
   header: {
-    backgroundColor: '#E91E63',
-    paddingTop: 10,
-    paddingBottom: 15,
-    paddingHorizontal: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 5,
   },
   backButton: {
+    flex: 1,
+  },
+  headerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    flex: 1,
+  },
+  iconContainer: {
+    width: 24,
+    height: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 8,
   },
   backIcon: {
     color: '#FFFFFF',
-    fontSize: 20,
-    marginRight: 8,
+    fontSize: 18,
     fontWeight: 'bold',
   },
-  backText: {
+  headerTitle: {
     color: '#FFFFFF',
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
+    letterSpacing: 1,
   },
   notificationIcon: {
-    padding: 5,
+    padding: 8,
   },
   bellIcon: {
     fontSize: 20,
     color: '#FFFFFF',
   },
+
+  // Banner Styles
   bannerContainer: {
-    backgroundColor: '#E91E63',
-    paddingHorizontal: 20,
-    paddingBottom: 20,
+    backgroundColor: '#E53E3E',
+    paddingHorizontal: 16,
+    paddingBottom: 15,
   },
   banner: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: 8,
-    padding: 15,
+    backgroundColor: 'linear-gradient(135deg, #FF6B35, #F7931E)',
+    borderRadius: 12,
+    overflow: 'hidden',
+    minHeight: 100,
+  },
+  bannerImage: {
+    borderRadius: 12,
+  },
+  bannerContent: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
+    padding: 16,
+    backgroundColor: 'rgba(255, 107, 53, 0.9)', // Orange gradient overlay
+  },
+  bannerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  giftIcon: {
+    marginRight: 12,
+  },
+  giftEmoji: {
+    fontSize: 32,
+  },
+  bannerTextContainer: {
+    flex: 1,
   },
   bannerText: {
     color: '#FFFFFF',
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 4,
   },
   bannerSubtext: {
-    color: '#FFFFFF',
+    color: '#FFE4B5',
     fontSize: 14,
-    opacity: 0.9,
+    fontWeight: '500',
   },
-  tabsContainer: {
-    flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 20,
-    paddingVertical: 10,
+  bannerRight: {
     alignItems: 'center',
   },
+  coinsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    width: 60,
+  },
+  coinEmoji: {
+    fontSize: 20,
+    margin: 2,
+  },
+
+  // Tabs Styles
+  tabsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E0E0E0',
+  },
+  tabsWrapper: {
+    flexDirection: 'row',
+    flex: 1,
+  },
   tab: {
-    paddingHorizontal: 15,
     paddingVertical: 8,
+    paddingHorizontal: 16,
+    marginRight: 8,
     borderRadius: 20,
-    marginRight: 10,
+    backgroundColor: '#F5F5F5',
   },
   activeTab: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#E53E3E',
   },
   tabText: {
     fontSize: 14,
-    color: '#666',
     fontWeight: '500',
+    color: '#666666',
   },
   activeTabText: {
     color: '#FFFFFF',
+    fontWeight: '600',
   },
   timerIcon: {
-    marginLeft: 'auto',
-    padding: 5,
+    padding: 8,
   },
   timerText: {
-    fontSize: 16,
+    fontSize: 20,
   },
+
+  // Content Styles
   content: {
     flex: 1,
-    padding: 20,
+    paddingHorizontal: 16,
   },
   sectionTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 15,
-    marginTop: 10,
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#333333',
+    marginTop: 20,
+    marginBottom: 12,
+  },
+
+  // Offer Card Styles
+  offersContainer: {
+    gap: 12,
   },
   offerCard: {
-    backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    marginBottom: 15,
-    elevation: 3,
+    marginBottom: 12,
+    padding: 16,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
-    overflow: 'hidden',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 3,
   },
   offerHeader: {
-    alignItems: 'flex-end',
-    padding: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 8,
   },
-  statusBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 4,
-  },
-  statusText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: 'bold',
-  },
-  offerContent: {
-    padding: 20,
-    paddingTop: 0,
+  offerHeaderLeft: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
   },
   offerType: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: '600',
+    marginRight: 8,
     marginBottom: 4,
+  },
+  statusBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 10,
+    alignSelf: 'flex-start',
+  },
+  statusText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: 'bold',
+  },
+  percentageContainer: {
+    alignItems: 'flex-end',
   },
   offerPercentage: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#E91E63',
-    marginBottom: 4,
+    lineHeight: 36,
+  },
+  offerContent: {
+    marginTop: 8,
   },
   offerDescription: {
     fontSize: 14,
-    color: '#666',
-    marginBottom: 10,
+    color: '#666666',
+    marginBottom: 8,
+    lineHeight: 18,
   },
   offerDetails: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 15,
+    marginBottom: 12,
   },
   offerAmount: {
     fontSize: 12,
-    color: '#999',
+    color: '#888888',
+    fontWeight: '500',
   },
   offerActions: {
-    alignItems: 'flex-start',
+    alignItems: 'flex-end',
   },
+  claimButton: {
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    borderRadius: 15,
+    minWidth: 80,
+    alignItems: 'center',
+  },
+  claimButtonText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+
+  // Claimed Offer Card Styles
   claimedOfferCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 20,
-    marginBottom: 15,
-    elevation: 2,
+    padding: 16,
+    marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
     shadowOpacity: 0.1,
-    shadowRadius: 4,
+    shadowRadius: 3,
+    elevation: 3,
+    borderLeftWidth: 4,
+    borderLeftColor: '#4CAF50',
   },
   claimedHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 8,
   },
   claimedDate: {
     fontSize: 12,
-    color: '#666',
+    color: '#888888',
   },
   claimedBadge: {
     backgroundColor: '#4CAF50',
     paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 4,
+    paddingVertical: 2,
+    borderRadius: 10,
   },
   claimedText: {
     color: '#FFFFFF',
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: 'bold',
   },
   claimedAmount: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: 'bold',
     color: '#4CAF50',
     marginBottom: 4,
   },
   claimedTransaction: {
     fontSize: 14,
-    color: '#666',
-    marginBottom: 15,
+    color: '#666666',
+    marginBottom: 12,
   },
   claimedActions: {
-    alignItems: 'flex-start',
+    alignItems: 'flex-end',
   },
   expiredButton: {
-    backgroundColor: '#FF5722',
+    backgroundColor: '#F5F5F5',
     paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 4,
+    paddingVertical: 4,
+    borderRadius: 12,
   },
   expiredText: {
-    color: '#FFFFFF',
+    color: '#888888',
     fontSize: 12,
-    fontWeight: 'bold',
   },
+
+  // More Offers Styles
   moreOffersSection: {
     marginBottom: 20,
   },
@@ -226,87 +328,96 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 20,
-    marginBottom: 15,
-    elevation: 2,
+    padding: 16,
+    marginBottom: 12,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
     shadowOpacity: 0.1,
-    shadowRadius: 4,
+    shadowRadius: 3,
+    elevation: 3,
   },
   vipIcon: {
     fontSize: 24,
-    marginRight: 15,
+    marginRight: 12,
   },
   vipContent: {
     flex: 1,
   },
   vipTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 4,
+    fontWeight: '600',
+    color: '#333333',
+    marginBottom: 2,
   },
   vipDescription: {
-    fontSize: 14,
-    color: '#666',
+    fontSize: 12,
+    color: '#888888',
   },
   viewButton: {
-    backgroundColor: '#FF9800',
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-    borderRadius: 4,
+    backgroundColor: '#E53E3E',
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    borderRadius: 15,
   },
   viewButtonText: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: 'bold',
+    fontSize: 12,
+    fontWeight: '600',
   },
   audioSection: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 20,
-    elevation: 2,
+    padding: 16,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
     shadowOpacity: 0.1,
-    shadowRadius: 4,
+    shadowRadius: 3,
+    elevation: 3,
   },
   playButton: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    backgroundColor: '#E91E63',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 15,
+    marginRight: 12,
   },
   playIcon: {
     fontSize: 20,
-    color: '#FFFFFF',
   },
   audioText: {
-    fontSize: 16,
-    color: '#333',
+    fontSize: 14,
+    color: '#333333',
     fontWeight: '500',
   },
+
+  // Terms Styles
   termsSection: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 20,
+    padding: 16,
     marginBottom: 20,
-    elevation: 2,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
     shadowOpacity: 0.1,
-    shadowRadius: 4,
+    shadowRadius: 3,
+    elevation: 3,
   },
   termItem: {
-    fontSize: 14,
-    color: '#666',
-    marginBottom: 8,
-    lineHeight: 20,
+    fontSize: 12,
+    color: '#666666',
+    lineHeight: 18,
+    marginBottom: 4,
+  },
+
+  // Spacing
+  bottomSpacing: {
+    height: 20,
   },
 });
