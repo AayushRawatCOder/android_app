@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: dimensions.padding.container,
     paddingVertical: dimensions.padding.lg,
     paddingTop: dimensions.padding.xl,
+    height:80,
   },
   headerTitle: {
     fontSize: fonts.sizes.lg,

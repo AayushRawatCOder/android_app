@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { View, Text, TouchableOpacity, FlatList, StyleSheet, Alert } from "react-native";
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { NavigationProps } from "../../../types";
 
 const languages = [
   "English",
@@ -27,12 +28,16 @@ const languages = [
   "العربية",
 ];
 
-const LanguageScreen = () => {
+const LanguageScreen : React.FC<NavigationProps> = ({ navigation})=>{
   const [selectedLanguage, setSelectedLanguage] = useState("English");
 
   const handleSave = () => {
     // 👇 You can integrate i18n or AsyncStorage here
     Alert.alert(`Language set to: ${selectedLanguage}`);
+  };
+
+   const handleBack = () => {
+    navigation.goBack();
   };
 
   return (
@@ -41,7 +46,9 @@ const LanguageScreen = () => {
     <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <Ionicons name="arrow-back" size={24} color="white" />
+         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+                  <Text style={styles.backIcon}>←</Text>
+                </TouchableOpacity>
         <Text style={styles.headerText}>LANGUAGE</Text>
       </View>
 
@@ -62,7 +69,7 @@ const LanguageScreen = () => {
                   selectedLanguage === item ? "radio-button-on" : "radio-button-off"
                 }
                 size={22}
-                color={selectedLanguage === item ? "#d32f2f" : "gray"}
+                color={selectedLanguage === item ? "#D70F2F" : "gray"}
               />
             </TouchableOpacity>
           )}
@@ -84,25 +91,39 @@ export default LanguageScreen;
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#yourBackgroundColor', // Add a background color if needed
+    backgroundColor: '#F5F5F5',
   },
   container: {
     flex: 1,
-    backgroundColor: "#d0e2d0",
-    padding: 10,
   },
   header: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#d32f2f",
-    padding: 12,
-    borderRadius: 5,
+    backgroundColor: '#D70F2F',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    alignItems:'flex-end',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    height:90,
+  },
+  backButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  backIcon: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    marginRight: 8,
+    fontWeight: 'bold',
   },
   headerText: {
-    color: "white",
-    fontSize: 16,
-    marginLeft: 10,
-    fontWeight: "bold",
+    fontSize: 18,
+    fontWeight: 400,
+    color: '#FFFFFF',
+    letterSpacing: 1,
   },
   card: {
     backgroundColor: "white",
@@ -113,7 +134,7 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   cardTitle: {
-    backgroundColor: "#d32f2f",
+    backgroundColor: "#D70F2F",
     color: "white",
     textAlign: "center",
     paddingVertical: 8,
@@ -134,7 +155,7 @@ const styles = StyleSheet.create({
     color: "#333",
   },
   saveButton: {
-    backgroundColor: "#d32f2f",
+    backgroundColor: "#D70F2F",
     paddingVertical: 14,
     borderRadius: 8,
     alignItems: "center",

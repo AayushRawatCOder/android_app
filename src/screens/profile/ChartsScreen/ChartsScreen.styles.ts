@@ -4,14 +4,23 @@ export const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f4f7f9' },
 
   header: {
+    backgroundColor: '#D70F2F',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#c8102e',
-    padding: 15,
+    justifyContent: 'space-between',
+    alignItems:'flex-end',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    height:90,
   },
-  backButton: { padding: 5 },
+  backButton: { flexDirection: 'row',
+    alignItems: 'center', paddingRight:5},
   backIcon: { fontSize: 22, color: '#fff' },
-  headerTitle: { flex: 1, textAlign: 'center', fontSize: 18, fontWeight: 'bold', color: '#fff' },
+  headerTitle: { flex: 1, fontSize: 18, fontWeight: 'bold', color: '#fff' },
   placeholder: { width: 30 },
 
   card: {
@@ -27,7 +36,7 @@ export const styles = StyleSheet.create({
 
   tabRow: { flexDirection: 'row', margin: 15, borderRadius: 20, overflow: 'hidden', backgroundColor: '#eee' },
   tabButton: { flex: 1, padding: 10, alignItems: 'center' },
-  activeTab: { backgroundColor: '#c8102e' },
+  activeTab: { backgroundColor: '#D70F2F' },
   tabText: { color: '#fff', fontWeight: 'bold' },
 
   listItem: { flexDirection: 'row', alignItems: 'center', padding: 15, backgroundColor: '#fff', marginHorizontal: 15, marginVertical: 5, borderRadius: 8 },

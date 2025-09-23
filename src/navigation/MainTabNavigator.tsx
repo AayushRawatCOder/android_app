@@ -13,6 +13,7 @@ import HelpSupportScreen from '../screens/support/HelpSupportScreen';
 // Import the new AppHeader
 import AppHeader from '../components/common/AppHeader';
 import BidHistoryScreen from '../screens/mybids/BidHistoryScreen';
+import BidsMainScreen from '../screens/mybids/BidsMainScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -61,7 +62,7 @@ const MainTabNavigator = () => {
       >
         {({ navigation, route }) => (
           <ScreenWithHeader>
-            <BidHistoryScreen navigation={navigation} route={route} />
+            <BidsMainScreen navigation={navigation} route={route} />
           </ScreenWithHeader>
         )}
       </Tab.Screen>

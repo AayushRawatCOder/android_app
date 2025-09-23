@@ -91,7 +91,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import MarketResultHistory from './src/screens/mybids/MarketResultHistory/MarketResultHistory';
 import DigitOneResultHistory from './src/screens/mybids/DigitOneResultHistory/DigitOneResultHistory';
 import JackpotResultHistory from './src/screens/mybids/JackpotResultHistory/JackpotResultHistory';
-import SingleResultHistory from './src/screens/mybids/StarlineResultHistory/StarlineResultHistory';
 import StarlineResultHistory from './src/screens/mybids/StarlineResultHistory/StarlineResultHistory';
 
 // CORRECTED: Fix the import path for BidHistoryScreen
@@ -306,9 +305,13 @@ const App: React.FC = () => {
           />
           <Stack.Screen name="VIPRewardsScreen" component={VIPRewardsScreen} />
 
-          {/* Other Screens */}
+          {/* Bid Screens */}
+          <Stack.Screen name="BidHistoryScreen" component={BidHistoryScreen} />
           <Stack.Screen name="GameDetails" component={GameDetailsScreen} />
-          <Stack.Screen name="BidHistory" component={BidHistoryScreen} />
+          <Stack.Screen name="MarketResultHistory" component={MarketResultHistory} />
+          <Stack.Screen name="StarlineResultHistory" component={StarlineResultHistory} />
+          <Stack.Screen name="JackpotResultHistory" component={JackpotResultHistory} />
+          <Stack.Screen name="DigitOneResultHistory" component={DigitOneResultHistory} />
         </Stack.Navigator>
       </NavigationContainer>
   </SafeAreaProvider>

@@ -8,8 +8,7 @@ import {
   Switch,
   Image,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { styles } from './SidebarMenuScreen.styles';
+import {styles} from './SidebarMenuScreen.styles'
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
 import alarmClockIcon from '../../../assets/icons/fi-rr-alarm-clock.png';
@@ -84,7 +83,7 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
     { id: 2, title: 'How to play', icon: interrogationIcon, screen: 'HowToPlayScreen' },
     { id: 3, title: 'Charts', icon: chartIcon, screen: 'ChartsScreen' },
     { id: 4, title: 'Game Rate', icon: groupIcon, screen: 'GameRateScreen' },
-    { id: 5, title: 'Feedback', icon: likeIcon, screen: 'Feedback' },
+    { id: 5, title: 'Feedback', icon: likeIcon, screen: 'FeedbackScreen' },
     { id: 6, title: 'Change MPIN', icon: unlockIcon, screen: 'ChangeMPIN' },
     { id: 7, title: 'Languages', icon: translateIcon, screen: 'LanguageScreen' },
     { id: 8, title: 'Offers', icon: giftIcon, screen: 'OffersScreen' },

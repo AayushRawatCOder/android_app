@@ -20,8 +20,8 @@ const TermsConditionsScreen: React.FC<NavigationProps> = ({ navigation }) => {
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
           <Text style={styles.backIcon}>←</Text>
-          <Text style={styles.backText}>TERMS & CONDITIONS</Text>
         </TouchableOpacity>
+        <Text style={styles.backText}>TERMS & CONDITIONS</Text>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>

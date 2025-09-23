@@ -198,8 +198,9 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.backButtonText}>‹ Settings</Text>
+          <Text style={styles.backIcon}>←</Text>
         </TouchableOpacity>
+          <Text style={styles.backButtonText}>Settings</Text>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>

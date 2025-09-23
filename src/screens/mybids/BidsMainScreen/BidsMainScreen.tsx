@@ -26,7 +26,7 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market bids with full details in one place',
       icon: gavelIcon,
       backgroundColor: '#D32F2F',
-      screen: 'BidHistory',
+      screen: 'BidHistoryScreen',
     },
     {
       id: 'starlineHistory',

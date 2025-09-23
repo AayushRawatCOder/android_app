@@ -7,13 +7,15 @@ import {
   FlatList,
   Modal,
   StatusBar,
-  Dimensions,
   Image,
 } from 'react-native';
-import { styles } from './BidHistoryScreen.styles';
-import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import { styles } from './BidHistoryScreen.styles';
 import FilterIcon from '../../../assets/icons/filter-f 1.png';
+
+type PlayType = 'Open' | 'Close';
+type BidStatus = 'win' | 'loss' | 'pending' | 'hold';
 
 interface BidHistoryItem {
   id: number;
@@ -23,9 +25,9 @@ interface BidHistoryItem {
   digit: string;
   date: string;
   time: string;
-  playType: 'Open' | 'Close';
+  playType: PlayType;
   bidId: string;
-  status: 'win' | 'loss' | 'pending' | 'hold';
+  status: BidStatus;
   statusText: string;
   backgroundColor: string;
 }
@@ -36,9 +38,30 @@ interface FilterState {
   games: { [key: string]: boolean };
 }
 
-const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
-  const [filterModalVisible, setFilterModalVisible] = useState(false);
-  const [selectedFilters, setSelectedFilters] = useState<FilterState>({
+type BidHistoryRouteParams = {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: string;
+  backgroundColor: string;
+  // Optional: allow screen caller to seed filters or items
+  initialFilters?: Partial<FilterState>;
+  items?: BidHistoryItem[];
+};
+
+const BidHistoryScreen: React.FC = () => {
+  const route = useRoute();
+  const navigation = useNavigation();
+  const {
+    title,
+    subtitle,
+    icon,
+    backgroundColor,
+    initialFilters,
+    items,
+  } = route.params as BidHistoryRouteParams;
+
+  const defaultFilters: FilterState = {
     gameType: { open: false, close: false },
     winningStatus: { placed: false, win: true, loss: false, hold: false },
     games: {
@@ -56,9 +79,18 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       milanNight: false,
       rajdhaniNight: false,
     },
+  };
+
+  const [filterModalVisible, setFilterModalVisible] = useState(false);
+  const [selectedFilters, setSelectedFilters] = useState<FilterState>({
+    ...defaultFilters,
+    ...initialFilters,
+    gameType: { ...defaultFilters.gameType, ...(initialFilters?.gameType || {}) },
+    winningStatus: { ...defaultFilters.winningStatus, ...(initialFilters?.winningStatus || {}) },
+    games: { ...defaultFilters.games, ...(initialFilters?.games || {}) },
   });
 
-  const allBidHistory: BidHistoryItem[] = [
+  const fallbackItems: BidHistoryItem[] = [
     {
       id: 1,
       game: 'KRANTI MORNING',
@@ -102,6 +134,8 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       backgroundColor: '#F44336',
     },
   ];
+
+  const allBidHistory: BidHistoryItem[] = items && items.length ? items : fallbackItems;
 
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
@@ -181,10 +215,10 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
     setSelectedFilters({
       gameType: { open: false, close: false },
       winningStatus: { placed: false, win: false, loss: false, hold: false },
-      games: Object.keys(selectedFilters.games).reduce((acc, key) => ({
-        ...acc,
-        [key]: false,
-      }), {}),
+      games: Object.keys(selectedFilters.games).reduce((acc, key) => {
+        acc[key] = false;
+        return acc;
+      }, {} as Record<string, boolean>),
     });
   };
 
@@ -194,7 +228,7 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   };
 
   const getAppliedFiltersSummary = () => {
-    const filters = [];
+    const filters: string[] = [];
     if (selectedFilters.gameType.open) filters.push('Open');
     if (selectedFilters.gameType.close) filters.push('Close');
     Object.entries(selectedFilters.winningStatus)
@@ -241,7 +275,7 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const renderFilterModal = () => (
     <Modal
       visible={filterModalVisible}
-      transparent={true}
+      transparent
       animationType="slide"
       onRequestClose={() => setFilterModalVisible(false)}
     >
@@ -270,6 +304,7 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 </TouchableOpacity>
               </View>
             </View>
+
             <View style={styles.filterSection}>
               <Text style={styles.filterSectionTitle}>By Winning Status</Text>
               <View style={styles.checkboxGrid}>
@@ -303,6 +338,7 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 </TouchableOpacity>
               </View>
             </View>
+
             <View style={styles.filterSection}>
               <Text style={styles.filterSectionTitle}>By Games</Text>
               <View style={styles.gamesGrid}>
@@ -319,6 +355,7 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
               </View>
             </View>
           </ScrollView>
+
           <View style={styles.filterActions}>
             <TouchableOpacity
               style={styles.cancelButton}
@@ -341,7 +378,6 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const renderPagination = () => {
     const totalItems = filteredBidHistory.length;
     const totalPages = Math.ceil(totalItems / itemsPerPage);
-
     if (totalPages <= 1) return null;
 
     return (
@@ -355,13 +391,13 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
             Previous
           </Text>
         </TouchableOpacity>
+
         <View style={styles.pageNumbers}>
           <Text style={styles.pageNumberText}>{currentPage}</Text>
-          {currentPage < totalPages && (
-            <Text style={styles.pageNumberText}>...</Text>
-          )}
+          {currentPage < totalPages && <Text style={styles.pageNumberText}>...</Text>}
           <Text style={styles.pageNumberText}>{totalPages}</Text>
         </View>
+
         <TouchableOpacity
           style={styles.paginationButton}
           onPress={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
@@ -375,16 +411,21 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
     );
   };
 
+  const pagedData = filteredBidHistory.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="#D70F2F" barStyle="light-content" />
+      <StatusBar backgroundColor={backgroundColor || '#D70F2F'} barStyle="light-content" />
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.headerLeft}
           onPress={() => navigation.goBack()}
         >
           <Text style={styles.backIcon}>←</Text>
-          <Text style={styles.headerTitle}>Bid HISTORY</Text>
+          <Text style={styles.headerTitle}>{title || 'Bid HISTORY'}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.filterButton}
@@ -401,13 +442,15 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Text style={styles.clearFiltersText}>Clear Filter</Text>
         </TouchableOpacity>
       </View>
+
       <View style={styles.appliedFiltersContainer}>
         <Text style={styles.appliedFiltersText}>
           Applied Filters: {getAppliedFiltersSummary()}
         </Text>
       </View>
+
       <FlatList
-        data={filteredBidHistory.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)}
+        data={pagedData}
         renderItem={renderBidCard}
         keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.listContainer}
@@ -420,6 +463,7 @@ const BidHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </View>
         )}
       />
+
       {renderFilterModal()}
     </SafeAreaView>
   );

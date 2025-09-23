@@ -10,7 +10,6 @@ import { Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './HowToPlayScreen.styles.ts';
 import { NavigationProps } from '../../../types';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 const HowToPlayScreen: React.FC<NavigationProps> = ({ navigation }) => {
   // Mock data for tutorial videos
