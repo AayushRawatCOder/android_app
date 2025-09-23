@@ -45,7 +45,10 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
     if (onClose) onClose();
     if (screenName === 'Logout') {
       handleLogout();
-    } else {
+    }else if(screenName && screenName !== 'Logout'){
+         navigation.navigate(screenName)
+    }
+     else {
       Alert.alert('Coming Soon', `${title} feature will be available soon!`);
     }
   };
@@ -76,18 +79,18 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
   const getInitials = (name: string) => name.slice(1, 2).toUpperCase();
 
   const menuItems = [
-    { id: 1, title: 'Set Reminder', icon: alarmClockIcon, screen: 'SetReminder' },
-    { id: 2, title: 'How to play', icon: interrogationIcon, screen: 'HowToPlay' },
-    { id: 3, title: 'Charts', icon: chartIcon, screen: 'Charts' },
-    { id: 4, title: 'Game Rate', icon: groupIcon, screen: 'GameRate' },
+    { id: 1, title: 'Set Reminder', icon: alarmClockIcon, screen: 'SetReminderScreen' },
+    { id: 2, title: 'How to play', icon: interrogationIcon, screen: 'HowToPlayScreen' },
+    { id: 3, title: 'Charts', icon: chartIcon, screen: 'ChartsScreen' },
+    { id: 4, title: 'Game Rate', icon: groupIcon, screen: 'GameRateScreen' },
     { id: 5, title: 'Feedback', icon: likeIcon, screen: 'Feedback' },
     { id: 6, title: 'Change MPIN', icon: unlockIcon, screen: 'ChangeMPIN' },
-    { id: 7, title: 'Languages', icon: translateIcon, screen: 'Languages' },
-    { id: 8, title: 'Offers', icon: giftIcon, screen: 'Offers' },
-    { id: 9, title: 'Terms & Conditions', icon: taskIcon, screen: 'TermsConditions' },
+    { id: 7, title: 'Languages', icon: translateIcon, screen: 'LanguageScreen' },
+    { id: 8, title: 'Offers', icon: giftIcon, screen: 'OffersScreen' },
+    { id: 9, title: 'Terms & Conditions', icon: taskIcon, screen: 'TermsConditionsScreen' },
     { id: 10, title: 'About', icon: PersonIcon, screen: 'About' },
-    { id: 11, title: 'Settings', icon: settingsIcon, screen: 'Settings' },
-    { id: 12, title: 'Share Application', icon: shareIcon, screen: 'ShareApp' },
+    { id: 11, title: 'Settings', icon: settingsIcon, screen: 'SettingsScreen' },
+    { id: 12, title: 'Share Application', icon: shareIcon, screen: 'ReferEarnScreen' },
     { id: 13, title: 'Log Out', icon: logoutIcon, screen: 'Logout' },
   ];
 
