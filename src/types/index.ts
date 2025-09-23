@@ -1,7 +1,8 @@
 // src/types/index.ts - Updated with all wallet navigation routes
+import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { ViewStyle, TextStyle } from 'react-native';
-
+const navigation = useNavigation();
 // Navigation types - Updated to match your complete wallet structure
 export interface NavigationProps {
   navigation: any;

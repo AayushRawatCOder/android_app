@@ -1,4 +1,3 @@
-// src/screens/profile/OffersScreen/OffersScreen.tsx
 import React, { useState } from 'react';
 import {
   View,
@@ -7,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
+  ImageBackground,
 } from 'react-native';
 import { styles } from './OffersScreen.styles';
 import { NavigationProps } from '../../../types';
@@ -23,9 +23,10 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       type: 'First Deposit Bonus',
       percentage: '100%',
       description: 'Get 100% match bonus',
-      minAmount: '₹1',
-      maxAmount: 'Max: ₹5,000',
+      minAmount: 'Min ₹1',
+      maxAmount: 'Max ₹5,000',
       color: '#4CAF50',
+      bgColor: '#E8F5E8',
       status: 'NEW',
       claimed: false
     },
@@ -37,6 +38,7 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       minAmount: 'Min ₹1',
       maxAmount: 'Max ₹5000',
       color: '#FF5722',
+      bgColor: '#FFE8E1',
       status: 'HOT',
       claimed: false
     },
@@ -48,6 +50,7 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       minAmount: 'Min ₹100',
       maxAmount: 'Max ₹5000',
       color: '#2196F3',
+      bgColor: '#E3F2FD',
       status: 'NEW',
       claimed: false
     }
@@ -79,30 +82,34 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
   };
 
   const renderOfferCard = (offer: any) => (
-    <View key={offer.id} style={styles.offerCard}>
+    <View key={offer.id} style={[styles.offerCard, { backgroundColor: offer.bgColor }]}>
       <View style={styles.offerHeader}>
-        <View style={[styles.statusBadge, { backgroundColor: offer.color }]}>
-          <Text style={styles.statusText}>{offer.status}</Text>
+        <View style={styles.offerHeaderLeft}>
+          <Text style={[styles.offerType, { color: offer.color }]}>{offer.type}</Text>
+          <View style={[styles.statusBadge, { backgroundColor: offer.color }]}>
+            <Text style={styles.statusText}>{offer.status}</Text>
+          </View>
+        </View>
+        <View style={styles.percentageContainer}>
+          <Text style={[styles.offerPercentage, { color: offer.color }]}>{offer.percentage}</Text>
         </View>
       </View>
 
       <View style={styles.offerContent}>
-        <Text style={styles.offerType}>{offer.type}</Text>
-        <Text style={styles.offerPercentage}>{offer.percentage}</Text>
         <Text style={styles.offerDescription}>{offer.description}</Text>
-
+        
         <View style={styles.offerDetails}>
           <Text style={styles.offerAmount}>{offer.minAmount}</Text>
           <Text style={styles.offerAmount}>{offer.maxAmount}</Text>
         </View>
 
         <View style={styles.offerActions}>
-          <Button
-            title="Claim Now"
+          <TouchableOpacity 
+            style={[styles.claimButton, { backgroundColor: offer.color }]}
             onPress={() => handleClaimOffer(offer.id)}
-            variant="primary"
-            size="small"
-          />
+          >
+            <Text style={styles.claimButtonText}>Claimed</Text>
+          </TouchableOpacity>
         </View>
       </View>
     </View>
@@ -130,43 +137,77 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
-          <Text style={styles.backText}>OFFERS</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.notificationIcon}>
-          <Text style={styles.bellIcon}>🔔</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.bannerContainer}>
-        <View style={styles.banner}>
-          <Text style={styles.bannerText}>Complete Download offers</Text>
-          <Text style={styles.bannerSubtext}>Earn Money Daily</Text>
+      {/* Header with gradient background */}
+      <View style={styles.headerContainer}>
+        <View style={styles.header}>
+          <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+            <View style={styles.headerLeft}>
+              <View style={styles.iconContainer}>
+                <Text style={styles.backIcon}>←</Text>
+              </View>
+              <Text style={styles.headerTitle}>OFFERS</Text>
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.notificationIcon}>
+            <Text style={styles.bellIcon}>🔔</Text>
+          </TouchableOpacity>
         </View>
       </View>
 
+      {/* Banner Section */}
+      <View style={styles.bannerContainer}>
+        <ImageBackground 
+          style={styles.banner}
+          imageStyle={styles.bannerImage}
+        >
+          <View style={styles.bannerContent}>
+            <View style={styles.bannerLeft}>
+              <View style={styles.giftIcon}>
+                <Text style={styles.giftEmoji}>🎁</Text>
+              </View>
+              <View style={styles.bannerTextContainer}>
+                <Text style={styles.bannerText}>Complete Download offers 🎉</Text>
+                <Text style={styles.bannerSubtext}>Earn Money Daily</Text>
+              </View>
+            </View>
+            <View style={styles.bannerRight}>
+              <View style={styles.coinsContainer}>
+                <Text style={styles.coinEmoji}>🪙</Text>
+                <Text style={styles.coinEmoji}>🪙</Text>
+                <Text style={styles.coinEmoji}>🪙</Text>
+              </View>
+            </View>
+          </View>
+        </ImageBackground>
+      </View>
+
+      {/* Tabs Section */}
       <View style={styles.tabsContainer}>
-        {tabs.map((tab) => (
-          <TouchableOpacity
-            key={tab}
-            style={[styles.tab, selectedTab === tab && styles.activeTab]}
-            onPress={() => setSelectedTab(tab)}
-          >
-            <Text style={[styles.tabText, selectedTab === tab && styles.activeTabText]}>
-              {tab}
-            </Text>
-          </TouchableOpacity>
-        ))}
+        <View style={styles.tabsWrapper}>
+          {tabs.map((tab) => (
+            <TouchableOpacity
+              key={tab}
+              style={[styles.tab, selectedTab === tab && styles.activeTab]}
+              onPress={() => setSelectedTab(tab)}
+            >
+              <Text style={[styles.tabText, selectedTab === tab && styles.activeTabText]}>
+                {tab}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
         <TouchableOpacity style={styles.timerIcon}>
           <Text style={styles.timerText}>⏰</Text>
         </TouchableOpacity>
       </View>
 
+      {/* Content */}
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.sectionTitle}>Featured Offers</Text>
-        {offers.map(renderOfferCard)}
+        <Text style={styles.sectionTitle}>Offers</Text>
+        
+        <View style={styles.offersContainer}>
+          {offers.map(renderOfferCard)}
+        </View>
 
         <Text style={styles.sectionTitle}>More Offers</Text>
         <View style={styles.moreOffersSection}>
@@ -200,6 +241,8 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
         {/* Show claimed offers for user's reference */}
         <Text style={styles.sectionTitle}>Your Claimed Offers</Text>
         {claimedOffers.map(renderClaimedOfferCard)}
+        
+        <View style={styles.bottomSpacing} />
       </ScrollView>
     </SafeAreaView>
   );

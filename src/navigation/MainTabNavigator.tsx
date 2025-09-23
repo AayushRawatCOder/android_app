@@ -13,7 +13,9 @@ import HelpSupportScreen from '../screens/support/HelpSupportScreen';
 // Import the new AppHeader
 import AppHeader from '../components/common/AppHeader';
 import BidHistoryScreen from '../screens/mybids/BidHistoryScreen';
+
 import BidsMainScreen from '../screens/mybids/BidsMainScreen';
+
 
 const Tab = createBottomTabNavigator();
 
@@ -29,9 +31,7 @@ const MainTabNavigator = () => {
           navigation={navigation}
           showMenuButton={showMenuButton}
         />
-        <View style={{ flex: 1 }}>
-          {children}
-        </View>
+        <View style={{ flex: 1 }}>{children}</View>
       </View>
     );
   };
@@ -68,6 +68,7 @@ const MainTabNavigator = () => {
         }}
       >
         {({ navigation, route }) => (
+
             <BidsMainScreen navigation={navigation} route={route} />
         )}
       </Tab.Screen>
@@ -91,15 +92,17 @@ const MainTabNavigator = () => {
         name="Home"
         options={{
           tabBarIcon: ({ focused }) => (
-            <View style={{
-              width: 50,
-              height: 50,
-              borderRadius: 25,
-              backgroundColor: focused ? '#E91E63' : '#999',
-              justifyContent: 'center',
-              alignItems: 'center',
-              marginTop: -10, // Lift the home button slightly
-            }}>
+            <View
+              style={{
+                width: 50,
+                height: 50,
+                borderRadius: 25,
+                backgroundColor: focused ? '#E91E63' : '#999',
+                justifyContent: 'center',
+                alignItems: 'center',
+                marginTop: -10, // Lift the home button slightly
+              }}
+            >
               <Text style={{ fontSize: 24, color: '#FFFFFF' }}>🏠</Text>
             </View>
           ),
