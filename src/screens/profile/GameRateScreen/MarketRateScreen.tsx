@@ -1,7 +1,8 @@
 // src/screens/profile/GameRateScreen/MarketRateScreen.tsx
 import React from 'react';
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { styles } from './RateDetail.styles.ts';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
 
 const MarketRateScreen: React.FC<NavigationProps> = ({ navigation }) => {

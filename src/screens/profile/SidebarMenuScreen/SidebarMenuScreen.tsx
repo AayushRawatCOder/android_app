@@ -3,11 +3,11 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './SidebarMenuScreen.styles';
 import { NavigationProps } from '../../../types';
 

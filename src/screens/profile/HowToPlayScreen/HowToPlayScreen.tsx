@@ -5,9 +5,9 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
-  SafeAreaView,
 } from 'react-native';
 import { Linking } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './HowToPlayScreen.styles.ts';
 import { NavigationProps } from '../../../types';
 

@@ -2,7 +2,6 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   Alert,
@@ -10,6 +9,7 @@ import {
 import { styles } from './ProfileScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ProfileScreen: React.FC<NavigationProps> = ({ navigation }) => {
   

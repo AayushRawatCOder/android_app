@@ -1,6 +1,7 @@
 import React from 'react';
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { styles } from './RateDetail.styles';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
 
 const JackpotRateScreen: React.FC<NavigationProps> = ({ navigation }) => {

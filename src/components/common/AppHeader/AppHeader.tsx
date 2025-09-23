@@ -49,7 +49,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({
         {/* Left Side - Dashboard Icon or Menu Button + SANA777 Logo */}
         <View style={styles.leftSection}>
           {showMenuButton ? (
-            <TouchableOpacity style={styles.menuButton} onPress={handleMenuPress}>
+            <TouchableOpacity style={styles.menuButton} onPress={handleProfilePress}>
               <Text style={styles.menuIcon}>☰</Text>
             </TouchableOpacity>
           ) : (
