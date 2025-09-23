@@ -3,13 +3,13 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TouchableOpacity,
   Modal,
 } from 'react-native';
 import { styles } from './WithdrawalClosedModal.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface WithdrawalClosedModalProps extends NavigationProps {
   visible: boolean;

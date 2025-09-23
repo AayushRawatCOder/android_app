@@ -1,101 +1,80 @@
-// 2. src/screens/auth/LoginScreen/LoginScreen.styles.ts
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F5F5F5',
   },
   content: {
     flex: 1,
-    paddingHorizontal: 20,
-    paddingVertical: 32,
-    justifyContent: 'space-between',
-  },
-  logoContainer: {
-    alignItems: 'center',
-    paddingTop: 32,
-  },
-  logo: {
-    fontSize: 48,
-    fontWeight: 'bold',
-    color: '#E91E63',
-    letterSpacing: 2,
-  },
-  formContainer: {
-    flex: 2,
-    justifyContent: 'center',
-    gap: 24,
+    paddingHorizontal: 24,
+    paddingTop: 60,
   },
   header: {
-    alignItems: 'center',
-    marginBottom: 32,
+    alignItems: 'flex-start',
+    marginBottom: 80,
   },
   iconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: '#FCE4EC',
-    justifyContent: 'center',
+    flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 24,
+    marginBottom: 8,
   },
   icon: {
-    fontSize: 32,
+    fontSize: 16,
     color: '#E91E63',
+    marginRight: 8,
   },
   title: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: 16,
+    fontWeight: '600',
     color: '#E91E63',
-    letterSpacing: 1,
+    letterSpacing: 0.5,
   },
-  inputContainer: {
-    marginBottom: 16,
+  formContainer: {
+    flex: 1,
+    paddingTop: 40,
   },
-  input: {
-    height: 50,
+  subtitle: {
+    fontSize: 16,
+    color: '#424242',
+    marginBottom: 40,
+    fontWeight: '400',
+  },
+  inputWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
     borderWidth: 1,
     borderColor: '#E0E0E0',
     borderRadius: 8,
-    paddingHorizontal: 16,
-    fontSize: 16,
     backgroundColor: '#FFFFFF',
-    color: '#212121',
+    paddingHorizontal: 16,
+    height: 50,
+    marginBottom: 24,
   },
-  forgotPasswordContainer: {
-    alignItems: 'flex-end',
-    marginBottom: 8,
+  phoneIconContainer: {
+    marginRight: 12,
   },
-  forgotPasswordText: {
-    fontSize: 14,
-    color: '#E91E63',
-    textDecorationLine: 'underline',
-    fontWeight: '500',
-  },
-  loginButton: {
-    marginTop: 16,
-  },
-  linkContainer: {
-    alignItems: 'center',
-    marginTop: 24,
-  },
-  link: {
+  phoneIcon: {
     fontSize: 16,
     color: '#757575',
-    textAlign: 'center',
   },
-  linkBold: {
-    fontWeight: 'bold',
-    color: '#E91E63',
+  input: {
+    flex: 1,
+    fontSize: 16,
+    color: '#212121',
+    paddingVertical: 0,
   },
   footerContainer: {
+    position: 'absolute',
+    bottom: 40,
+    left: 24,
+    right: 24,
     alignItems: 'center',
-    paddingBottom: 32,
   },
   footerText: {
-    fontSize: 14,
-    color: '#757575',
-    fontWeight: '500',
+    fontSize: 12,
+    color: '#9E9E9E',
+    textAlign: 'center',
+    lineHeight: 16,
   },
 });

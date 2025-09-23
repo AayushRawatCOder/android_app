@@ -1,15 +1,20 @@
-// src/screens/history/HistoryScreen/BidsMainScreen.tsx - Production Version
 import React, { useState } from 'react';
 import {
   View,
   Text,
   ScrollView,
-  SafeAreaView,
   TouchableOpacity,
   StatusBar,
+  Image
 } from 'react-native';
 import { styles } from './BidsMainScreen.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import appsIcon from '../../../assets/icons/fi-rr-apps.png';
+import gavelIcon from '../../../assets/icons/gavel-svgrepo1.png';
+import starIcon from '../../../assets/icons/thinsmooth.png';
+import jackpotIcon from '../../../assets/icons/digitox-svgrepo.png';
+import digitOneIcon from '../../../assets/icons/Vector.png';
 
 const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [activeTab, setActiveTab] = useState('bid');
@@ -19,33 +24,33 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
       id: 'bidHistory',
       title: 'Bid History',
       subtitle: 'Review your market bids with full details in one place',
-      icon: '🏆',
-      backgroundColor: '#E91E63',
-      screen: 'BidHistory'
+      icon: gavelIcon,
+      backgroundColor: '#D32F2F',
+      screen: 'BidHistory',
     },
     {
       id: 'starlineHistory',
       title: 'Starline History',
       subtitle: 'Review your market bids with full details in one place',
-      icon: '⭐',
-      backgroundColor: '#E91E63',
-      screen: 'StarlineBidHistory'
+      icon: starIcon,
+      backgroundColor: '#D32F2F',
+      screen: 'StarlineBidHistory',
     },
     {
       id: 'jackpotHistory',
       title: 'Jackpot History',
       subtitle: 'Review your market bids with full details in one place',
-      icon: '🎰',
-      backgroundColor: '#E91E63',
-      screen: 'JackpotBidHistory'
+      icon: jackpotIcon,
+      backgroundColor: '#D32F2F',
+      screen: 'JackpotBidHistory',
     },
     {
       id: 'digitOneHistory',
       title: 'Digit One History',
       subtitle: 'Review your market bids with full details in one place',
-      icon: '🔢',
-      backgroundColor: '#E91E63',
-      screen: 'DigitOneBidHistory'
+      icon: digitOneIcon,
+      backgroundColor: '#D32F2F',
+      screen: 'DigitOneBidHistory',
     },
   ];
 
@@ -54,43 +59,48 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
       id: 'marketResult',
       title: 'Market Result History',
       subtitle: 'Review your market result with full details in one place',
-      icon: '🏆',
-      backgroundColor: '#E91E63',
-      screen: 'MarketResultHistory'
+      icon: gavelIcon,
+      backgroundColor: '#D32F2F',
+      screen: 'MarketResultHistory',
     },
     {
       id: 'starlineResult',
       title: 'Starline Result History',
       subtitle: 'Review your market result with full details in one place',
-      icon: '⭐',
-      backgroundColor: '#E91E63',
-      screen: 'StarlineResultHistory'
+      icon: starIcon,
+      backgroundColor: '#D32F2F',
+      screen: 'StarlineResultHistory',
     },
     {
       id: 'jackpotResult',
       title: 'Jackpot Result History',
       subtitle: 'Review your market result with full details in one place',
-      icon: '🎰',
-      backgroundColor: '#E91E63',
-      screen: 'JackpotResultHistory'
+      icon: jackpotIcon,
+      backgroundColor: '#D32F2F',
+      screen: 'JackpotResultHistory',
     },
     {
       id: 'digitOneResult',
       title: 'Digit One Result History',
       subtitle: 'Review your market result with full details in one place',
-      icon: '🔢',
-      backgroundColor: '#E91E63',
-      screen: 'DigitOneResultHistory'
+      icon: digitOneIcon,
+      backgroundColor: '#D32F2F',
+      screen: 'DigitOneResultHistory',
     },
   ];
 
   const handleCategoryPress = (category: any) => {
     if (!navigation) return;
 
-    if (category.screen === 'BidHistory') {
-      navigation.navigate('BidHistory');
+    if (category.screen) {
+      navigation.navigate(category.screen, { 
+        id: category.id,
+        title: category.title,
+        subtitle: category.subtitle,
+        icon: category.icon,
+        backgroundColor: category.backgroundColor,
+      });
     } else {
-      // For other categories, you can create similar screens later
       console.log('Navigate to:', category.screen, '- Coming soon');
     }
   };
@@ -102,7 +112,7 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
       onPress={() => handleCategoryPress(category)}
     >
       <View style={[styles.categoryIcon, { backgroundColor: category.backgroundColor }]}>
-        <Text style={styles.categoryIconText}>{category.icon}</Text>
+        <Image source={category.icon} style={styles.cardImage} />
       </View>
       <View style={styles.categoryContent}>
         <Text style={styles.categoryTitle}>{category.title}</Text>
@@ -116,13 +126,12 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="#E91E63" barStyle="light-content" />
+      <StatusBar backgroundColor="#D32F2F" barStyle="light-content" />
 
-      {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <View style={styles.headerIcon}>
-            <Text style={styles.headerIconText}>📊</Text>
+            <Image source={appsIcon} style={styles.illusImage} />
           </View>
           <Text style={styles.headerTitle}>MY BID</Text>
         </View>
@@ -132,7 +141,6 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
       </View>
 
-      {/* Tab Navigation */}
       <View style={styles.tabContainer}>
         <TouchableOpacity
           style={[styles.tab, activeTab === 'bid' && styles.activeTab]}
@@ -152,13 +160,11 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </TouchableOpacity>
       </View>
 
-      {/* Content */}
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.categoriesContainer}>
           {activeTab === 'bid'
             ? bidCategories.map(renderCategoryCard)
-            : resultCategories.map(renderCategoryCard)
-          }
+            : resultCategories.map(renderCategoryCard)}
         </View>
       </ScrollView>
     </SafeAreaView>

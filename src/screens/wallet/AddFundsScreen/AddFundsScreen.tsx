@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TouchableOpacity,
   TextInput,
   Alert,
@@ -12,6 +11,7 @@ import {
 import { styles } from './AddFundsScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [selectedAmount, setSelectedAmount] = useState<string>('');
@@ -80,7 +80,7 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="#E91E63" barStyle="light-content" />
+      <StatusBar backgroundColor="#D70F2F" barStyle="light-content" />
 
       {/* Header */}
       <View style={styles.header}>

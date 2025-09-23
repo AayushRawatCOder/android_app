@@ -1,143 +1,181 @@
-// src/screens/auth/OTPScreen/OTPScreen.tsx - Individual digit boxes layout
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
   TextInput,
-  SafeAreaView,
-  Alert,
   TouchableOpacity,
+  KeyboardAvoidingView,
+  Platform,
+  Image,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './OTPScreen.styles';
-import { NavigationProps } from '../../../types';
-import Button from '../../../components/common/Button';
+import otpicon from '../../../assets/icons/passwordotpverification.png';
 
-const OTPScreen: React.FC<NavigationProps> = ({ navigation, route }) => {
-  const [otp, setOtp] = useState(['', '', '', '', '', '']);
-  const [loading, setLoading] = useState(false);
-  const [timer, setTimer] = useState(20);
-  const phone = route?.params?.phone || '';
+type Nav = { navigate: (screen: string, params?: any) => void };
+type Route = { params?: { phone?: string } };
+type Props = { navigation: Nav; route: Route };
+
+const OTPScreen: React.FC<Props> = ({ navigation }) => {
+  const [code, setCode] = useState<string>('');
+  const [timer, setTimer] = useState(31);
+  const [error, setError] = useState(false);
+  const [pulse, setPulse] = useState(false);
+  const inputRef = useRef<TextInput>(null);
 
   useEffect(() => {
-    if (timer > 0) {
-      const interval = setInterval(() => {
-        setTimer(timer - 1);
-      }, 1000);
-      return () => clearInterval(interval);
-    }
+    if (timer <= 0) return;
+    const id = setInterval(() => setTimer(t => t - 1), 1000);
+    return () => clearInterval(id);
   }, [timer]);
 
-  const handleVerifyOTP = async () => {
-    const otpString = otp.join('');
-    if (otpString.length !== 6) {
-      Alert.alert('Error', 'Please enter the complete 6-digit OTP');
-      return;
-    }
-
-    setLoading(true);
-
-    setTimeout(() => {
-      setLoading(false);
-      navigation.navigate('PersonalDetails');
-    }, 2000);
+  const handleVerify = () => {
+    if (code.length === 6) {
+      // if (code === '111111') {
+        navigation.navigate('PersonalDetails');
+      } else {
+        setError(true);
+        setPulse(true);
+        setTimeout(() => setPulse(false), 180);
+        setCode('');
+        inputRef.current?.focus();
+      }
+    // }
   };
 
-  const handleResendOTP = () => {
-    if (timer === 0) {
-      setTimer(20);
-      setOtp(['', '', '', '', '', '']);
-      Alert.alert('OTP Sent', 'A new OTP has been sent to your phone');
-    }
-  };
-
-  const handleOtpChange = (value: string, index: number) => {
-    if (value.length <= 1 && /^\d*$/.test(value)) {
-      const newOtp = [...otp];
-      newOtp[index] = value;
-      setOtp(newOtp);
+  const handleResend = () => {
+    if (timer <= 0) {
+      setCode('');
+      inputRef.current?.focus();
+      setTimer(31);
+      setError(false);
+      setPulse(false);
     }
   };
 
-  const renderOTPBoxes = () => {
-    return otp.map((digit, index) => (
-      <View key={index} style={styles.otpBox}>
-        <Text style={styles.otpDigit}>{digit || '—'}</Text>
-      </View>
-    ));
+  const handleChange = (text: string) => {
+    const sanitizedText = text.replace(/\D/g, '').slice(0, 6);
+    setCode(sanitizedText);
+    setError(false);
+    setPulse(false);
   };
+
+  const digits = code.split('');
+  while (digits.length < 6) digits.push('');
+  const activeIndex = code.length < 6 ? code.length : 5;
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'android' ? 'height' : 'padding'}
+        style={styles.keyboardAvoidingView}
+      >
         <View style={styles.header}>
-          <View style={styles.iconContainer}>
-            <Text style={styles.icon}>📱</Text>
+          <View style={styles.titleRow}>
+            {/* <View style={styles.titleIcon} /> */}
+            <Image style={styles.titleIcon} source={otpicon}/>
+            <Text style={styles.title}>OTP Verification</Text>
           </View>
-          <Text style={styles.title}>OTP VERIFICATION</Text>
           <Text style={styles.subtitle}>
-            OTP has been Sent To Your Phone Number,{'\n'}
-            Please enter it Below
+            OTP has been sent to your phone number. Please enter it below.
           </Text>
         </View>
 
-        <View style={styles.formContainer}>
-          <Text style={styles.inputLabel}>ENTER THE 6 DIGIT CODE</Text>
+        <View
+          style={[
+            styles.formContainer,
+            error && styles.formContainerError,
+            pulse && styles.formContainerPulse,
+          ]}
+        >
+          <Text style={[styles.inputLabel, error && styles.inputLabelError]}>
+            Enter the 6-digit code
+          </Text>
+          {error && <Text style={styles.errorText}>Invalid OTP. Please try again.</Text>}
 
-          <View style={styles.otpContainer}>
-            <View style={styles.otpRow}>
-              {renderOTPBoxes()}
+          <View style={[styles.otpWrapper, error && styles.otpWrapperError, pulse && styles.otpWrapperPulse]}>
+            <View style={styles.otpContainer}>
+              {digits.map((d, i) => {
+                const isActive = i === activeIndex && !error;
+                return (
+                  <View
+                    key={i}
+                    style={[styles.slot, isActive && styles.slotActive, error && styles.slotError]}
+                    accessible
+                    accessibilityLabel={`OTP digit ${i + 1}`}
+                  >
+                    <Text
+                      style={[
+                        styles.digit,
+                        isActive && styles.digitActive,
+                        error && styles.digitError,
+                        d && styles.digitFilled,
+                      ]}
+                    >
+                      {d}
+                    </Text>
+                    <View
+                      style={[
+                        styles.baseline,
+                        d ? styles.baselineFilled : styles.baselineMuted,
+                        isActive && styles.baselineActive,
+                        error && styles.baselineError,
+                        pulse && styles.baselinePulse,
+                      ]}
+                    />
+                  </View>
+                );
+              })}
+              <TextInput
+                ref={inputRef}
+                style={styles.hiddenInput}
+                value={code}
+                onChangeText={handleChange}
+                keyboardType="number-pad"
+                maxLength={6}
+                autoFocus
+                returnKeyType="done"
+                onSubmitEditing={handleVerify}
+                blurOnSubmit={false}
+                accessibilityLabel="OTP input"
+                accessibilityHint="Enter the 6-digit OTP code"
+                textContentType="oneTimeCode"
+                importantForAutofill="yes"
+              />
             </View>
-            <TextInput
-              style={styles.hiddenInput}
-              value={otp.join('')}
-              onChangeText={(text) => {
-                const digits = text.split('').slice(0, 6);
-                const newOtp = [...digits];
-                while (newOtp.length < 6) {
-                  newOtp.push('');
-                }
-                setOtp(newOtp);
-              }}
-              keyboardType="numeric"
-              maxLength={6}
-              autoFocus
-            />
           </View>
 
-          <View style={styles.resendContainer}>
-            <Text style={styles.resendText}>
-              Didn't receive the code?
-            </Text>
+          <View className="resend" style={styles.resendRow}>
+            <Text style={styles.resendText}>Didn't receive the code?</Text>
             <TouchableOpacity
-              onPress={handleResendOTP}
+              onPress={handleResend}
               disabled={timer > 0}
+              accessibilityLabel="Resend OTP"
+              accessibilityHint={timer > 0 ? 'Wait for timer to resend OTP' : 'Resend OTP code'}
             >
-              <Text style={[
-                styles.resendLink,
-                timer > 0 && styles.resendDisabled
-              ]}>
-                Resend Code {timer > 0 && `00:${timer.toString().padStart(2, '0')}`}
+              <Text style={[styles.resendLink, timer > 0 && styles.resendLinkDisabled]}>
+                Resend Code
               </Text>
             </TouchableOpacity>
+            <Text style={styles.timer}>{timer > 0 ? `00:${String(timer).padStart(2, '0')}` : ''}</Text>
           </View>
 
-          <View style={styles.buttonContainer}>
-            <Button
-              title="VERIFY & PROCEED"
-              onPress={handleVerifyOTP}
-              loading={loading}
-              variant="primary"
-              size="large"
-            />
+          <TouchableOpacity
+            style={[styles.button, code.length !== 6 && styles.buttonDisabled]}
+            onPress={handleVerify}
+            disabled={code.length !== 6}
+            accessibilityLabel="Verify OTP"
+            accessibilityHint="Press to verify the entered OTP code"
+          >
+            <Text style={styles.buttonText}>Verify & Proceed</Text>
+          </TouchableOpacity>
+        </View>
+               <View style={styles.footer}>
+            <Text style={styles.footerText}>
+              For your security, do not share this OTP with anyone.
+            </Text>
           </View>
-        </View>
-
-        <View style={styles.footerContainer}>
-          <Text style={styles.footerText}>
-            For your security, do not share this OTP with anyone
-          </Text>
-        </View>
-      </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

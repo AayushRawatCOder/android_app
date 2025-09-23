@@ -7,10 +7,12 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 15,
+    height:80,
+    justifyContent:'flex-end'
   },
   backButton: {
     flexDirection: 'row',
@@ -56,7 +58,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#4CAF50',
   },
   disabledStatus: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
   },
   bankInfo: {
     flexDirection: 'row',
@@ -139,7 +141,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 2,
   },
   activePageButton: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
   },
   pageText: {
     color: '#FFFFFF',

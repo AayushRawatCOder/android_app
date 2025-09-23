@@ -14,11 +14,14 @@ export const styles = StyleSheet.create({
     position: 'relative',
   },
   headerArea: {
+    backgroundColor: '#D70F2F',
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingTop: 50,
     paddingBottom: 16,
+    height:80,
+    justifyContent:'flex-end'
   },
   backButton: {
     width: 40,

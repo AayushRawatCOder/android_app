@@ -7,10 +7,12 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 15,
+    height:80,
+    justifyContent:'flex-end'
   },
   backButton: {
     flexDirection: 'row',

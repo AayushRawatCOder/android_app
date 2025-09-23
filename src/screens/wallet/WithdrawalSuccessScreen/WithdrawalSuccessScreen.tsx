@@ -3,12 +3,12 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TouchableOpacity,
 } from 'react-native';
 import { styles } from './WithdrawalSuccessScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface WithdrawalSuccessScreenProps extends NavigationProps {
   route?: {

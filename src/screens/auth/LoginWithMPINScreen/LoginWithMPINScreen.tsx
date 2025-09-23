@@ -4,13 +4,13 @@ import {
   View,
   Text,
   TextInput,
-  SafeAreaView,
   Alert,
   TouchableOpacity,
 } from 'react-native';
 import { styles } from './LoginWithMPINScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [mpin, setMpin] = useState('');

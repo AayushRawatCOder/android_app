@@ -15,6 +15,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    height:80,
   },
   backButton: {
     padding: dimensions.padding.sm,

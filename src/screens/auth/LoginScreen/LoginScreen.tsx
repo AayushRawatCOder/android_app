@@ -1,22 +1,20 @@
-// src/screens/auth/LoginScreen/LoginScreen.tsx - Phone number entry only
 import React, { useState } from 'react';
 import {
   View,
   Text,
   TextInput,
-  SafeAreaView,
-  TouchableOpacity,
   Alert,
 } from 'react-native';
 import { styles } from './LoginScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const LoginScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleContinue = async () => {
+  const handleGetOTP = async () => {
     if (!phone) {
       Alert.alert('Error', 'Please enter your phone number');
       return;
@@ -29,16 +27,10 @@ const LoginScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
     setLoading(true);
 
-    // Simulate API call to check if user exists
     setTimeout(() => {
       setLoading(false);
-      // Navigate to MPIN login for existing users
-      navigation.navigate('LoginWithMPIN');
+      navigation.navigate('OTPScreen');
     }, 2000);
-  };
-
-  const handleSignupNavigation = () => {
-    navigation.navigate('SignUp');
   };
 
   return (
@@ -54,9 +46,9 @@ const LoginScreen: React.FC<NavigationProps> = ({ navigation }) => {
         <View style={styles.formContainer}>
           <Text style={styles.subtitle}>Players You are Welcome in Sana777</Text>
 
-          <View style={styles.inputContainer}>
-            <View style={styles.phoneIcon}>
-              <Text style={styles.phoneIconText}>📱</Text>
+          <View style={styles.inputWrapper}>
+            <View style={styles.phoneIconContainer}>
+              <Text style={styles.phoneIcon}>📱</Text>
             </View>
             <TextInput
               style={styles.input}
@@ -65,31 +57,21 @@ const LoginScreen: React.FC<NavigationProps> = ({ navigation }) => {
               onChangeText={setPhone}
               keyboardType="phone-pad"
               maxLength={10}
-              placeholderTextColor="#999"
+              placeholderTextColor="#9E9E9E"
             />
           </View>
 
-          <View style={styles.buttonContainer}>
-            <Button
-              title="CONTINUE"
-              onPress={handleContinue}
-              loading={loading}
-              variant="primary"
-              size="large"
-            />
-          </View>
-
-          <View style={styles.linkContainer}>
-            <TouchableOpacity onPress={handleSignupNavigation}>
-              <Text style={styles.link}>
-                New user? <Text style={styles.linkBold}>Sign Up</Text>
-              </Text>
-            </TouchableOpacity>
-          </View>
+          <Button
+            title="GET OTP"
+            onPress={handleGetOTP}
+            loading={loading}
+            variant="primary"
+            size="large"
+          />
         </View>
 
         <View style={styles.footerContainer}>
-          <Text style={styles.footerText}>18+ Only</Text>
+          <Text style={styles.footerText}>For your security, do not share this OTP with anyone.</Text>
         </View>
       </View>
     </SafeAreaView>

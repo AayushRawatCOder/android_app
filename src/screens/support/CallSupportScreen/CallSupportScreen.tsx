@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TouchableOpacity,
   TextInput,
   Alert,
@@ -11,6 +10,7 @@ import {
 import { styles } from './CallSupportScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const CallSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [selectedLanguage, setSelectedLanguage] = useState('Select Language');

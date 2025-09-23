@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 60,
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 20,
@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
   },
   brandingText: {
     fontSize: 32,
-    color: '#E91E63',
+    color: '#D70F2F',
     fontWeight: 'bold',
   },
   controlsContainer: {

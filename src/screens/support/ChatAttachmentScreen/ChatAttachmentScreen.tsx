@@ -3,12 +3,12 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TouchableOpacity,
   Alert,
 } from 'react-native';
 import { styles } from './ChatAttachmentScreen.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ChatAttachmentScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const attachmentOptions = [

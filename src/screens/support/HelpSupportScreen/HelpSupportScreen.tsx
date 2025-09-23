@@ -3,13 +3,13 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   Image,
 } from 'react-native';
 import { styles } from './HelpSupportScreen.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const supportOptions = [
@@ -18,7 +18,7 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Call US',
       subtitle: 'Talk directly with our support team for quick assistance',
       icon: '📞',
-      backgroundColor: '#E91E63',
+      backgroundColor: '#D70F2F',
       onPress: () => navigation.navigate('CallSupport'),
     },
     {
@@ -26,7 +26,7 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'WhatsApp Chat',
       subtitle: 'Send us a message on WhatsApp - we\'ll reply shortly',
       icon: '💬',
-      backgroundColor: '#E91E63',
+      backgroundColor: '#D70F2F',
       onPress: () => navigation.navigate('ChatSupport'),
     },
     {
@@ -34,7 +34,7 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Live Chat',
       subtitle: 'Chat in real time with a real support agent',
       icon: '💬',
-      backgroundColor: '#E91E63',
+      backgroundColor: '#D70F2F',
       onPress: () => navigation.navigate('ChatSupport'),
     },
   ];

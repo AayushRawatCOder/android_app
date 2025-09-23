@@ -3,11 +3,11 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TouchableOpacity,
 } from 'react-native';
 import { styles } from './EmptyWithdrawalHistoryScreen.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const EmptyWithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const handleBack = () => {

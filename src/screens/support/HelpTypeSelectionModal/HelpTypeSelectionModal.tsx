@@ -3,12 +3,12 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TouchableOpacity,
   Modal,
 } from 'react-native';
 import { styles } from './HelpTypeSelectionModal.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface HelpTypeSelectionModalProps extends NavigationProps {
   visible: boolean;

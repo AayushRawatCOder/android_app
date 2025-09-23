@@ -4,12 +4,12 @@ import {
   View,
   Text,
   ScrollView,
-  SafeAreaView,
   TouchableOpacity,
   StatusBar,
 } from 'react-native';
 import { styles } from './WalletScreen.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const walletOptions = [
@@ -18,7 +18,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Add Funds',
       subtitle: 'Add money to your wallet instantly and securely',
       icon: '💳',
-      backgroundColor: '#E91E63',
+      backgroundColor: '#D70F2F',
       onPress: () => navigation.navigate('AddFunds'),
     },
     {
@@ -26,7 +26,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Withdraw Funds',
       subtitle: 'Withdraw your balance to your bank account',
       icon: '💳',
-      backgroundColor: '#E91E63',
+      backgroundColor: '#D70F2F',
       onPress: () => handleWithdrawFunds(),
     },
     {
@@ -34,7 +34,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Add Bank Details',
       subtitle: 'Add your bank account to enable withdrawals',
       icon: '🏦',
-      backgroundColor: '#E91E63',
+      backgroundColor: '#D70F2F',
       onPress: () => handleAddBankDetails(),
     },
     {
@@ -42,7 +42,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Bank Details History',
       subtitle: 'View and manage your previously added bank accounts',
       icon: '📋',
-      backgroundColor: '#E91E63',
+      backgroundColor: '#D70F2F',
       onPress: () => handleBankHistory(),
     },
     {
@@ -50,7 +50,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Deposit History',
       subtitle: 'Track all your past fund additions in one place',
       icon: '💰',
-      backgroundColor: '#E91E63',
+      backgroundColor: '#D70F2F',
       onPress: () => handleDepositHistory(),
     },
     {
@@ -58,14 +58,14 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Withdraw History',
       subtitle: 'Check the complete record of your withdrawals',
       icon: '💸',
-      backgroundColor: '#E91E63',
+      backgroundColor: '#D70F2F',
       onPress: () => handleWithdrawHistory(),
     },
   ];
 
   const handleWithdrawFunds = () => {
     // Navigate to withdraw policy first
-    navigation.navigate('WithdrawPolicy');
+    navigation.navigate('WithdrawPolicyScreen');
   };
 
   const handleAddBankDetails = () => {
@@ -127,7 +127,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="#E91E63" barStyle="light-content" />
+      <StatusBar backgroundColor="#D70F2F" barStyle="light-content" />
 
       {/* Header */}
       <View style={styles.header}>

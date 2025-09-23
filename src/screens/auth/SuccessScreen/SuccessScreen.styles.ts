@@ -1,55 +1,62 @@
-// src/screens/auth/SuccessScreen/SuccessScreen.styles.ts
 import { StyleSheet } from 'react-native';
-import { colors, fonts, dimensions } from '../../../constants';
+
+const CRIMSON = '#D70F2F';
+const TEXT = '#1E1E24';
+const MUTED = '#6C6C74';
+const GREEN = '#21A35B';
 
 export const styles = StyleSheet.create({
-  container: {
+  container: { flex: 1, backgroundColor: 'transparent' },
+  blurBackdrop: {
     flex: 1,
-    backgroundColor: colors.white,
-  },
-  content: {
-    flex: 1,
-    paddingHorizontal: dimensions.padding.container,
-    paddingVertical: dimensions.padding.xl,
-    justifyContent: 'space-between',
-  },
-  messageContainer: {
-    flex: 2,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)', 
     justifyContent: 'center',
-    alignItems: 'center',
   },
-  iconContainer: {
+  content: { flex: 1, paddingHorizontal: 20, paddingVertical: 24 },
+  backdrop: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  card: {
+    width: '88%', 
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    paddingHorizontal: 22,
+    paddingVertical: 20,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.15,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 8,
+  },
+  illusWrap: {
     width: 120,
     height: 120,
-    borderRadius: 60,
-    justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: dimensions.margin.xl,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
+    justifyContent: 'center',
+    marginBottom: 10,
+  },
+  illusImage: {
+    width: 100,
+    height: 100,
+    resizeMode: 'contain',
+  },
+  title: { fontSize: 18, fontWeight: '800', color: TEXT, marginTop: 6, marginBottom: 6 },
+  titleSuccess: { color: TEXT },
+  titleOffline: { color: TEXT },
+  titleError: { color: TEXT },
+  message: { fontSize: 13, color: MUTED, textAlign: 'center', marginBottom: 18 },
+  messageSuccess: { color: GREEN },
+  button: {
+    alignSelf: 'stretch',
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: CRIMSON,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: CRIMSON,
+    shadowOpacity: 0.25,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 8 },
     elevation: 5,
   },
-  icon: {
-    fontSize: 48,
-    color: colors.white,
-  },
-  title: {
-    fontSize: fonts.sizes.xxl,
-    fontWeight: fonts.weights.bold,
-    letterSpacing: 2,
-    marginBottom: dimensions.margin.lg,
-  },
-  message: {
-    fontSize: fonts.sizes.lg,
-    color: colors.textSecondary,
-    textAlign: 'center',
-    lineHeight: fonts.lineHeights.relaxed * fonts.sizes.lg,
-  },
-  buttonContainer: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    paddingBottom: dimensions.padding.xl,
-  },
+  buttonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
 });

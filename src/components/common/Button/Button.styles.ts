@@ -16,10 +16,10 @@ export const styles = StyleSheet.create({
 
   // Button variants
   primary: {
-    backgroundColor: '#E91E63', // colors.primary
+    backgroundColor: '#D70F2F', // colors.primary
   },
   secondary: {
-    backgroundColor: '#FF5722', // colors.secondary
+    backgroundColor: '#E91E63', // colors.secondary
   },
   outline: {
     backgroundColor: 'transparent',
@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     borderColor: '#E91E63', // colors.primary
   },
   danger: {
-    backgroundColor: '#F44336', // colors.error
+    backgroundColor: '#E91E63', // colors.error
   },
 
   // Button sizes

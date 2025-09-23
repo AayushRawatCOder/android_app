@@ -3,7 +3,6 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   TouchableOpacity,
   Modal,
   ActivityIndicator,
@@ -11,6 +10,7 @@ import {
 import { styles } from './PaymentProcessingScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface PaymentProcessingScreenProps extends NavigationProps {
   visible: boolean;

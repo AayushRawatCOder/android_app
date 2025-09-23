@@ -1,26 +1,30 @@
-// src/screens/auth/PersonalDetailsScreen/PersonalDetailsScreen.tsx - With Language Dropdown
 import React, { useState } from 'react';
 import {
   View,
   Text,
   TextInput,
-  SafeAreaView,
   TouchableOpacity,
-  Alert,
   ScrollView,
+  ActivityIndicator,
+  Image,
+  Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './PersonalDetailsScreen.styles';
-import { NavigationProps } from '../../../types';
-import Button from '../../../components/common/Button';
+import personImg from '../../../assets/icons/person.fill.png';
 
-const PersonalDetailsScreen: React.FC<NavigationProps> = ({ navigation }) => {
+type Nav = { navigate: (screen: string, params?: any) => void };
+type Props = { navigation: Nav };
+
+const PersonalDetailsScreen: React.FC<Props> = ({ navigation }) => {
   const [fullName, setFullName] = useState('');
   const [selectedLanguage, setSelectedLanguage] = useState('');
-  const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
+  const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const languages = [
-    { label: 'Select', value: '' },
+    { label: 'Select Language', value: '' },
     { label: 'English', value: 'english' },
     { label: 'हिन्दी', value: 'hindi' },
     { label: 'मराठी', value: 'marathi' },
@@ -31,19 +35,27 @@ const PersonalDetailsScreen: React.FC<NavigationProps> = ({ navigation }) => {
     { label: 'Português', value: 'portuguese' },
   ];
 
-  const handleContinue = async () => {
+  const showErrorAlert = (msg: string) => {
+    Alert.alert('Missing information', msg, [{ text: 'OK' }]);
+  };
+
+  const handleContinue = () => {
     if (!fullName.trim()) {
-      Alert.alert('Error', 'Please enter your full name');
+      const msg = 'Please enter your full name';
+      setError(msg);
+      showErrorAlert(msg);
       return;
     }
 
     if (!selectedLanguage) {
-      Alert.alert('Error', 'Please select a language');
+      const msg = 'Please select a language';
+      setError(msg);
+      showErrorAlert(msg); 
       return;
     }
 
+    setError('');
     setLoading(true);
-
     setTimeout(() => {
       setLoading(false);
       navigation.navigate('SetMPIN');
@@ -52,7 +64,8 @@ const PersonalDetailsScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const selectLanguage = (language: any) => {
     setSelectedLanguage(language.value);
-    setShowLanguageDropdown(false);
+    setOpen(false);
+    setError('');
   };
 
   const getSelectedLanguageLabel = () => {
@@ -62,109 +75,80 @@ const PersonalDetailsScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-        <View style={styles.content}>
-          <View style={styles.header}>
-            <View style={styles.iconContainer}>
-              <Text style={styles.icon}>👤</Text>
-            </View>
-            <Text style={styles.title}>PERSONAL DETAILS</Text>
-            <Text style={styles.subtitle}>
-              Keep Your Profile up to Date. Manage Your{'\n'}
-              Personal Information Effortlessly.
-            </Text>
-          </View>
-
-          <View style={styles.formContainer}>
-            <View style={styles.fieldContainer}>
-              <Text style={styles.fieldLabel}>Full Name:</Text>
-              <View style={styles.inputContainer}>
-                <View style={styles.inputIcon}>
-                  <Text style={styles.inputIconText}>👤</Text>
+      <View style={styles.flexContainer}>
+        <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+          <View style={styles.content}>
+            <View style={styles.header}>
+              <View style={styles.titleRow}>
+                <View style={styles.headerIconWrap}>
+                  <Image source={personImg} style={styles.illusImage} />
                 </View>
-                <TextInput
-                  style={styles.input}
-                  placeholder="Full Name"
-                  value={fullName}
-                  onChangeText={setFullName}
-                  placeholderTextColor="#999"
-                />
+                <Text style={styles.title}>PERSONAL DETAILS</Text>
               </View>
+              <Text style={styles.subtitle}>
+                Keep Your Profile up to Date. Manage Your Personal Information Effortlessly.
+              </Text>
             </View>
 
-            <View style={styles.fieldContainer}>
-              <Text style={styles.fieldLabel}>Select Language:</Text>
-              <View style={styles.dropdownWrapper}>
-                <TouchableOpacity
-                  style={styles.dropdownContainer}
-                  onPress={() => setShowLanguageDropdown(!showLanguageDropdown)}
-                >
-                  <View style={styles.inputIcon}>
-                    <Text style={styles.inputIconText}>🌐</Text>
-                  </View>
-                  <Text style={[
-                    styles.dropdownText,
-                    !selectedLanguage && styles.dropdownPlaceholder
-                  ]}>
+            <View style={styles.formContainer}>
+              <View style={styles.fieldContainer}>
+                <Text style={styles.fieldLabel}>Full Name:</Text>
+                <View style={styles.inputContainer}>
+                  <Text style={styles.inputIconText}>👤</Text>
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Full Name"
+                    placeholderTextColor="#9A9AA2"
+                    value={fullName}
+                    onChangeText={(text) => {
+                      setFullName(text);
+                      setError('');
+                    }}
+                  />
+                </View>
+              </View>
+
+              <View style={styles.fieldContainer}>
+                <Text style={styles.fieldLabel}>Select Language:</Text>
+                <TouchableOpacity style={styles.dropdownContainer} onPress={() => setOpen(!open)}>
+                  <Text style={styles.inputIconText}>🌐</Text>
+                  <Text style={[styles.dropdownText, !selectedLanguage && styles.dropdownPlaceholder]}>
                     {getSelectedLanguageLabel()}
                   </Text>
-                  <Text style={styles.dropdownArrow}>▼</Text>
+                  <Text style={styles.dropdownArrow}>▾</Text>
                 </TouchableOpacity>
 
-                {showLanguageDropdown && (
-                  <>
-                    <TouchableOpacity
-                      style={styles.fullScreenBackdrop}
-                      onPress={() => setShowLanguageDropdown(false)}
-                    />
-                    <View style={styles.dropdown}>
-                      <ScrollView
-                        style={styles.dropdownScroll}
-                        showsVerticalScrollIndicator={false}
-                      >
-                        {languages.map((language, index) => (
-                          <TouchableOpacity
-                            key={language.value}
-                            style={[
-                              styles.dropdownOption,
-                              selectedLanguage === language.value && styles.selectedOption,
-                              index === languages.length - 1 && styles.lastOption
-                            ]}
-                            onPress={() => selectLanguage(language)}
-                          >
-                            <Text style={[
-                              styles.dropdownOptionText,
-                              selectedLanguage === language.value && styles.selectedOptionText
-                            ]}>
-                              {language.label}
-                            </Text>
-                          </TouchableOpacity>
-                        ))}
-                      </ScrollView>
-                    </View>
-                  </>
+                {open && (
+                  <View style={styles.dropdown}>
+                    <ScrollView showsVerticalScrollIndicator={false}>
+                      {languages.map(item => (
+                        <TouchableOpacity
+                          key={item.label}
+                          style={styles.dropdownOption}
+                          onPress={() => selectLanguage(item)}
+                        >
+                          <Text style={styles.dropdownOptionText}>{item.label}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
+                  </View>
                 )}
               </View>
-            </View>
 
-            <View style={styles.buttonContainer}>
-              <Button
-                title="CONTINUE"
-                onPress={handleContinue}
-                loading={loading}
-                variant="primary"
-                size="large"
-              />
+              {error ? <Text style={styles.errorText}>{error}</Text> : null}
+
+              <TouchableOpacity style={styles.button} onPress={handleContinue} disabled={loading}>
+                {loading ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.buttonText}>CONTINUE</Text>}
+              </TouchableOpacity>
             </View>
           </View>
+          <View style={styles.footerSpacer} />
+        </ScrollView>
 
-          <View style={styles.footerContainer}>
-            <Text style={styles.footerText}>
-              2025 SANA 777. All Rights Reserved
-            </Text>
-          </View>
+        <View style={styles.footer}>
+          <Text style={styles.footerText}>2025 SANA 777. All Rights Reserved.</Text>
         </View>
-      </ScrollView>
+      </View>
     </SafeAreaView>
   );
 };

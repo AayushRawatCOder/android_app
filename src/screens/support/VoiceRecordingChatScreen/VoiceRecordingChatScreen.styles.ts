@@ -7,13 +7,14 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 15,
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    height:80,
+    justifyContent:'flex-end'
   },
   backButton: {
     flexDirection: 'row',
@@ -84,7 +85,7 @@ export const styles = StyleSheet.create({
   recordingTime: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#E91E63',
+    color: '#D70F2F',
   },
   waveformContainer: {
     marginBottom: 40,
@@ -99,7 +100,7 @@ export const styles = StyleSheet.create({
   waveformBar: {
     width: 3,
     borderRadius: 2,
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
   },
   controlsContainer: {
     flexDirection: 'row',
@@ -129,7 +130,7 @@ export const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D70F2F',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,
