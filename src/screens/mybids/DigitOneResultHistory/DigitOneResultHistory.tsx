@@ -38,7 +38,7 @@ const DigitOneResultHistory: React.FC = () => {
   ]);
 
   const [modalVisible, setModalVisible] = useState(false);
-  const [currentDate, setCurrentDate] = useState(new Date(2025, 6, 4));
+  const [currentDate, setCurrentDate] = useState(new Date(2025, 7, 3));
   const [selectedDate, setSelectedDate] = useState(initialSelectedDate);
 
   const getDaysInMonth = (date: Date) => {
@@ -83,7 +83,7 @@ const DigitOneResultHistory: React.FC = () => {
 
   const handleDayPress = (day: number) => {
     const newDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
-    setSelectedDate(newDate.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' }));
+    setSelectedDate(newDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(/,/, ''));
     setModalVisible(false);
   };
 
@@ -97,7 +97,7 @@ const DigitOneResultHistory: React.FC = () => {
   );
 
   const renderCalendarDay = (day: number | null, index: number) => {
-    const isSelected = day === new Date(selectedDate).getDate() && new Date(selectedDate).getMonth() === currentDate.getMonth() && new Date(selectedDate).getFullYear() === currentDate.getFullYear();
+    const isSelected = day === new Date(2025, 7, 3).getDate() && new Date().getMonth() === currentDate.getMonth() && new Date().getFullYear() === currentDate.getFullYear();
     const isToday = day === new Date().getDate() && new Date().getMonth() === currentDate.getMonth() && new Date().getFullYear() === currentDate.getFullYear();
 
     return (
@@ -159,7 +159,7 @@ const DigitOneResultHistory: React.FC = () => {
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.calendarHeader}>
-              <Text style={styles.calendarTitle}>{new Date(currentDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</Text>
+              <Text style={styles.calendarTitle}>{formatMonth(currentDate)}</Text>
             </View>
 
             <View style={styles.calendarNavigation}>

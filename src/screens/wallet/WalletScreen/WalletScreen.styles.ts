@@ -28,7 +28,6 @@ export const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -46,12 +45,22 @@ export const styles = StyleSheet.create({
   balanceContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: '#FFFFFF',
+  },
+    illusImage: {
+    width: 20,
+    height: 20,
+    resizeMode: 'contain',
+  },
+   illusImage2: {
+    width: 25,
+    height: 25,
+    resizeMode: 'contain',
+    marginRight:5
   },
   balanceIcon: {
     fontSize: 14,
@@ -79,7 +88,7 @@ export const styles = StyleSheet.create({
     marginBottom: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#000',
+    shadowColor: '#000000ff',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -111,15 +120,21 @@ export const styles = StyleSheet.create({
     color: '#666',
     lineHeight: 18,
   },
-  arrowContainer: {
-    width: 32,
-    height: 32,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  arrowIcon: {
-    fontSize: 24,
-    color: '#CCC',
-    fontWeight: 'bold',
-  },
+arrowContainer: {
+  width: 25,
+  height: 25,
+  borderRadius: 18,
+  backgroundColor: '#DAD7DF',
+  justifyContent: 'center',
+  alignItems: 'center',
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.08,
+  shadowRadius: 3,
+  elevation: 3,
+},
+arrowIcon: {
+  fontSize: 18,
+  color: '#0C0A1A',
+},
 });

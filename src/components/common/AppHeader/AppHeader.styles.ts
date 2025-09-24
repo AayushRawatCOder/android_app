@@ -1,60 +1,44 @@
-import { StyleSheet, Platform, StatusBar } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight || 24 : 44;
+const shadow = {
+  elevation: 4,
+  shadowColor: '#000000',
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.12,
+  shadowRadius: 6,
+};
 
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: '#FFFFFF',
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
+    ...shadow,
     zIndex: 1000,
-  },
-  statusBarSpacer: {
-    backgroundColor: '#FFFFFF',
   },
   headerContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
     backgroundColor: '#FFFFFF',
     minHeight: 64,
-  },
-  logoImage: {
-    width: 140,
-    height: 36,
-    resizeMode: 'contain',
-  },
-  illusImage: {
-    width: 24,
-    height: 24,
-    resizeMode: 'contain',
   },
   leftSection: {
     flexDirection: 'row',
     alignItems: 'center',
-    flex: 1,
+    flexShrink: 1,
   },
   dashboardButton: {
-    marginRight: 12,
+    marginRight: 10,
     padding: 8,
-    borderRadius: 8,
-    backgroundColor: '#F5F5F5',
+    borderRadius: 10,
+    backgroundColor: '#F3F4F6',
   },
   menuButton: {
-    marginRight: 12,
+    marginRight: 10,
     padding: 8,
-    borderRadius: 8,
-    backgroundColor: '#F5F5F5',
-  },
-  menuIcon: {
-    fontSize: 26,
-    color: '#1A1A2E',
-    fontWeight: '700',
+    borderRadius: 10,
+    backgroundColor: '#F3F4F6',
   },
   dashboardGrid: {
     width: 24,
@@ -69,59 +53,49 @@ export const styles = StyleSheet.create({
     height: 10,
     borderRadius: 3,
   },
-  logoText: {
-    fontSize: 26,
-    fontWeight: '800',
-    letterSpacing: -0.5,
-    color: '#1A1A2E',
+  logoImage: {
+    width: 118,
+    height: 30,
   },
-  sanaText: {
-    color: '#1A1A2E',
-    fontWeight: '800',
-  },
-  numberText: {
-    color: '#D32F2F',
-    fontWeight: '800',
+  illusImage: {
+    width: 18,
+    height: 18,
+    resizeMode: 'contain',
   },
   rightSection: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
   },
   balanceContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F5F5F5',
-    borderRadius: 40,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    backgroundColor: '#F5F6F7',
+    borderRadius: 18,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
     marginRight: 8,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: '#E6E7EB',
   },
   walletIconContainer: {
     marginRight: 6,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     backgroundColor: '#D32F2F',
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.2,
+    shadowOpacity: 0.18,
     shadowRadius: 3,
   },
-  walletIcon: {
-    fontSize: 14,
-    color: '#FFFFFF',
-  },
   balanceText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#1A1A2E',
-    letterSpacing: 0.3,
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#111827',
+    letterSpacing: 0.2,
   },
   notificationButton: {
     width: 36,
@@ -136,8 +110,15 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 3,
   },
-  bellIcon: {
-    fontSize: 16,
-    color: '#FFFFFF',
+  taglineWrap: {
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 14,
+    paddingBottom: 10,
+  },
+  taglineText: {
+    fontSize: 14,
+    color: '#D32F2F',
+    fontWeight: '700',
+    marginLeft:10
   },
 });

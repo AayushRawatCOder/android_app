@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 6 },
     elevation: 3,
   },
-  inputIconText: { fontSize: 16, color: MUTED, marginRight: 10 },
+  inputIconText: { fontSize: 16, color: '#000', marginRight: 10 },
   input: { flex: 1, fontSize: 15, color: TEXT },
   dropdownContainer: {
     flexDirection: 'row',

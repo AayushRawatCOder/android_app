@@ -12,6 +12,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './PersonalDetailsScreen.styles';
 import personImg from '../../../assets/icons/person.fill.png';
+import personImginblack from '../../../assets/icons/All Icons.png';
+import globelImg from '../../../assets/icons/All Icons (1).png';
 
 type Nav = { navigate: (screen: string, params?: any) => void };
 type Props = { navigation: Nav };
@@ -94,7 +96,7 @@ const PersonalDetailsScreen: React.FC<Props> = ({ navigation }) => {
               <View style={styles.fieldContainer}>
                 <Text style={styles.fieldLabel}>Full Name:</Text>
                 <View style={styles.inputContainer}>
-                  <Text style={styles.inputIconText}>👤</Text>
+                  <Image source={personImginblack} style={styles.inputIconText}/>
                   <TextInput
                     style={styles.input}
                     placeholder="Full Name"
@@ -111,7 +113,7 @@ const PersonalDetailsScreen: React.FC<Props> = ({ navigation }) => {
               <View style={styles.fieldContainer}>
                 <Text style={styles.fieldLabel}>Select Language:</Text>
                 <TouchableOpacity style={styles.dropdownContainer} onPress={() => setOpen(!open)}>
-                  <Text style={styles.inputIconText}>🌐</Text>
+                   <Image source={globelImg} style={styles.inputIconText}/>
                   <Text style={[styles.dropdownText, !selectedLanguage && styles.dropdownPlaceholder]}>
                     {getSelectedLanguageLabel()}
                   </Text>

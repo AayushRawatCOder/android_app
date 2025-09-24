@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#D70F2F',
+    backgroundColor: '#D2042D',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -32,9 +32,15 @@ export const styles = StyleSheet.create({
     marginRight: 12,
   },
   illusImage: {
-    width: 30,
-    height: 30,
+    width: 20,
+    height: 20,
     resizeMode: 'contain',
+  },
+   illusImage2: {
+    width: 25,
+    height: 25,
+    resizeMode: 'contain',
+    marginRight:5
   },
   headerIconText: {
     fontSize: 16,
@@ -49,7 +55,6 @@ export const styles = StyleSheet.create({
   balanceContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
@@ -59,7 +64,6 @@ export const styles = StyleSheet.create({
   balanceIcon: {
     fontSize: 14,
     color: '#FFFFFF',
-    marginRight: 4,
   },
   balanceText: {
     fontSize: 14,
@@ -86,7 +90,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   activeTab: {
-    backgroundColor: '#D70F2F',
+    backgroundColor: '#D2042D',
     color:'#FFFFFF'
   },
   tabText: {
@@ -125,7 +129,7 @@ activeTabText: {
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#D70F2F',
+    backgroundColor: '#D2042D',
   },
   cardImage: {
   width: 24, 
@@ -150,16 +154,24 @@ activeTabText: {
     color: '#666',
     lineHeight: 16,
   },
-  arrowContainer: {
-    width: 24,
-    height: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  arrowIcon: {
-    fontSize: 20,
-    color: '#999',
-  },
+arrowContainer: {
+  width: 25,
+  height: 25,
+  borderRadius: 18,
+  backgroundColor: '#DAD7DF',
+  justifyContent: 'center',
+  alignItems: 'center',
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.08,
+  shadowRadius: 3,
+  elevation: 3,
+},
+arrowIcon: {
+  fontSize: 18,
+  color: '#0C0A1A',
+},
+
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
@@ -176,6 +188,6 @@ activeTabText: {
     color: '#666',
   },
   activeFooterText: {
-    color: '#D70F2F',
+    color: '#D2042D',
   },
 });

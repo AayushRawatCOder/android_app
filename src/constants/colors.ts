@@ -1,7 +1,7 @@
 // src/constants/colors.ts - Updated with additional colors needed
 export const colors = {
   // Primary Colors
-  primary: '#D70F2F',
+  primary: '#D2042D',
   primaryLight: '#FCE4EC', // Added for icon backgrounds
   primaryDark: '#C2185B',
 

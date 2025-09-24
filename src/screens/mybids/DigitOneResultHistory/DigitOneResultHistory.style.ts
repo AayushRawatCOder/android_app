@@ -5,33 +5,28 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f5f5f5',
   },
-  
   header: {
-    backgroundColor: '#D70F2F',
+    backgroundColor: '#D2042D',
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 16,
     paddingTop: 50,
   },
-  
   backButton: {
     marginRight: 12,
   },
-
   backIcon: {
     color: 'white',
     fontSize: 24,
     fontWeight: 'bold',
   },
-  
   headerTitle: {
     color: 'white',
     fontSize: 18,
     fontWeight: '600',
     letterSpacing: 0.5,
   },
-  
   dateSelector: {
     backgroundColor: 'white',
     flexDirection: 'row',
@@ -42,13 +37,11 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#e0e0e0',
   },
-  
   selectDateLabel: {
     fontSize: 16,
     color: '#333',
     fontWeight: '500',
   },
-  
   dateButton: {
     backgroundColor: '#f8f8f8',
     paddingHorizontal: 16,
@@ -57,17 +50,14 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ddd',
   },
-  
   dateButtonText: {
     fontSize: 14,
     color: '#333',
   },
-  
   resultsList: {
     flex: 1,
     backgroundColor: 'white',
   },
-  
   resultRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -77,31 +67,26 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#f0f0f0',
   },
-  
   timeText: {
     fontSize: 16,
     color: '#333',
     fontWeight: '500',
     flex: 1,
   },
-  
   resultText: {
     fontSize: 16,
-    color: '#D70F2F',
+    color: '#D2042D',
     fontWeight: '600',
   },
-  
   hiddenResult: {
     color: '#ff1744',
   },
-  
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  
   modalContent: {
     backgroundColor: 'white',
     margin: 20,
@@ -116,19 +101,16 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
   },
-  
   calendarHeader: {
-    backgroundColor: '#D70F2F',
+    backgroundColor: '#D2042D',
     paddingVertical: 16,
     paddingHorizontal: 20,
   },
-  
   calendarTitle: {
     color: 'white',
     fontSize: 18,
     fontWeight: '600',
   },
-  
   calendarNavigation: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -137,29 +119,24 @@ export const styles = StyleSheet.create({
     paddingVertical: 16,
     backgroundColor: '#fafafa',
   },
-  
   navButton: {
     padding: 8,
   },
-
   navArrow: {
     fontSize: 24,
     color: '#666',
     fontWeight: 'bold',
   },
-  
   monthYear: {
     fontSize: 16,
     fontWeight: '600',
     color: '#333',
   },
-  
   weekDaysHeader: {
     flexDirection: 'row',
     backgroundColor: '#f5f5f5',
     paddingVertical: 12,
   },
-  
   weekDay: {
     flex: 1,
     textAlign: 'center',
@@ -167,13 +144,11 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#666',
   },
-  
   calendarGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     backgroundColor: 'white',
   },
-  
   calendarDay: {
     width: '14.28%',
     aspectRatio: 1,
@@ -182,36 +157,31 @@ export const styles = StyleSheet.create({
     borderWidth: 0.5,
     borderColor: '#f0f0f0',
   },
-  
   selectedDay: {
-    backgroundColor: '#D70F2F',
+    backgroundColor: '#D2042D',
+    borderRadius: 50,
   },
-  
   todayDay: {
     backgroundColor: '#fff',
     borderWidth: 2,
-    borderColor: '#D70F2F',
+    borderColor: '#D2042D',
+    borderRadius: 50,
   },
-  
   calendarDayText: {
     fontSize: 16,
     color: '#333',
   },
-  
   selectedDayText: {
     color: 'white',
     fontWeight: '600',
   },
-  
   todayDayText: {
-    color: '#D70F2F',
+    color: '#D2042D',
     fontWeight: '600',
   },
-  
   emptyDayText: {
     color: 'transparent',
   },
-  
   modalActions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
@@ -220,25 +190,21 @@ export const styles = StyleSheet.create({
     backgroundColor: '#fafafa',
     gap: 8,
   },
-  
   cancelButton: {
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
-  
   cancelButtonText: {
     color: '#666',
     fontSize: 14,
     fontWeight: '600',
   },
-  
   okButton: {
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
-  
   okButtonText: {
-    color: '#D70F2F',
+    color: '#D2042D',
     fontSize: 14,
     fontWeight: '600',
   },

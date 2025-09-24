@@ -4,6 +4,7 @@ import { styles } from './SetMPINScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import SuccessScreen from '../SuccessScreen';
 import Lockicon from '../../../assets/icons/lock.fill.png'
+import blackLockicon from '../../../assets/icons/lock.fill(1).png'
 
 type Nav = { navigate: (screen: string, params?: any) => void; goBack: () => void };
 type Props = { navigation: Nav };
@@ -65,7 +66,7 @@ const SetMPINScreen: React.FC<Props> = ({ navigation }) => {
             <Text style={styles.fieldLabel}>Set MPIN</Text>
             <View style={styles.inputContainer}>
               <View style={styles.inputIcon}>
-                <Image source={Lockicon} style={styles.inputIconImg} />
+                <Image source={blackLockicon} style={styles.inputIconImg} />
               </View>
               <TextInput
                 style={styles.input}
@@ -87,7 +88,7 @@ const SetMPINScreen: React.FC<Props> = ({ navigation }) => {
             <Text style={styles.fieldLabel}>Confirm MPIN</Text>
             <View style={styles.inputContainer}>
               <View style={styles.inputIcon}>
-                <Image source={Lockicon} style={styles.inputIconImg} />
+                <Image source={blackLockicon} style={styles.inputIconImg} />
               </View>
               <TextInput
                 style={styles.input}
