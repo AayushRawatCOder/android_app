@@ -1,0 +1,53 @@
+// TimeSlotDashboard.tsx
+import React from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import { styles } from './TimeSlotDashboard.styles';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+const TimeSlotDashboard = () => {
+  const route = useRoute<any>();
+  const navigation = useNavigation<any>();
+  const { time } = route.params; // coming from DigitOneDashboard
+
+  const options = [
+    { id: 1, title: 'Single Digit', icon: '⭕', screen: 'SingleDigitScreen' },
+    {
+      id: 2,
+      title: 'Single Digit Bulk',
+      icon: '⭕',
+      screen: 'SingleDigitBulkScreen',
+    },
+    { id: 3, title: 'Odd Even', icon: '⚽', screen: 'OddEvenScreen' },
+  ];
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.container}>
+        {/* Header */}
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Text style={styles.backText}>←</Text>
+          </TouchableOpacity>
+          <Text style={styles.headerTitle}>{time} - DASHBOARD</Text>
+        </View>
+
+        {/* Options */}
+        <View style={styles.grid}>
+          {options.map(opt => (
+            <TouchableOpacity
+              key={opt.id}
+              style={styles.card}
+              onPress={() => navigation.navigate(opt.screen, { time })}
+            >
+              <Text style={styles.icon}>{opt.icon}</Text>
+              <Text style={styles.cardText}>{opt.title}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+};
+
+export default TimeSlotDashboard;
