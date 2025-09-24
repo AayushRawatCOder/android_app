@@ -36,13 +36,17 @@ const AppHeader: React.FC<Props> = ({
             <TouchableOpacity style={styles.dashboardButton} onPress={handleProfilePress}>
               <View style={styles.dashboardGrid}>
                 <View style={[styles.gridSquare, { backgroundColor: '#D32F2F' }]} />
+
                 <View style={[styles.gridSquare, { backgroundColor: '#6E6E78' }]} />
                 <View style={[styles.gridSquare, { backgroundColor: '#6E6E78' }]} />
+
                 <View style={[styles.gridSquare, { backgroundColor: '#D32F2F' }]} />
               </View>
             </TouchableOpacity>
           )}
+
           <Image source={LogoImage} style={styles.logoImage} resizeMode="contain" />
+
         </View>
 
         <View style={styles.rightSection}>

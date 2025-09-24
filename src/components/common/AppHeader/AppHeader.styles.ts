@@ -1,4 +1,5 @@
-import { StyleSheet } from 'react-native';
+
+import { StyleSheet, Platform, StatusBar } from 'react-native';
 
 const shadow = {
   elevation: 4,
@@ -11,9 +12,11 @@ const shadow = {
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: '#FFFFFF',
+
     ...shadow,
     zIndex: 1000,
   },
+
   headerContent: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -61,10 +64,12 @@ export const styles = StyleSheet.create({
     width: 18,
     height: 18,
     resizeMode: 'contain',
+
   },
   rightSection: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 8,
   },
   balanceContainer: {
     flexDirection: 'row',
@@ -120,5 +125,6 @@ export const styles = StyleSheet.create({
     color: '#D32F2F',
     fontWeight: '700',
     marginLeft:10
+
   },
 });
