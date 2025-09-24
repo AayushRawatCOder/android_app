@@ -91,7 +91,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import MarketResultHistory from './src/screens/mybids/MarketResultHistory/MarketResultHistory';
 import DigitOneResultHistory from './src/screens/mybids/DigitOneResultHistory/DigitOneResultHistory';
 import JackpotResultHistory from './src/screens/mybids/JackpotResultHistory/JackpotResultHistory';
-import SingleResultHistory from './src/screens/mybids/StarlineResultHistory/StarlineResultHistory';
 import StarlineResultHistory from './src/screens/mybids/StarlineResultHistory/StarlineResultHistory';
 
 // CORRECTED: Fix the import path for BidHistoryScreen
@@ -166,7 +165,6 @@ const App: React.FC = () => {
             name="WithdrawalSuccess"
             component={WithdrawalSuccessScreen}
           />
-
           <Stack.Screen
             name="WithdrawalSuccessModal"
             component={WithdrawalSuccessModal}
@@ -212,18 +210,30 @@ const App: React.FC = () => {
           />
 
           {/* History Screens */}
-
-          <Stack.Screen name="BankDetailsHistory" component={BankDetailsHistoryScreen} />
-          <Stack.Screen name="EmptyBankHistory" component={EmptyBankHistoryScreen} />
-          <Stack.Screen name="DepositHistory" component={DepositHistoryScreen} />
-          <Stack.Screen name="EmptyDepositHistory" component={EmptyDepositHistoryScreen} />
-          <Stack.Screen name="WithdrawalHistory" component={WithdrawalHistoryScreen} />
-          <Stack.Screen name="EmptyWithdrawalHistory" component={EmptyWithdrawalHistoryScreen} />
-          <Stack.Screen name="MarketResultHistory" component={MarketResultHistory}/>
-          <Stack.Screen name="DigitOneResultHistory" component={DigitOneResultHistory}/>
-          <Stack.Screen name="JackpotResultHistory" component={JackpotResultHistory}/>
-          <Stack.Screen name="StarlineResultHistory" component={StarlineResultHistory}/>
-
+          <Stack.Screen
+            name="BankDetailsHistory"
+            component={BankDetailsHistoryScreen}
+          />
+          <Stack.Screen
+            name="EmptyBankHistory"
+            component={EmptyBankHistoryScreen}
+          />
+          <Stack.Screen
+            name="DepositHistory"
+            component={DepositHistoryScreen}
+          />
+          <Stack.Screen
+            name="EmptyDepositHistory"
+            component={EmptyDepositHistoryScreen}
+          />
+          <Stack.Screen
+            name="WithdrawalHistory"
+            component={WithdrawalHistoryScreen}
+          />
+          <Stack.Screen
+            name="EmptyWithdrawalHistory"
+            component={EmptyWithdrawalHistoryScreen}
+          />
 
           {/* Help & Support Screens */}
           <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
@@ -295,9 +305,13 @@ const App: React.FC = () => {
           />
           <Stack.Screen name="VIPRewardsScreen" component={VIPRewardsScreen} />
 
-          {/* Other Screens */}
+          {/* Bid Screens */}
+          <Stack.Screen name="BidHistoryScreen" component={BidHistoryScreen} />
           <Stack.Screen name="GameDetails" component={GameDetailsScreen} />
-          <Stack.Screen name="BidHistory" component={BidHistoryScreen} />
+          <Stack.Screen name="MarketResultHistory" component={MarketResultHistory} />
+          <Stack.Screen name="StarlineResultHistory" component={StarlineResultHistory} />
+          <Stack.Screen name="JackpotResultHistory" component={JackpotResultHistory} />
+          <Stack.Screen name="DigitOneResultHistory" component={DigitOneResultHistory} />
         </Stack.Navigator>
       </NavigationContainer>
   </SafeAreaProvider>

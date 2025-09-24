@@ -44,19 +44,19 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
       number: '1',
       title: 'Share Your Code',
       description: 'Send your referral code to friends',
-      color: '#E91E63'
+      color: '#D70F2F'
     },
     {
       number: '2',
       title: 'Friend Joins',
       description: 'They sign up using your code',
-      color: '#E91E63'
+      color: '#D70F2F'
     },
     {
       number: '3',
       title: 'Earn Rewards',
       description: 'Get ₹100 when they make first deposit',
-      color: '#E91E63'
+      color: '#D70F2F'
     }
   ];
 
@@ -72,8 +72,8 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
           <Text style={styles.backIcon}>←</Text>
-          <Text style={styles.backText}>REFER & EARN</Text>
         </TouchableOpacity>
+        <Text style={styles.backText}>REFER & EARN</Text>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>

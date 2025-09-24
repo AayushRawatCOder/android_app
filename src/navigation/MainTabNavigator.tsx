@@ -13,9 +13,7 @@ import HelpSupportScreen from '../screens/support/HelpSupportScreen';
 // Import the new AppHeader
 import AppHeader from '../components/common/AppHeader';
 import BidHistoryScreen from '../screens/mybids/BidHistoryScreen';
-
 import BidsMainScreen from '../screens/mybids/BidsMainScreen';
-
 
 const Tab = createBottomTabNavigator();
 
@@ -26,11 +24,6 @@ const MainTabNavigator = () => {
 
     return (
       <View style={{ flex: 1, backgroundColor: '#F5F5F5' }}>
-        <AppHeader
-          balance={1500} // Example balance - you can make this dynamic
-          navigation={navigation}
-          showMenuButton={showMenuButton}
-        />
         <View style={{ flex: 1 }}>{children}</View>
       </View>
     );
@@ -68,25 +61,44 @@ const MainTabNavigator = () => {
         }}
       >
         {({ navigation, route }) => (
-
+          <ScreenWithHeader>
             <BidsMainScreen navigation={navigation} route={route} />
+          </ScreenWithHeader>
         )}
       </Tab.Screen>
 
+      {/* <Tab.Screen
+        name="Passbook"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <Text style={{ fontSize: 20, color: focused ? '#E91E63' : '#999' }}>
+              📖
+            </Text>
+          ),
+        }}
+      >
+        {() => (
+          <ScreenWithHeader>
+            <WalletScreen />
+          </ScreenWithHeader>
+        )}
+      </Tab.Screen> */}
       <Tab.Screen
-  name="Passbook"
-  options={{
-    tabBarIcon: ({ focused }) => (
-      <Text style={{ fontSize: 20, color: focused ? '#E91E63' : '#999' }}>
-        📖
-      </Text>
-    ),
-  }}
->
-  {(props) => (
-      <WalletScreen {...props} />
-  )}
-</Tab.Screen>
+        name="Passbook"
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <Text style={{ fontSize: 20, color: focused ? '#E91E63' : '#999' }}>
+              📖
+            </Text>
+          ),
+        }}
+      >
+        {props => (
+          <ScreenWithHeader>
+            <WalletScreen {...props} />
+          </ScreenWithHeader>
+        )}
+      </Tab.Screen>
 
       <Tab.Screen
         name="Home"

@@ -14,6 +14,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 16,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
+    height:80,
   },
   backButton: {
     padding: 8,

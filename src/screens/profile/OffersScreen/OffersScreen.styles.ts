@@ -40,9 +40,9 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   headerTitle: {
-    color: '#FFFFFF',
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: 400,
+    color: '#FFFFFF',
     letterSpacing: 1,
   },
   notificationIcon: {

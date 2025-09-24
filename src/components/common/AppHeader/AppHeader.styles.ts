@@ -25,6 +25,11 @@ export const styles = StyleSheet.create({
     backgroundColor: '#E8ECEF',
     minHeight: 60,
   },
+   illusImage: {
+    width: 30,
+    height: 30,
+    resizeMode: 'contain',
+  },
   leftSection: {
     flexDirection: 'row',
     alignItems: 'center',

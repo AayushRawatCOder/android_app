@@ -45,8 +45,8 @@ const FeedbackScreen: React.FC<NavigationProps> = ({ navigation }) => {
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
           <Text style={styles.backIcon}>←</Text>
-          <Text style={styles.backText}>FEEDBACK</Text>
         </TouchableOpacity>
+        <Text style={styles.backText}>FEEDBACK</Text>
       </View>
 
       <View style={styles.content}>
