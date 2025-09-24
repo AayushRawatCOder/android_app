@@ -141,13 +141,13 @@ export const styles = StyleSheet.create({
     marginBottom: 12,
   },
   modalOpenSection: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: '#E8FFE8',
     padding: 12,
     borderRadius: 8,
     marginBottom: 12,
   },
   modalCloseSection: {
-    backgroundColor: '#FFEDEE',
+    backgroundColor: '#FFE8E8',
     padding: 12,
     borderRadius: 8,
     marginBottom: 12,

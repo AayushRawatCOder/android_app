@@ -45,8 +45,8 @@ const HomeScreen: React.FC = () => {
       result: '123-65-799', 
       status: 'closed', 
       statusText: 'Close For Today', 
-      openTime: '09:10 AM', 
-      closeTime: '10:10 AM', 
+      openTime: '9:05 AM', 
+      closeTime: '9:05 AM', 
       statusColor: '#FF6B6B' 
     },
     { 
@@ -193,10 +193,10 @@ const HomeScreen: React.FC = () => {
               <Icon name="x" size={24} color="#000" />
             </TouchableOpacity>
             <Text style={styles.modalTitle}>{selectedGame?.name}</Text>
-            <Text style={styles.modalDate}>Sunday 21/09/2025 . {selectedGame?.statusText}</Text>
+            <Text style={styles.modalDate}>Monday 05/07/2025 . {selectedGame?.statusText}</Text>
             
-            <View style={styles.modalOpenSection}>
-              <Text style={styles.modalSectionTitle}>OPEN</Text>
+            <View style={[styles.modalOpenSection, { backgroundColor: '#E8FFE8' }]}>
+              <Text style={[styles.modalSectionTitle, { color: '#27AE60' }]}>OPEN</Text>
               <View style={styles.modalTimeRow}>
                 <Text style={styles.modalTimeLabel}>Open Result Time</Text>
                 <Text style={styles.modalTimeValue}>{selectedGame?.openTime}</Text>
@@ -207,8 +207,8 @@ const HomeScreen: React.FC = () => {
               </View>
             </View>
 
-            <View style={styles.modalCloseSection}>
-              <Text style={styles.modalSectionTitle}>CLOSE</Text>
+            <View style={[styles.modalCloseSection, { backgroundColor: '#FFE8E8' }]}>
+              <Text style={[styles.modalSectionTitle, { color: '#D70F2F' }]}>CLOSE</Text>
               <View style={styles.modalTimeRow}>
                 <Text style={styles.modalTimeLabel}>Close Result Time</Text>
                 <Text style={styles.modalTimeValue}>{selectedGame?.closeTime}</Text>
@@ -219,7 +219,7 @@ const HomeScreen: React.FC = () => {
               </View>
             </View>
 
-            <TouchableOpacity style={styles.modalOkButton} onPress={closeModal} activeOpacity={0.9}>
+            <TouchableOpacity style={[styles.modalOkButton, { backgroundColor: '#D70F2F' }]} onPress={closeModal} activeOpacity={0.9}>
               <Text style={styles.modalOkButtonText}>OK</Text>
             </TouchableOpacity>
           </View>
