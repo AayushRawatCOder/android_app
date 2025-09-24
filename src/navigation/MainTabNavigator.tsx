@@ -1,19 +1,23 @@
-// src/navigation/MainTabNavigator.tsx
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { View, Text } from 'react-native';
+import { View, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // Import your existing tab screens
 import HomeScreen from '../screens/home/HomeScreen';
-// import HistoryScreen from '../screens/history/HistoryScreen';
 import WalletScreen from '../screens/wallet/WalletScreen';
 import HelpSupportScreen from '../screens/support/HelpSupportScreen';
+import BidsMainScreen from '../screens/mybids/BidsMainScreen';
+
+// Import icons
+import BidsIcon from '../assets/icons/gavel.png';
+import PassbookIcon from '../assets/icons/Passbook.png';
+import HomeIcon from '../assets/icons/Home.png';
+import FundsIcon from '../assets/icons/empty-wallet.png';
+import SupportIcon from '../assets/icons/support.png';
 
 // Import the new AppHeader
 import AppHeader from '../components/common/AppHeader';
-import BidHistoryScreen from '../screens/mybids/BidHistoryScreen';
-import BidsMainScreen from '../screens/mybids/BidsMainScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -31,22 +35,27 @@ const MainTabNavigator = () => {
 
   return (
     <Tab.Navigator
-    initialRouteName="Home"
+      initialRouteName="Home"
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
           backgroundColor: '#FFFFFF',
           borderTopWidth: 1,
           borderTopColor: '#E0E0E0',
-          height: 60,
-          paddingBottom: 8,
-          paddingTop: 8,
+          height: 70,
+          paddingVertical: 5,
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: -2 },
+          shadowOpacity: 0.1,
+          shadowRadius: 4,
+          elevation: 8,
         },
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '500',
+          marginTop: 4,
         },
-        tabBarActiveTintColor: '#E91E63',
+        tabBarActiveTintColor: '#D70F2F',
         tabBarInactiveTintColor: '#999',
       }}
     >
@@ -54,9 +63,15 @@ const MainTabNavigator = () => {
         name="My Bids"
         options={{
           tabBarIcon: ({ focused }) => (
-            <Text style={{ fontSize: 20, color: focused ? '#E91E63' : '#999' }}>
-              📋
-            </Text>
+            <Image
+              source={BidsIcon}
+              style={{
+                width: 24,
+                height: 24,
+                tintColor: focused ? '#D70F2F' : '#000',
+              }}
+              resizeMode="contain"
+            />
           ),
         }}
       >
@@ -67,29 +82,19 @@ const MainTabNavigator = () => {
         )}
       </Tab.Screen>
 
-      {/* <Tab.Screen
-        name="Passbook"
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <Text style={{ fontSize: 20, color: focused ? '#E91E63' : '#999' }}>
-              📖
-            </Text>
-          ),
-        }}
-      >
-        {() => (
-          <ScreenWithHeader>
-            <WalletScreen />
-          </ScreenWithHeader>
-        )}
-      </Tab.Screen> */}
       <Tab.Screen
         name="Passbook"
         options={{
           tabBarIcon: ({ focused }) => (
-            <Text style={{ fontSize: 20, color: focused ? '#E91E63' : '#999' }}>
-              📖
-            </Text>
+            <Image
+              source={PassbookIcon}
+              style={{
+                width: 24,
+                height: 24,
+                tintColor: focused ? '#D70F2F' : '#000',
+              }}
+              resizeMode="contain"
+            />
           ),
         }}
       >
@@ -106,16 +111,24 @@ const MainTabNavigator = () => {
           tabBarIcon: ({ focused }) => (
             <View
               style={{
-                width: 50,
-                height: 50,
-                borderRadius: 25,
-                backgroundColor: focused ? '#E91E63' : '#999',
+                width: 40,
+                height: 40,
+                borderRadius: 20,
+                backgroundColor: focused ? '#D32F2F' : 'transparent',
                 justifyContent: 'center',
                 alignItems: 'center',
-                marginTop: -10, // Lift the home button slightly
+                marginTop: -10,
               }}
             >
-              <Text style={{ fontSize: 24, color: '#FFFFFF' }}>🏠</Text>
+              <Image
+                source={HomeIcon}
+                style={{
+                  width: 24,
+                  height: 24,
+                  tintColor: focused ? '#FFFFFF' : '#000',
+                }}
+                resizeMode="contain"
+              />
             </View>
           ),
         }}
@@ -131,29 +144,41 @@ const MainTabNavigator = () => {
         name="Funds"
         options={{
           tabBarIcon: ({ focused }) => (
-            <Text style={{ fontSize: 20, color: focused ? '#E91E63' : '#999' }}>
-              💰
-            </Text>
+            <Image
+              source={FundsIcon}
+              style={{
+                width: 24,
+                height: 24,
+                tintColor: focused ? '#D70F2F' : '#000',
+              }}
+              resizeMode="contain"
+            />
           ),
         }}
       >
         {(props) => (
-      <WalletScreen {...props} />
-  )}
+          <WalletScreen {...props} />
+        )}
       </Tab.Screen>
 
       <Tab.Screen
         name="Support"
         options={{
           tabBarIcon: ({ focused }) => (
-            <Text style={{ fontSize: 20, color: focused ? '#E91E63' : '#999' }}>
-              🎧
-            </Text>
+            <Image
+              source={SupportIcon}
+              style={{
+                width: 24,
+                height: 24,
+                tintColor: focused ? '#D70F2F' : '#000',
+              }}
+              resizeMode="contain"
+            />
           ),
         }}
       >
         {(props) => (
-            <HelpSupportScreen {...props} />
+          <HelpSupportScreen {...props} />
         )}
       </Tab.Screen>
     </Tab.Navigator>

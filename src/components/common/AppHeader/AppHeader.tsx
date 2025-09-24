@@ -1,4 +1,3 @@
-// src/components/common/AppHeader/AppHeader.tsx
 import React from 'react';
 import {
   View,
@@ -11,6 +10,9 @@ import {
 import { styles } from './AppHeader.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import appsIcon from '../../../assets/icons/firrapps.png';
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
+import BellIcon from '../../../assets/icons/icon _bell_.png';
+import LogoImage from '../../../assets/images/Logo.png';
 
 interface AppHeaderProps {
   balance?: number;
@@ -55,27 +57,28 @@ const AppHeader: React.FC<AppHeaderProps> = ({
           ) : (
             <TouchableOpacity style={styles.dashboardButton} onPress={handleProfilePress}>
               <View style={styles.dashboardGrid}>
-                <View style={[styles.gridSquare, { backgroundColor: '#E91E63' }]} />
-                <View style={[styles.gridSquare, { backgroundColor: '#666' }]} />
-                <View style={[styles.gridSquare, { backgroundColor: '#666' }]} />
-                <View style={[styles.gridSquare, { backgroundColor: '#E91E63' }]} />
+                <View style={[styles.gridSquare, { backgroundColor: '#D32F2F' }]} />
+                <View style={[styles.gridSquare, { backgroundColor: '#757575' }]} />
+                <View style={[styles.gridSquare, { backgroundColor: '#757575' }]} />
+                <View style={[styles.gridSquare, { backgroundColor: '#D32F2F' }]} />
               </View>
             </TouchableOpacity>
           )}
-          <Text style={styles.logoText}>
-            <Text style={styles.sanaText}>SANA</Text>
-            <Text style={styles.numberText}>777</Text>
-          </Text>
+          <Image
+            source={LogoImage}
+            style={styles.logoImage}
+            resizeMode="contain"
+          />
         </View>
         <View style={styles.rightSection}>
           <View style={styles.balanceContainer}>
             <View style={styles.walletIconContainer}>
-              <Text style={styles.walletIcon}>💳</Text>
+              <Image source={WalletIcon} style={styles.illusImage} />
             </View>
             <Text style={styles.balanceText}>₹{balance}</Text>
           </View>
           <TouchableOpacity style={styles.notificationButton} onPress={handleNotificationPress}>
-            <Text style={styles.bellIcon}>🔔</Text>
+            <Image source={BellIcon} style={styles.illusImage} />
           </TouchableOpacity>
         </View>
       </View>
