@@ -89,9 +89,11 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
     { id: 8, title: 'Offers', icon: giftIcon, screen: 'OffersScreen' },
     { id: 9, title: 'Terms & Conditions', icon: taskIcon, screen: 'TermsConditionsScreen' },
     { id: 10, title: 'About', icon: PersonIcon, screen: 'About' },
-    { id: 11, title: 'Settings', icon: settingsIcon, screen: 'SettingsScreen' },
+    // { id: 11, title: 'Settings', icon: settingsIcon, screen: 'SettingsScreen' },
+    { id: 11, title: 'Settings', icon: settingsIcon, screen: 'NewSettingScreen' },
     { id: 12, title: 'Share Application', icon: shareIcon, screen: 'ReferEarnScreen' },
     { id: 13, title: 'Log Out', icon: logoutIcon, screen: 'Logout' },
+    { id: 14, title: 'DigitOneDashboard', icon: settingsIcon, screen: 'DigitOneDashboard' },
   ];
 
   return (

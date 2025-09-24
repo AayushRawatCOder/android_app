@@ -79,7 +79,13 @@ import OffersScreen from './src/screens/profile/OffersScreen';
 import ReferEarnScreen from './src/screens/profile/ReferEarnScreen';
 import SetReminderScreen from './src/screens/profile/SetReminderScreen';
 import SettingsScreen from './src/screens/profile/SettingsScreen';
-import LanguageScreen from './src/screens/profile/LanguageScreen/LanguageScreen'
+import NewSettingScreen from './src/screens/profile/NewSettingScreen';
+import DigitOneDashboard from './src/screens/profile/DigitOneDashboard';
+import TimeSlotDashboard from './src/screens/profile/DigitOneDashboard/TimeSlotDashboard';
+import SingleDigitScreen from './src/screens/profile/DigitOneDashboard/SingleDigitScreen';
+import SingleDigitBulkScreen from './src/screens/profile/DigitOneDashboard/SingleDigitBulkScreen';
+import OddEvenScreen from './src/screens/profile/DigitOneDashboard/OddEvenScreen';
+import LanguageScreen from './src/screens/profile/LanguageScreen/LanguageScreen';
 import SidebarMenuScreen from './src/screens/profile/SidebarMenuScreen';
 import TermsConditionsScreen from './src/screens/profile/TermsConditionsScreen';
 import VIPRewardsScreen from './src/screens/profile/VIPRewardsScreen';
@@ -100,221 +106,283 @@ const Stack = createStackNavigator();
 const App: React.FC = () => {
   return (
     <>
-  <SafeAreaProvider>
-          <StatusBar
-        backgroundColor="transparent"
-        barStyle="dark-content"
-        translucent={true}
-      />
-      <NavigationContainer>
-        <Stack.Navigator
-          initialRouteName="Landing"
-          screenOptions={{
-            headerShown: false,
-            cardStyle: { backgroundColor: '#FFFFFF' },
-          }}
-        >
-          {/* Authentication Flow */}
-          <Stack.Screen name="Landing" component={LandingScreen} />
-          <Stack.Screen name="Login" component={LoginScreen} />
-          <Stack.Screen name="SignUp" component={SignupScreen} />
-          <Stack.Screen name="OTP" component={OTPScreen} />
-          <Stack.Screen
-            name="PersonalDetails"
-            component={PersonalDetailsScreen}
-          />
-          <Stack.Screen name="SetMPIN" component={SetMPINScreen} />
-          <Stack.Screen name="LoginWithMPIN" component={LoginWithMPINScreen} />
-          <Stack.Screen name="ChangeMPIN" component={ChangeMPINScreen} />
-          <Stack.Screen
-            name="Success"
-            component={SuccessScreen}
-            options={{ gestureEnabled: false }}
-          />
+      <SafeAreaProvider>
+        <StatusBar
+          backgroundColor="transparent"
+          barStyle="dark-content"
+          translucent={true}
+        />
+        <NavigationContainer>
+          <Stack.Navigator
+            initialRouteName="Landing"
+            screenOptions={{
+              headerShown: false,
+              cardStyle: { backgroundColor: '#FFFFFF' },
+            }}
+          >
+            {/* Authentication Flow */}
+            <Stack.Screen name="Landing" component={LandingScreen} />
+            <Stack.Screen name="Login" component={LoginScreen} />
+            <Stack.Screen name="SignUp" component={SignupScreen} />
+            <Stack.Screen name="OTP" component={OTPScreen} />
+            <Stack.Screen
+              name="PersonalDetails"
+              component={PersonalDetailsScreen}
+            />
+            <Stack.Screen name="SetMPIN" component={SetMPINScreen} />
+            <Stack.Screen
+              name="LoginWithMPIN"
+              component={LoginWithMPINScreen}
+            />
+            <Stack.Screen name="ChangeMPIN" component={ChangeMPINScreen} />
+            <Stack.Screen
+              name="Success"
+              component={SuccessScreen}
+              options={{ gestureEnabled: false }}
+            />
 
-          {/* Main App with Bottom Tabs */}
-          <Stack.Screen name="MainTabs" component={MainTabNavigator} />
+            {/* Main App with Bottom Tabs */}
+            <Stack.Screen name="MainTabs" component={MainTabNavigator} />
 
-          {/* Original Wallet Screens */}
-          <Stack.Screen
-            name="AddFunds"
-            component={AddFundsScreen}
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen
-            name="Withdraw"
-            component={WithdrawScreen}
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen
-            name="PaymentSuccess"
-            component={PaymentSuccessScreen}
-            options={{ presentation: 'modal' }}
-          />
+            {/* Original Wallet Screens */}
+            <Stack.Screen
+              name="AddFunds"
+              component={AddFundsScreen}
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="Withdraw"
+              component={WithdrawScreen}
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="PaymentSuccess"
+              component={PaymentSuccessScreen}
+              options={{ presentation: 'modal' }}
+            />
 
-          {/* Withdrawal Flow Screens */}
-          <Stack.Screen
-            name="WithdrawPolicy"
-            component={WithdrawPolicyScreen}
-          />
-          <Stack.Screen
-            name="WithdrawFundMain"
-            component={WithdrawFundMainScreen}
-          />
-          <Stack.Screen
-            name="WithdrawalSuccess"
-            component={WithdrawalSuccessScreen}
-          />
-          <Stack.Screen
-            name="WithdrawalSuccessModal"
-            component={WithdrawalSuccessModal}
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen
-            name="WithdrawalClosedModal"
-            component={WithdrawalClosedModal}
-            options={{ presentation: 'modal' }}
-          />
+            {/* Withdrawal Flow Screens */}
+            <Stack.Screen
+              name="WithdrawPolicy"
+              component={WithdrawPolicyScreen}
+            />
+            <Stack.Screen
+              name="WithdrawFundMain"
+              component={WithdrawFundMainScreen}
+            />
+            <Stack.Screen
+              name="WithdrawalSuccess"
+              component={WithdrawalSuccessScreen}
+            />
+            <Stack.Screen
+              name="WithdrawalSuccessModal"
+              component={WithdrawalSuccessModal}
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="WithdrawalClosedModal"
+              component={WithdrawalClosedModal}
+              options={{ presentation: 'modal' }}
+            />
 
-          {/* Payment Status Modals */}
-          <Stack.Screen
-            name="PaymentFailed"
-            component={PaymentFailedScreen}
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen
-            name="PaymentProcessing"
-            component={PaymentProcessingScreen}
-            options={{ presentation: 'modal' }}
-          />
+            {/* Payment Status Modals */}
+            <Stack.Screen
+              name="PaymentFailed"
+              component={PaymentFailedScreen}
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="PaymentProcessing"
+              component={PaymentProcessingScreen}
+              options={{ presentation: 'modal' }}
+            />
 
-          {/* Bank Management Screens */}
-          <Stack.Screen name="AddBank" component={AddBankScreen} />
-          <Stack.Screen
-            name="EnhancedAddBank"
-            component={EnhancedAddBankScreen}
-          />
-          <Stack.Screen
-            name="BankAddedSuccess"
-            component={BankAddedSuccessScreen}
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen
-            name="SelectBankAccount"
-            component={SelectBankAccountScreen}
-          />
-          <Stack.Screen
-            name="NoBankAdded"
-            component={NoBankAddedScreen}
-            options={{ presentation: 'modal' }}
-          />
+            {/* Bank Management Screens */}
+            <Stack.Screen name="AddBank" component={AddBankScreen} />
+            <Stack.Screen
+              name="EnhancedAddBank"
+              component={EnhancedAddBankScreen}
+            />
+            <Stack.Screen
+              name="BankAddedSuccess"
+              component={BankAddedSuccessScreen}
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="SelectBankAccount"
+              component={SelectBankAccountScreen}
+            />
+            <Stack.Screen
+              name="NoBankAdded"
+              component={NoBankAddedScreen}
+              options={{ presentation: 'modal' }}
+            />
 
-          {/* History Screens */}
-          <Stack.Screen
-            name="BankDetailsHistory"
-            component={BankDetailsHistoryScreen}
-          />
-          <Stack.Screen
-            name="EmptyBankHistory"
-            component={EmptyBankHistoryScreen}
-          />
-          <Stack.Screen
-            name="DepositHistory"
-            component={DepositHistoryScreen}
-          />
-          <Stack.Screen
-            name="EmptyDepositHistory"
-            component={EmptyDepositHistoryScreen}
-          />
-          <Stack.Screen
-            name="WithdrawalHistory"
-            component={WithdrawalHistoryScreen}
-          />
-          <Stack.Screen
-            name="EmptyWithdrawalHistory"
-            component={EmptyWithdrawalHistoryScreen}
-          />
+            {/* History Screens */}
+            <Stack.Screen
+              name="BankDetailsHistory"
+              component={BankDetailsHistoryScreen}
+            />
+            <Stack.Screen
+              name="EmptyBankHistory"
+              component={EmptyBankHistoryScreen}
+            />
+            <Stack.Screen
+              name="DepositHistory"
+              component={DepositHistoryScreen}
+            />
+            <Stack.Screen
+              name="EmptyDepositHistory"
+              component={EmptyDepositHistoryScreen}
+            />
+            <Stack.Screen
+              name="WithdrawalHistory"
+              component={WithdrawalHistoryScreen}
+            />
+            <Stack.Screen
+              name="EmptyWithdrawalHistory"
+              component={EmptyWithdrawalHistoryScreen}
+            />
 
-          {/* Help & Support Screens */}
-          <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
-          <Stack.Screen
-            name="HelpTypeSelection"
-            component={HelpTypeSelectionModal}
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen name="CallSupport" component={CallSupportScreen} />
-          <Stack.Screen
-            name="CallingScreen"
-            component={CallingScreen}
-            options={{ presentation: 'fullScreenModal' }}
-          />
-          <Stack.Screen name="ChatSupport" component={ChatSupportScreen} />
-          <Stack.Screen
-            name="VoiceRecordingChat"
-            component={VoiceRecordingChatScreen}
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen
-            name="ChatAttachment"
-            component={ChatAttachmentScreen}
-          />
+            {/* Help & Support Screens */}
+            <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
+            <Stack.Screen
+              name="HelpTypeSelection"
+              component={HelpTypeSelectionModal}
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen name="CallSupport" component={CallSupportScreen} />
+            <Stack.Screen
+              name="CallingScreen"
+              component={CallingScreen}
+              options={{ presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen name="ChatSupport" component={ChatSupportScreen} />
+            <Stack.Screen
+              name="VoiceRecordingChat"
+              component={VoiceRecordingChatScreen}
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="ChatAttachment"
+              component={ChatAttachmentScreen}
+            />
 
-          {/* Profile Screens */}
-          <Stack.Screen name="Profile" component={ProfileScreen} />
-          <Stack.Screen
-            name="HowToPlay"
-            component={HowToPlayScreen}
-            // options={{ title: 'How to Play' }}
-          />
-          <Stack.Screen name="ChartsScreen" component={ChartsScreen} />
-          {/* <Stack.Screen name="ChartsScreen" component={ChartsScreen} /> */}
-          <Stack.Screen name="MarketChart" component={MarketChart} />
-          <Stack.Screen name="StarlineChart" component={StarlineChart} />
-          <Stack.Screen name="JackpotChart" component={JackpotChart} />
-          <Stack.Screen name="DigitOneChart" component={DigitOneChart} />
-          <Stack.Screen name="AboutScreen" component={AboutScreen} />
-          <Stack.Screen
-            name="EnhancedOffersScreen"
-            component={EnhancedOffersScreen}
-          />
-          <Stack.Screen name="FeedbackScreen" component={FeedbackScreen} />
-          <Stack.Screen name="GameRateScreen" component={GameRateScreen} />
-          <Stack.Screen name="MarketRateScreen" component={MarketRateScreen} />
-        <Stack.Screen name="StarlineRateScreen" component={StarlineRateScreen} />
-        <Stack.Screen name="JackpotRateScreen" component={JackpotRateScreen} />
-        <Stack.Screen name="DigitOneRateScreen" component={DigitOneRateScreen} />
-          <Stack.Screen
-            name="NotificationsScreen"
-            component={NotificationsScreen}
-          />
-          <Stack.Screen name="OffersScreen" component={OffersScreen} />
-          <Stack.Screen name="ReferEarnScreen" component={ReferEarnScreen} />
-          <Stack.Screen
-            name="SetReminderScreen"
-            component={SetReminderScreen}
-          />
-          <Stack.Screen name="SettingsScreen" component={SettingsScreen} />
-          <Stack.Screen name="LanguageScreen" component={LanguageScreen} />
-          <Stack.Screen
-            name="SidebarMenuScreen"
-            component={SidebarMenuScreen}
-          />
-          <Stack.Screen
-            name="TermsConditionsScreen"
-            component={TermsConditionsScreen}
-          />
-          <Stack.Screen name="VIPRewardsScreen" component={VIPRewardsScreen} />
+            {/* Profile Screens */}
+            <Stack.Screen name="Profile" component={ProfileScreen} />
+            <Stack.Screen
+              name="HowToPlay"
+              component={HowToPlayScreen}
+              // options={{ title: 'How to Play' }}
+            />
+            <Stack.Screen name="ChartsScreen" component={ChartsScreen} />
+            {/* <Stack.Screen name="ChartsScreen" component={ChartsScreen} /> */}
+            <Stack.Screen name="MarketChart" component={MarketChart} />
+            <Stack.Screen name="StarlineChart" component={StarlineChart} />
+            <Stack.Screen name="JackpotChart" component={JackpotChart} />
+            <Stack.Screen name="DigitOneChart" component={DigitOneChart} />
+            <Stack.Screen name="AboutScreen" component={AboutScreen} />
+            <Stack.Screen
+              name="EnhancedOffersScreen"
+              component={EnhancedOffersScreen}
+            />
+            <Stack.Screen name="FeedbackScreen" component={FeedbackScreen} />
+            <Stack.Screen name="GameRateScreen" component={GameRateScreen} />
+            <Stack.Screen
+              name="MarketRateScreen"
+              component={MarketRateScreen}
+            />
+            <Stack.Screen
+              name="StarlineRateScreen"
+              component={StarlineRateScreen}
+            />
+            <Stack.Screen
+              name="JackpotRateScreen"
+              component={JackpotRateScreen}
+            />
+            <Stack.Screen
+              name="DigitOneRateScreen"
+              component={DigitOneRateScreen}
+            />
+            <Stack.Screen
+              name="NotificationsScreen"
+              component={NotificationsScreen}
+            />
+            <Stack.Screen name="OffersScreen" component={OffersScreen} />
+            <Stack.Screen name="ReferEarnScreen" component={ReferEarnScreen} />
+            <Stack.Screen
+              name="SetReminderScreen"
+              component={SetReminderScreen}
+            />
+            <Stack.Screen name="SettingsScreen" component={SettingsScreen} />
+            <Stack.Screen
+              name="NewSettingScreen"
+              component={NewSettingScreen}
+            />
+            <Stack.Screen
+              name="DigitOneDashboard"
+              component={DigitOneDashboard}
+            />
+            <Stack.Screen
+              name="TimeSlotDashboard"
+              component={TimeSlotDashboard}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="SingleDigitScreen"
+              component={SingleDigitScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="SingleDigitBulkScreen"
+              component={SingleDigitBulkScreen} // create similar
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="OddEvenScreen"
+              component={OddEvenScreen} // create similar
+              options={{ headerShown: false }}
+            />
 
-          {/* Bid Screens */}
-          <Stack.Screen name="BidHistoryScreen" component={BidHistoryScreen} />
-          <Stack.Screen name="GameDetails" component={GameDetailsScreen} />
-          <Stack.Screen name="MarketResultHistory" component={MarketResultHistory} />
-          <Stack.Screen name="StarlineResultHistory" component={StarlineResultHistory} />
-          <Stack.Screen name="JackpotResultHistory" component={JackpotResultHistory} />
-          <Stack.Screen name="DigitOneResultHistory" component={DigitOneResultHistory} />
-        </Stack.Navigator>
-      </NavigationContainer>
-  </SafeAreaProvider>
+            <Stack.Screen name="LanguageScreen" component={LanguageScreen} />
+            <Stack.Screen
+              name="SidebarMenuScreen"
+              component={SidebarMenuScreen}
+            />
+            <Stack.Screen
+              name="TermsConditionsScreen"
+              component={TermsConditionsScreen}
+            />
+            <Stack.Screen
+              name="VIPRewardsScreen"
+              component={VIPRewardsScreen}
+            />
+
+            {/* Bid Screens */}
+            <Stack.Screen
+              name="BidHistoryScreen"
+              component={BidHistoryScreen}
+            />
+            <Stack.Screen name="GameDetails" component={GameDetailsScreen} />
+            <Stack.Screen
+              name="MarketResultHistory"
+              component={MarketResultHistory}
+            />
+            <Stack.Screen
+              name="StarlineResultHistory"
+              component={StarlineResultHistory}
+            />
+            <Stack.Screen
+              name="JackpotResultHistory"
+              component={JackpotResultHistory}
+            />
+            <Stack.Screen
+              name="DigitOneResultHistory"
+              component={DigitOneResultHistory}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </SafeAreaProvider>
     </>
   );
 };
