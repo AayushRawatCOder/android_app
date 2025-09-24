@@ -1,6 +1,6 @@
 // src/screens/HomeScreen.tsx
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 import AppHeader from '../../../components/common/AppHeader';
 import SidebarMenuScreen from '../../profile/SidebarMenuScreen';
 import { styles } from './HomeScreen.styles';
@@ -9,6 +9,8 @@ import Icon from 'react-native-vector-icons/Feather';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { FlatList, Modal, TouchableOpacity, Text, Dimensions } from 'react-native';
 import AnimatedSidebar from '../../profile/SidebarMenuScreen/AnimatedSidebar';
+import info from '../../../assets/icons/fi-rr-info.png'
+import playcircle from '../../../assets/icons/i.png'
 
 type Game = {
   id: string;
@@ -130,7 +132,7 @@ const HomeScreen: React.FC = () => {
     >
       <View style={styles.gameHeader}>
         <View style={styles.gameInfo}>
-          <Icon name="info" size={18} color="#93A1AE" />
+          <Image source={info}/>
           <Text style={styles.gameName}>{item.name}</Text>
         </View>
         {item.hasPlayButton && (
@@ -139,7 +141,7 @@ const HomeScreen: React.FC = () => {
             onPress={() => handlePlayPress(item)}
             activeOpacity={0.9}
           >
-            <Icon name="play" size={16} color="#FFFFFF" />
+            <Image source={playcircle}/>
             <Text style={styles.playButtonText}>Play</Text>
           </TouchableOpacity>
         )}
@@ -165,11 +167,11 @@ const HomeScreen: React.FC = () => {
       /> 
       <View style={styles.actionButtons}>
         <TouchableOpacity style={[styles.pillButton, { backgroundColor: '#D70F2F' }]} activeOpacity={0.9}>
-          <Ionicons name="play-circle" size={18} color="#FFFFFF" style={styles.pillIconLeft} />
+          <Image source={playcircle} style={styles.pillIconLeft} />
           <Text style={styles.actionButtonText}>Starlines</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.pillButton, { backgroundColor: '#D70F2F' }]} activeOpacity={0.9}>
-          <Ionicons name="flash" size={18} color="#FFFFFF" style={styles.pillIconLeft} />
+          <Image source={playcircle} style={styles.pillIconLeft} />
           <Text style={styles.actionButtonText}>Quick Play</Text>
         </TouchableOpacity>
       </View>

@@ -6,10 +6,13 @@ import {
   ScrollView,
   TouchableOpacity,
   StatusBar,
+  Image,
 } from 'react-native';
 import { styles } from './WalletScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import appsIcon from '../../../assets/icons/fi-rr-apps.png';
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
 
 const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const walletOptions = [
@@ -18,7 +21,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Add Funds',
       subtitle: 'Add money to your wallet instantly and securely',
       icon: '💳',
-      backgroundColor: '#D70F2F',
+      backgroundColor: '#D2042D',
       onPress: () => navigation.navigate('AddFunds'),
     },
     {
@@ -26,7 +29,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Withdraw Funds',
       subtitle: 'Withdraw your balance to your bank account',
       icon: '💳',
-      backgroundColor: '#D70F2F',
+      backgroundColor: '#D2042D',
       onPress: () => handleWithdrawFunds(),
     },
     {
@@ -34,7 +37,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Add Bank Details',
       subtitle: 'Add your bank account to enable withdrawals',
       icon: '🏦',
-      backgroundColor: '#D70F2F',
+      backgroundColor: '#D2042D',
       onPress: () => handleAddBankDetails(),
     },
     {
@@ -42,7 +45,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Bank Details History',
       subtitle: 'View and manage your previously added bank accounts',
       icon: '📋',
-      backgroundColor: '#D70F2F',
+      backgroundColor: '#D2042D',
       onPress: () => handleBankHistory(),
     },
     {
@@ -50,7 +53,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Deposit History',
       subtitle: 'Track all your past fund additions in one place',
       icon: '💰',
-      backgroundColor: '#D70F2F',
+      backgroundColor: '#D2042D',
       onPress: () => handleDepositHistory(),
     },
     {
@@ -58,7 +61,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Withdraw History',
       subtitle: 'Check the complete record of your withdrawals',
       icon: '💸',
-      backgroundColor: '#D70F2F',
+      backgroundColor: '#D2042D',
       onPress: () => handleWithdrawHistory(),
     },
   ];
@@ -120,28 +123,29 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
         <Text style={styles.optionSubtitle}>{option.subtitle}</Text>
       </View>
       <View style={styles.arrowContainer}>
-        <Text style={styles.arrowIcon}>›</Text>
-      </View>
+              <Text style={styles.arrowIcon}>›</Text>
+            </View>
     </TouchableOpacity>
   );
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="#D70F2F" barStyle="light-content" />
+      <StatusBar backgroundColor="#D2042D" barStyle="light-content" />
 
       {/* Header */}
-      <View style={styles.header}>
-        <View style={styles.headerLeft}>
-          <View style={styles.headerIcon}>
-            <Text style={styles.headerIconText}>📊</Text>
-          </View>
-          <Text style={styles.headerTitle}>FUND</Text>
-        </View>
-        <View style={styles.balanceContainer}>
-          <Text style={styles.balanceIcon}>₹</Text>
-          <Text style={styles.balanceText}>100.0</Text>
-        </View>
-      </View>
+            <View style={styles.header}>
+              <View style={styles.headerLeft}>
+                <View style={styles.headerIcon}>
+                  <Image source={appsIcon} style={styles.illusImage} />
+                </View>
+                <Text style={styles.headerTitle}>Fund</Text>
+              </View>
+              <View style={styles.balanceContainer}>
+                <Image source={WalletIcon} style={styles.illusImage2} />
+                <Text style={styles.balanceIcon}>₹</Text>
+                <Text style={styles.balanceText}>100.0</Text>
+              </View>
+            </View>
 
       {/* Content */}
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
