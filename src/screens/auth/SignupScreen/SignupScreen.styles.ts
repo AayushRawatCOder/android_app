@@ -119,4 +119,8 @@ export const styles = StyleSheet.create({
     marginBottom: 16,
     textAlign: 'center',
   },
+  // phoneIcon: {
+  //   width: 20, // Adjust based on your image size
+  //   height: 20, // Adjust based on your image size
+  // },
 });

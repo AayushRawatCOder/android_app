@@ -22,7 +22,7 @@ const SignupScreen: React.FC<Props> = ({ navigation }) => {
   const [error, setError] = useState('');
 
   const showErrorAlert = (msg: string) => {
-    Alert.alert('Invalid phone number', msg, [{ text: 'OK' }]); 
+    Alert.alert('Invalid phone number', msg, [{ text: 'OK' }]);
   };
 
   const handleGetOTP = () => {
@@ -63,15 +63,22 @@ const SignupScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
 
-          <Text style={styles.subtitle}>Players You are Welcome in Sana777</Text>
+          <Text style={styles.subtitle}>
+            Players You are Welcome in Sana777
+          </Text>
 
           <View style={styles.inputWrapper}>
-            <Text style={styles.inputIcon}>📱</Text>
+            {/* <Text style={styles.inputIcon}>📱</Text> */}
+            <Image
+              source={require('../../../assets/icons/mobile-2.png')}
+              style={styles.inputIcon}
+              resizeMode="contain"
+            />
             <TextInput
               style={styles.input}
               placeholder="Enter Mobile Number"
               value={phone}
-              onChangeText={(text) => {
+              onChangeText={text => {
                 setPhone(text);
                 setError('');
               }}

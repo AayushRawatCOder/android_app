@@ -1,10 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  Alert,
-} from 'react-native';
+import { View, Text, TextInput, Alert, Image } from 'react-native';
 import { styles } from './LoginScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
@@ -44,11 +39,17 @@ const LoginScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
 
         <View style={styles.formContainer}>
-          <Text style={styles.subtitle}>Players You are Welcome in Sana777</Text>
+          <Text style={styles.subtitle}>
+            Players You are Welcome in Sana7777
+          </Text>
 
           <View style={styles.inputWrapper}>
             <View style={styles.phoneIconContainer}>
-              <Text style={styles.phoneIcon}>📱</Text>
+              <Image
+                source={require('../../../assets/icons/mobile-2.png')}
+                style={styles.phoneIcon}
+                resizeMode="contain"
+              />
             </View>
             <TextInput
               style={styles.input}
@@ -71,7 +72,9 @@ const LoginScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
 
         <View style={styles.footerContainer}>
-          <Text style={styles.footerText}>For your security, do not share this OTP with anyone.</Text>
+          <Text style={styles.footerText}>
+            For your security, do not share this OTP with anyone.
+          </Text>
         </View>
       </View>
     </SafeAreaView>

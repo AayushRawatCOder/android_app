@@ -116,28 +116,33 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
   },
-  
+
+  // Updated Calendar Styles
   calendarHeader: {
     backgroundColor: '#D70F2F',
     paddingVertical: 16,
     paddingHorizontal: 20,
   },
-  
+
   calendarTitle: {
     color: 'white',
     fontSize: 18,
     fontWeight: '600',
   },
-  
+
   calendarNavigation: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingVertical: 16,
-    backgroundColor: '#fafafa',
+    paddingVertical: 10,
+    backgroundColor: 'white',
+    borderTopWidth: 1,
+    borderTopColor: '#D70F2F',
+    borderStyle: 'dashed',
+    marginBottom: 8,
   },
-  
+
   navButton: {
     padding: 8,
   },
@@ -153,7 +158,93 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#333',
   },
-  
+
+  dayLabelsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingBottom: 8,
+    backgroundColor: 'white',
+    borderBottomWidth: 1,
+    borderBottomColor: '#D70F2F',
+    borderStyle: 'dashed',
+  },
+
+  dayLabel: {
+    width: '14.28%',
+    textAlign: 'center',
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#333',
+  },
+
+  calendarGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    backgroundColor: 'white',
+    paddingHorizontal: 20,
+  },
+
+  calendarDay: {
+    width: '14.28%',
+    aspectRatio: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  calendarDayText: {
+    fontSize: 16,
+    color: '#333',
+  },
+
+  selectedDayContainer: {
+    backgroundColor: '#D70F2F',
+    borderRadius: 999,
+    width: 30,
+    height: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  selectedDayText: {
+    color: 'white',
+    fontWeight: '600',
+  },
+
+  borderedDayContainer: {
+    borderColor: '#D70F2F',
+    borderWidth: 1.5,
+    borderRadius: 999,
+    width: 30,
+    height: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  borderedDayText: {
+    color: '#D70F2F',
+  },
+
+  calendarFooter: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+    backgroundColor: 'white',
+    borderTopWidth: 1,
+    borderTopColor: '#D70F2F',
+    borderStyle: 'dashed',
+    marginTop: 10,
+  },
+
+  footerButtonText: {
+    color: '#D70F2F',
+    fontSize: 16,
+    fontWeight: '500',
+    marginLeft: 24,
+  },
+
+  // Keeping these for backward compatibility (you can remove if not used)
   weekDaysHeader: {
     flexDirection: 'row',
     backgroundColor: '#f5f5f5',
@@ -168,39 +259,15 @@ export const styles = StyleSheet.create({
     color: '#666',
   },
   
-  calendarGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    backgroundColor: 'white',
-  },
-  
-  calendarDay: {
-    width: '14.28%',
-    aspectRatio: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 0.5,
-    borderColor: '#f0f0f0',
-  },
-  
   selectedDay: {
     backgroundColor: '#D70F2F',
+    borderRadius: 999,
   },
   
   todayDay: {
     backgroundColor: '#fff',
     borderWidth: 2,
     borderColor: '#D70F2F',
-  },
-  
-  calendarDayText: {
-    fontSize: 16,
-    color: '#333',
-  },
-  
-  selectedDayText: {
-    color: 'white',
-    fontWeight: '600',
   },
   
   todayDayText: {

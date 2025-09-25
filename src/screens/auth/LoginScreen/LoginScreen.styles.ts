@@ -57,6 +57,8 @@ export const styles = StyleSheet.create({
   phoneIcon: {
     fontSize: 16,
     color: '#757575',
+     width: 20, // Adjust based on your image size
+    height: 20, // Adjust based on your image size
   },
   input: {
     flex: 1,
@@ -77,4 +79,5 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 16,
   },
+  
 });

@@ -71,13 +71,23 @@ historyButtonText: {
     alignItems: 'center',
   },
   userAvatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 10,
-    backgroundColor: '#D70F2F',
+    // width: 48,
+    // height: 48,
+    // borderRadius: 10,
+    // backgroundColor: '#D70F2F',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    // marginRight: 12,
+    width: 50,
+    height: 50,
+    borderRadius: 25, // Makes it circular
+    overflow: 'hidden', // Ensures the image stays within the circular bounds
+    backgroundColor: '#ffffffff', // Fallback background color
+  },
+  userAvatarImage: {
+    marginRight: 19,
+    width: '50%',
+    height: '50%',
   },
   userAvatarText: {
     fontSize: 20,

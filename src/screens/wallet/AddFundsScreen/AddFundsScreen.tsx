@@ -65,7 +65,7 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
       navigation.navigate('PaymentSuccess', {
         amount: amount,
         userName: 'Karan',
-        userPhone: '+91 8645672467'
+        userPhone: '+91 8645672467',
       });
     }, 2000);
   };
@@ -82,49 +82,56 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor="#D70F2F" barStyle="light-content" />
 
-<View style={styles.header}>
-  <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-    <Text style={styles.backButtonText}>←</Text>
-    <Text style={styles.headerTitle}>ADD FUND</Text>
-  </TouchableOpacity>
-  <TouchableOpacity style={styles.historyButton} onPress={handleHistory}>
-    <Image source={historyIcon} style={styles.historyButtonText} />
-  </TouchableOpacity>
-</View>
+      <View style={styles.header}>
+        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+          <Text style={styles.backButtonText}>←</Text>
+          <Text style={styles.headerTitle}>ADD FUND</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.historyButton} onPress={handleHistory}>
+          <Image source={historyIcon} style={styles.historyButtonText} />
+        </TouchableOpacity>
+      </View>
 
       <View style={styles.userInfo}>
         <View style={styles.userDetails}>
           <View style={styles.userAvatar}>
-            <Text style={styles.userAvatarText}>👤</Text>
+            <Image
+              source={require('../../../assets/icons/person.fill.png')} // Update with your actual path
+              style={styles.userAvatarImage}
+              resizeMode="cover"
+            />
           </View>
           <View style={styles.userTextContainer}>
             <Text style={styles.userName}>@Karan</Text>
             <Text style={styles.userPhone}>+91 8645672467</Text>
           </View>
         </View>
-           <View style={styles.balanceContainer}>
-                    <View style={styles.walletIconContainer}>
-                      <Image source={WalletIcon} style={styles.illusImage} />
-                    </View>
-                    <Text style={styles.balanceText}>₹{1000}</Text>
-                  </View>
+        <View style={styles.balanceContainer}>
+          <View style={styles.walletIconContainer}>
+            <Image source={WalletIcon} style={styles.illusImage} />
+          </View>
+          <Text style={styles.balanceText}>₹{1000}</Text>
+        </View>
       </View>
 
       <View style={styles.content}>
         <View style={styles.amountGrid}>
-          {quickAmounts.map((amount) => (
+          {quickAmounts.map(amount => (
             <TouchableOpacity
               key={amount.value}
               style={[
                 styles.amountButton,
-                selectedAmount === amount.value && styles.selectedAmountButton
+                selectedAmount === amount.value && styles.selectedAmountButton,
               ]}
               onPress={() => handleAmountSelect(amount.value)}
             >
-              <Text style={[
-                styles.amountButtonText,
-                selectedAmount === amount.value && styles.selectedAmountButtonText
-              ]}>
+              <Text
+                style={[
+                  styles.amountButtonText,
+                  selectedAmount === amount.value &&
+                    styles.selectedAmountButtonText,
+                ]}
+              >
                 {amount.label}
               </Text>
             </TouchableOpacity>
@@ -144,17 +151,16 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
             />
           </View>
         </View>
-
       </View>
-        <View style={styles.buttonContainer}>
-          <Button
-            title="ADD CASH"
-            onPress={handleAddCash}
-            loading={loading}
-            variant="primary"
-            size="large"
-          />
-        </View>
+      <View style={styles.buttonContainer}>
+        <Button
+          title="ADD CASH"
+          onPress={handleAddCash}
+          loading={loading}
+          variant="primary"
+          size="large"
+        />
+      </View>
     </SafeAreaView>
   );
 };
