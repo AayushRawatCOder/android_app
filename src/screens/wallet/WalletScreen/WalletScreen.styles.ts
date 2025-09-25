@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#D70F2F',
+    backgroundColor: '#D2042D',
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: 'row',

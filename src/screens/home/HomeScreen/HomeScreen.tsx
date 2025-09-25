@@ -11,6 +11,7 @@ import { FlatList, Modal, TouchableOpacity, Text, Dimensions } from 'react-nativ
 import AnimatedSidebar from '../../profile/SidebarMenuScreen/AnimatedSidebar';
 import info from '../../../assets/icons/fi-rr-info.png'
 import playcircle from '../../../assets/icons/i.png'
+import CloseIcon from '../../../assets/icons/close.png';
 
 type Game = {
   id: string;
@@ -192,13 +193,13 @@ const HomeScreen: React.FC = () => {
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
             <TouchableOpacity style={styles.modalClose} onPress={closeModal}>
-              <Icon name="x" size={24} color="#000" />
+              <Image source={CloseIcon} style={styles.pillIconLeft} />
             </TouchableOpacity>
             <Text style={styles.modalTitle}>{selectedGame?.name}</Text>
-            <Text style={styles.modalDate}>Monday 05/07/2025 . {selectedGame?.statusText}</Text>
+            <Text style={styles.modalDate}>Monday 05/07/2025 . <Text style={styles.modalStatus}>{selectedGame?.statusText}</Text></Text>
             
-            <View style={[styles.modalOpenSection, { backgroundColor: '#E8FFE8' }]}>
-              <Text style={[styles.modalSectionTitle, { color: '#27AE60' }]}>OPEN</Text>
+            <View style={[styles.modalOpenSection]}>
+              <Text style={[styles.modalSectionOpenTitle, { color: '#27AE60' }]}>OPEN</Text>
               <View style={styles.modalTimeRow}>
                 <Text style={styles.modalTimeLabel}>Open Result Time</Text>
                 <Text style={styles.modalTimeValue}>{selectedGame?.openTime}</Text>
@@ -209,8 +210,8 @@ const HomeScreen: React.FC = () => {
               </View>
             </View>
 
-            <View style={[styles.modalCloseSection, { backgroundColor: '#FFE8E8' }]}>
-              <Text style={[styles.modalSectionTitle, { color: '#D70F2F' }]}>CLOSE</Text>
+            <View style={[styles.modalCloseSection]}>
+              <Text style={[styles.modalSectionCloseTitle, { color: '#D70F2F' }]}>CLOSE</Text>
               <View style={styles.modalTimeRow}>
                 <Text style={styles.modalTimeLabel}>Close Result Time</Text>
                 <Text style={styles.modalTimeValue}>{selectedGame?.closeTime}</Text>

@@ -1,4 +1,3 @@
-// src/screens/wallet/BankDetailsHistoryScreen/BankDetailsHistoryScreen.styles.ts
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -11,8 +10,8 @@ export const styles = StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 15,
-    height:80,
-    justifyContent:'flex-end'
+    height: 80,
+    justifyContent: 'flex-end'
   },
   backButton: {
     flexDirection: 'row',
@@ -45,7 +44,7 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   statusBanner: {
-    paddingVertical: 8,
+    paddingVertical: 12,
     paddingHorizontal: 15,
   },
   statusText: {
@@ -64,44 +63,62 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 15,
-    paddingBottom: 10,
+    paddingHorizontal: 15,
+    paddingVertical: 12,
   },
   dateText: {
     fontSize: 12,
     color: '#666',
   },
-  verifiedBadge: {
-    backgroundColor: '#FF9800',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 4,
+  verifiedContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  verifiedIcon: {
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: '#4CAF50',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 6,
+  },
+  verifiedIconText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: 'bold',
   },
   verifiedText: {
-    color: '#FFFFFF',
+    color: '#4CAF50',
     fontSize: 12,
     fontWeight: 'bold',
   },
+  divider: {
+    height: 1,
+    backgroundColor: '#E0E0E0',
+    marginHorizontal: 15,
+  },
   bankDetails: {
     padding: 15,
-    paddingTop: 0,
   },
   detailRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 4,
+    marginBottom: 15,
+  },
+  detailColumn: {
+    flex: 1,
+    marginRight: 10,
   },
   detailLabel: {
     fontSize: 12,
     color: '#666',
-    flex: 1,
+    marginBottom: 4,
   },
   detailValue: {
     fontSize: 12,
     color: '#333',
     fontWeight: 'bold',
-    flex: 1,
-    textAlign: 'left',
   },
   pagination: {
     flexDirection: 'row',
@@ -112,6 +129,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 10,
     marginTop: 20,
+    width: '90%',
+    alignSelf: 'center'
   },
   paginationButton: {
     paddingHorizontal: 10,

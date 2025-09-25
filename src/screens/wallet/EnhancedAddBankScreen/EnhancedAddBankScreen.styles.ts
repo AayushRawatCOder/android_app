@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   },
   backText: {
     color: '#FFFFFF',
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
   },
   content: {

@@ -1,31 +1,40 @@
-import { StyleSheet, Dimensions } from 'react-native';
+import { StyleSheet, Dimensions, Platform } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
-export const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#E0E0E0',
+const cardShadow = Platform.select({
+  ios: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.12,
+    shadowRadius: 14,
   },
+  android: { elevation: 4, shadowColor: '#000' },
+});
+
+export const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#E9EEF2' },
+
   header: {
-    backgroundColor: '#D70F2F',
+    backgroundColor: '#D2042D',
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingTop: 10,
+    paddingBottom: 14,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-end',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    height:90,
+    height: 90,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.15,
+        shadowRadius: 8,
+      },
+      android: { elevation: 3 },
+    }),
   },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
+  headerLeft: { flexDirection: 'row', alignItems: 'center', flex: 1 },
   backIcon: {
     fontSize: 20,
     color: '#FFFFFF',
@@ -34,9 +43,9 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: 400,
+    fontWeight: '700',
     color: '#FFFFFF',
-    letterSpacing: 0.5,
+    letterSpacing: 0.3,
   },
   filterButton: {
     width: 36,
@@ -45,85 +54,92 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
- illusImage: {
+  inputIconImg: { 
     width: 30,
     height: 30,
-    resizeMode: 'contain',
-  },
-  listContainer: {
-    padding: 16,
-    paddingBottom: 100,
-  },
+    resizeMode: 'contain', },
+
+  listContainer: { padding: 16, paddingBottom: 100 },
+
   bidCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 8,
-    marginBottom: 16,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
+    borderRadius: 14,
+    marginBottom: 18,
     overflow: 'hidden',
+    ...cardShadow,
   },
+
   bidHeader: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    height: 48,
     alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
   },
+
   gameName: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    letterSpacing: 0.5,
+    fontWeight: '800',
+    color: '#0E1420',
+    letterSpacing: 0.4,
   },
+
   bidContent: {
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingBottom: 14,
+    backgroundColor: '#FFFFFF',
   },
+
   bidInfoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    paddingTop: 14,
+    paddingBottom: 10,
+  },
+
+  dateText: { fontSize: 13, color: '#515A66' },
+
+  playTypeText: { fontSize: 13, color: '#515A66' },
+
+  dottedDivider: {
+    height: 1,
+    borderBottomWidth: 1,
+    borderStyle: 'dotted',
+    borderColor: '#C9D2DD',
     marginBottom: 12,
   },
-  dateText: {
-    fontSize: 12,
-    color: '#666',
-  },
-  playTypeText: {
-    fontSize: 12,
-    color: '#666',
-  },
+
   gameDetailsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 12,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderBottomColor: '#EEF2F6',
   },
-  gameDetail: {
-    alignItems: 'center',
-    flex: 1,
-  },
+  gameDetail: { alignItems: 'center', flex: 1 },
   detailLabel: {
-    fontSize: 10,
-    color: '#999',
-    marginBottom: 4,
-  },
-  detailValue: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  bidId: {
-    fontSize: 10,
-    color: '#999',
-    marginBottom: 8,
-  },
-  statusMessage: {
     fontSize: 12,
-    fontWeight: '500',
-    textAlign: 'center',
+    color: '#9AA3AE',
+    marginBottom: 4,
+    fontWeight: '700',
   },
+  detailValue: { fontSize: 15, fontWeight: '800', color: '#2B3440' },
+
+  bidIdRow: {
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#EEF2F6',
+  },
+
+  bidId: { fontSize: 12, color: '#9AA3AE' },
+
+  statusMessage: {
+    fontSize: 15,
+    fontWeight: '800',
+    textAlign: 'center',
+    marginTop: 10,
+  },
+
   paginationContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -131,32 +147,20 @@ export const styles = StyleSheet.create({
     paddingVertical: 20,
     paddingHorizontal: 16,
     backgroundColor: '#FFFFFF',
-    marginTop: 16,
-    borderRadius: 8,
+    marginTop: 8,
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: '#E0E6EC',
+    ...cardShadow,
   },
-  paginationButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-  },
-  paginationText: {
-    fontSize: 14,
-    color: '#D70F2F',
-    fontWeight: '500',
-  },
-  pageNumbers: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  pageNumberText: {
-    fontSize: 14,
-    color: '#666',
-    marginHorizontal: 8,
-  },
+  paginationButton: { paddingHorizontal: 12, paddingVertical: 8 },
+  paginationText: { fontSize: 14, color: '#D2042D', fontWeight: '700' },
+  pageNumbers: { flexDirection: 'row', alignItems: 'center' },
+  pageNumberText: { fontSize: 14, color: '#6A7683', marginHorizontal: 8 },
+
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'flex-end',
   },
   filterModal: {
@@ -166,7 +170,7 @@ export const styles = StyleSheet.create({
     height: height * 0.7,
   },
   filterHeader: {
-    backgroundColor: '#D70F2F',
+    backgroundColor: '#D2042D',
     paddingVertical: 16,
     alignItems: 'center',
     borderTopLeftRadius: 20,
@@ -174,28 +178,19 @@ export const styles = StyleSheet.create({
   },
   filterTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: '800',
     color: '#FFFFFF',
     letterSpacing: 0.5,
   },
-  filterContent: {
-    flex: 1,
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-  },
-  filterSection: {
-    marginBottom: 24,
-  },
+  filterContent: { flex: 1, paddingHorizontal: 20, paddingVertical: 16 },
+  filterSection: { marginBottom: 24 },
   filterSectionTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: '800',
+    color: '#2B3440',
     marginBottom: 12,
   },
-  checkboxRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
+  checkboxRow: { flexDirection: 'row', justifyContent: 'space-around' },
   checkboxGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -211,62 +206,47 @@ export const styles = StyleSheet.create({
     width: 18,
     height: 18,
     borderWidth: 2,
-    borderColor: '#E0E0E0',
+    borderColor: '#E0E6EC',
     borderRadius: 3,
     marginRight: 8,
   },
-  checked: {
-    backgroundColor: '#D70F2F',
-    borderColor: '#D70F2F',
-  },
-  checkboxLabel: {
-    fontSize: 14,
-    color: '#333',
-  },
-  gamesGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-  },
+  checked: { backgroundColor: '#D2042D', borderColor: '#D2042D' },
+  checkboxLabel: { fontSize: 14, color: '#2B3440' },
+  gamesGrid: { flexDirection: 'row', flexWrap: 'wrap' },
   gameCheckbox: {
     flexDirection: 'row',
     alignItems: 'center',
     width: '50%',
     marginBottom: 12,
   },
-  gameCheckboxLabel: {
-    fontSize: 12,
-    color: '#333',
-    flex: 1,
-  },
+  gameCheckboxLabel: { fontSize: 12, color: '#2B3440', flex: 1 },
   filterActions: {
     flexDirection: 'row',
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderTopWidth: 1,
-    borderTopColor: '#F0F0F0',
+    borderTopColor: '#F0F3F6',
   },
   cancelButton: {
     flex: 1,
     paddingVertical: 12,
     alignItems: 'center',
     marginRight: 8,
-    borderRadius: 6,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: '#E0E6EC',
   },
-  cancelButtonText: {
-    fontSize: 16,
-    color: '#666',
-    fontWeight: '500',
-  },
+  cancelButtonText: { fontSize: 16, color: '#6A7683', fontWeight: '700' },
   setFilterButton: {
     flex: 1,
     paddingVertical: 12,
     alignItems: 'center',
     marginLeft: 8,
-    borderRadius: 6,
-    backgroundColor: '#D70F2F',
+    borderRadius: 8,
+    backgroundColor: '#D2042D',
   },
+  setFilterButtonText: { fontSize: 16, color: '#FFFFFF', fontWeight: '800' },
+
   summaryContainer: {
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 16,
@@ -275,20 +255,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderBottomColor: '#EEF2F6',
   },
-  summaryText: {
-    fontSize: 14,
-    color: '#666',
-  },
-  clearFiltersButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
+  summaryText: { fontSize: 14, color: '#6A7683' },
+  clearFiltersButton: { paddingHorizontal: 12, paddingVertical: 6 },
   clearFiltersText: {
     fontSize: 14,
-    color: '#D70F2F',
-    fontWeight: '500',
+    color: '#D2042D',
+    fontWeight: '800',
     textDecorationLine: 'underline',
   },
   appliedFiltersContainer: {
@@ -296,27 +270,16 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderBottomColor: '#EEF2F6',
   },
-  appliedFiltersText: {
-    fontSize: 12,
-    color: '#666',
-  },
-  emptyContainer: {
-    alignItems: 'center',
-    paddingVertical: 40,
-  },
+  appliedFiltersText: { fontSize: 12, color: '#6A7683' },
+  emptyContainer: { alignItems: 'center', paddingVertical: 40 },
   emptyText: {
     fontSize: 16,
-    color: '#666',
-    fontWeight: '500',
+    color: '#6A7683',
+    fontWeight: '700',
     marginBottom: 8,
   },
-  emptySubtext: {
-    fontSize: 14,
-    color: '#999',
-  },
-  disabledText: {
-    opacity: 0.5,
-  },
+  emptySubtext: { fontSize: 14, color: '#9AA3AE' },
+  disabledText: { opacity: 0.45 },
 });

@@ -1,4 +1,3 @@
-// src/screens/wallet/AddFundsScreen/AddFundsScreen.tsx - Fixed syntax errors
 import React, { useState } from 'react';
 import {
   View,
@@ -7,11 +6,14 @@ import {
   TextInput,
   Alert,
   StatusBar,
+  Image,
 } from 'react-native';
 import { styles } from './AddFundsScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
+import historyIcon from '../../../assets/icons/history.png';
 
 const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [selectedAmount, setSelectedAmount] = useState<string>('');
@@ -58,10 +60,8 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
     setLoading(true);
 
-    // Simulate payment processing
     setTimeout(() => {
       setLoading(false);
-      // Navigate to success screen
       navigation.navigate('PaymentSuccess', {
         amount: amount,
         userName: 'Karan',
@@ -82,18 +82,16 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor="#D70F2F" barStyle="light-content" />
 
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backButtonText}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>ADD FUND</Text>
-        <TouchableOpacity style={styles.historyButton} onPress={handleHistory}>
-          <Text style={styles.historyButtonText}>⟲</Text>
-        </TouchableOpacity>
-      </View>
+<View style={styles.header}>
+  <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+    <Text style={styles.backButtonText}>←</Text>
+    <Text style={styles.headerTitle}>ADD FUND</Text>
+  </TouchableOpacity>
+  <TouchableOpacity style={styles.historyButton} onPress={handleHistory}>
+    <Image source={historyIcon} style={styles.historyButtonText} />
+  </TouchableOpacity>
+</View>
 
-      {/* User Info */}
       <View style={styles.userInfo}>
         <View style={styles.userDetails}>
           <View style={styles.userAvatar}>
@@ -104,13 +102,14 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
             <Text style={styles.userPhone}>+91 8645672467</Text>
           </View>
         </View>
-        <View style={styles.balanceContainer}>
-          <Text style={styles.balanceIcon}>₹</Text>
-          <Text style={styles.balanceText}>1000.0</Text>
-        </View>
+           <View style={styles.balanceContainer}>
+                    <View style={styles.walletIconContainer}>
+                      <Image source={WalletIcon} style={styles.illusImage} />
+                    </View>
+                    <Text style={styles.balanceText}>₹{1000}</Text>
+                  </View>
       </View>
 
-      {/* Amount Selection */}
       <View style={styles.content}>
         <View style={styles.amountGrid}>
           {quickAmounts.map((amount) => (
@@ -132,7 +131,6 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
           ))}
         </View>
 
-        {/* Custom Amount Input */}
         <View style={styles.customAmountContainer}>
           <View style={styles.customAmountInput}>
             <Text style={styles.rupeeSymbol}>₹</Text>
@@ -147,7 +145,7 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </View>
         </View>
 
-        {/* Add Cash Button */}
+      </View>
         <View style={styles.buttonContainer}>
           <Button
             title="ADD CASH"
@@ -157,7 +155,6 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
             size="large"
           />
         </View>
-      </View>
     </SafeAreaView>
   );
 };

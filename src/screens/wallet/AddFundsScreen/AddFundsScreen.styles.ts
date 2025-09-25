@@ -1,4 +1,3 @@
-// src/screens/wallet/AddFundsScreen/AddFundsScreen.styles.ts - Amount selection design
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -6,48 +5,55 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F5F5F5',
   },
-  header: {
-    backgroundColor: '#D70F2F',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  backButtonText: {
-    fontSize: 20,
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    letterSpacing: 1,
-  },
-  historyButton: {
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  historyButtonText: {
-    fontSize: 18,
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-  },
+header: {
+  backgroundColor: '#D70F2F',
+  paddingHorizontal: 16,
+  paddingVertical: 12,
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'flex-end',
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.1,
+  shadowRadius: 4,
+  elevation: 3,
+  height: 80,
+},
+backButton: {
+  width: 200,
+  display:'flex',
+  flexDirection:'row',
+  alignItems:'center'
+},
+backButtonText: {
+  fontSize: 22,
+  color: '#FFFFFF',
+  fontWeight: 'bold',
+  marginLeft: 4,
+},
+headerTitle: {
+  fontSize: 20,
+  fontWeight: 'bold',
+  color: '#FFFFFF',
+  letterSpacing: 1,
+  flex: 1,
+  marginLeft:8
+},
+historyButton: {
+  width: 40,
+  height: 40,
+  justifyContent: 'center',
+  alignItems: 'center',
+},
+historyButtonText: {
+  width:30,
+  height:30
+},
   userInfo: {
+    marginTop:20,
+    marginLeft:10,
+    width:380,
+    borderRadius:10,
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 16,
     paddingVertical: 16,
@@ -58,7 +64,7 @@ export const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
-    elevation: 2,
+    elevation: 8,
   },
   userDetails: {
     flexDirection: 'row',
@@ -67,7 +73,7 @@ export const styles = StyleSheet.create({
   userAvatar: {
     width: 48,
     height: 48,
-    borderRadius: 24,
+    borderRadius: 10,
     backgroundColor: '#D70F2F',
     justifyContent: 'center',
     alignItems: 'center',
@@ -90,13 +96,33 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     color: '#666',
   },
-  balanceContainer: {
-    flexDirection: 'row',
+ balanceContainer: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  paddingHorizontal: 12,
+  paddingVertical: 6,
+  borderWidth: 1, 
+  borderColor: '#D32F2F',
+  borderRadius:20
+},
+   walletIconContainer: {
+    marginRight: 6,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#D32F2F',
+    justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#D70F2F',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.18,
+    shadowRadius: 3,
+  },  
+  illusImage: {
+    width: 18,
+    height: 18,
+    resizeMode: 'contain',
   },
   balanceIcon: {
     fontSize: 14,
@@ -106,12 +132,24 @@ export const styles = StyleSheet.create({
   balanceText: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: '#000',
   },
   content: {
-    flex: 1,
+     marginTop:20,
+    marginLeft:10,
+    width:380,
+    borderRadius:10,
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 16,
-    paddingTop: 24,
+    paddingVertical: 16,
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 8,
   },
   amountGrid: {
     flexDirection: 'row',
@@ -120,7 +158,7 @@ export const styles = StyleSheet.create({
     marginBottom: 32,
   },
   amountButton: {
-    width: '30%',
+    width: '31%',
     paddingVertical: 12,
     borderRadius: 8,
     borderWidth: 1,
@@ -148,7 +186,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 4,
     borderWidth: 1,
@@ -158,13 +196,21 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 2,
+    width:'80%'
   },
-  rupeeSymbol: {
-    fontSize: 18,
-    color: '#D70F2F',
+rupeeSymbol: {
+    fontSize: 20,
+    color: '#FFFFFF',
     fontWeight: 'bold',
     marginRight: 8,
-  },
+    backgroundColor: '#D70F2F',
+    borderRadius: 25,
+    width: 40,
+    height: 40,
+    textAlign: 'center',
+    textAlignVertical: 'center', 
+    lineHeight: 40, 
+},
   amountInput: {
     flex: 1,
     fontSize: 16,
@@ -172,7 +218,9 @@ export const styles = StyleSheet.create({
     color: '#333',
   },
   buttonContainer: {
-    marginTop: 'auto',
     paddingBottom: 32,
+    marginTop: 20,
+    width:'80%',
+    alignSelf:'center',
   },
 });
