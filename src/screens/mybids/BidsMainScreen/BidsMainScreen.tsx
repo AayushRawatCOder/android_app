@@ -35,7 +35,8 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market bids with full details in one place',
       icon: starIcon,
       backgroundColor: '#D32F2F',
-      screen: 'StarlineBidHistory',
+      // screen: 'StarlineBidHistory',
+      screen: 'StarlineResultHistory',
     },
     {
       id: 'jackpotHistory',
@@ -43,7 +44,7 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market bids with full details in one place',
       icon: jackpotIcon,
       backgroundColor: '#D32F2F',
-      screen: 'JackpotBidHistory',
+      screen: 'JackpotResultHistory',
     },
     {
       id: 'digitOneHistory',
@@ -51,7 +52,7 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market bids with full details in one place',
       icon: digitOneIcon,
       backgroundColor: '#D32F2F',
-      screen: 'DigitOneBidHistory',
+      screen: 'DigitOneResultHistory',
     },
   ];
 

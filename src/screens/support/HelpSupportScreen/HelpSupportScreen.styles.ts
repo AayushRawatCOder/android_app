@@ -126,4 +126,10 @@ export const styles = StyleSheet.create({
     color: '#999',
     fontWeight: 'bold',
   },
+  optionImage: {
+  width: 24,
+  height: 24,
+  // tintColor: '#fff', // remove if you want original icon colors
+},
+
 });
