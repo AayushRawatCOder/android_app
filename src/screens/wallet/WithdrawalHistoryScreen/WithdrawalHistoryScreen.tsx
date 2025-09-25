@@ -1,14 +1,15 @@
-// src/screens/wallet/WithdrawalHistoryScreen/WithdrawalHistoryScreen.tsx
 import React, { useState } from 'react';
 import {
   View,
   Text,
   ScrollView,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { styles } from './WithdrawalHistoryScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import moneytickicon from '../../../assets/icons/money-tick.png'
 
 interface WithdrawalHistoryItem {
   id: string;
@@ -31,7 +32,7 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const withdrawalHistory: WithdrawalHistoryItem[] = [
     {
       id: '1',
-      withdrawalId: 'GPOS8R605S9NWGD',
+      withdrawalId: 'GNIQ948905308VvdtO',
       amount: 1000.0,
       requestType: 'Debit',
       withdrawalMode: 'Bank',
@@ -44,7 +45,7 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
     },
     {
       id: '2',
-      withdrawalId: 'GPOS8R605S9NWGD',
+      withdrawalId: 'GNIQ948905308VvdtO',
       amount: 1000.0,
       requestType: 'Debit',
       withdrawalMode: 'Bank',
@@ -57,7 +58,7 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
     },
     {
       id: '3',
-      withdrawalId: 'GPOS8R605S9NWGD',
+      withdrawalId: 'GNIQ948905308VvdtO',
       amount: 1000.0,
       requestType: 'Debit',
       withdrawalMode: 'Bank',
@@ -116,6 +117,19 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
     }
   };
 
+  const getStatusIcon = (status: string) => {
+    switch (status) {
+      case 'success':
+        return '✓';
+      case 'declined':
+        return '⊗';
+      case 'pending':
+        return '⧖';
+      default:
+        return '•';
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
@@ -130,48 +144,55 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View key={withdrawal.id} style={styles.withdrawalCard}>
             <View style={styles.cardHeader}>
               <Text style={styles.dateText}>{withdrawal.dateTime}</Text>
-              <View style={[styles.statusBadge, { backgroundColor: getStatusColor(withdrawal.status) }]}>
-                <Text style={styles.statusText}>{getStatusText(withdrawal.status)}</Text>
+              <View style={styles.statusContainer}>
+                <Text style={[styles.statusIcon, { color: getStatusColor(withdrawal.status) }]}>
+                  {getStatusIcon(withdrawal.status)}
+                </Text>
+                <Text style={[styles.statusText, { color: getStatusColor(withdrawal.status) }]}>
+                  {getStatusText(withdrawal.status)}
+                </Text>
               </View>
             </View>
 
             <View style={styles.orderInfo}>
               <View style={styles.orderIcon}>
-                <Text style={styles.orderIconText}>G</Text>
+                <Image source={moneytickicon} />
               </View>
               <View style={styles.orderDetails}>
                 <Text style={styles.orderIdLabel}>Withdrawal ID:</Text>
                 <Text style={styles.orderIdValue}>{withdrawal.withdrawalId}</Text>
-                <Text style={styles.amountText}>₹ {withdrawal.amount.toFixed(1)}</Text>
               </View>
+              <Text style={styles.amountText}>₹ {withdrawal.amount.toFixed(1)}</Text>
             </View>
+
+            <View style={styles.divider} />
 
             <View style={styles.transactionDetails}>
               <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Request Type</Text>
-                <Text style={styles.detailLabel}>Withdrawal Mode</Text>
+                <Text style={styles.detailLabel}>Request type :</Text>
+                <Text style={styles.detailLabelRight}>Withdrawal Mode</Text>
               </View>
               <View style={styles.detailRow}>
                 <Text style={styles.detailValue}>{withdrawal.requestType}</Text>
-                <Text style={styles.detailValue}>{withdrawal.withdrawalMode}</Text>
+                <Text style={styles.detailValueRight}>{withdrawal.withdrawalMode}</Text>
               </View>
 
               <View style={styles.detailRow}>
                 <Text style={styles.detailLabel}>Account Holder Name</Text>
-                <Text style={styles.detailLabel}>Account Number</Text>
+                <Text style={styles.detailLabelRight}>Account Number</Text>
               </View>
               <View style={styles.detailRow}>
                 <Text style={styles.detailValue}>{withdrawal.accountHolderName}</Text>
-                <Text style={styles.detailValue}>{withdrawal.accountNumber}</Text>
+                <Text style={styles.detailValueRight}>{withdrawal.accountNumber}</Text>
               </View>
 
               <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Bank Name</Text>
-                <Text style={styles.detailLabel}>IFSC Code</Text>
+                <Text style={styles.detailLabel}>Bank Name :</Text>
+                <Text style={styles.detailLabelRight}>IFSC Code</Text>
               </View>
               <View style={styles.detailRow}>
                 <Text style={styles.detailValue}>{withdrawal.bankName}</Text>
-                <Text style={styles.detailValue}>{withdrawal.ifscCode}</Text>
+                <Text style={styles.detailValueRight}>{withdrawal.ifscCode}</Text>
               </View>
             </View>
           </View>
@@ -183,8 +204,9 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
             onPress={handlePreviousPage}
             disabled={currentPage === 1}
           >
+            <Text style={styles.paginationArrow}>←</Text>
             <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
-              ← Previous
+              Previous
             </Text>
           </TouchableOpacity>
 
@@ -226,8 +248,9 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
             disabled={currentPage === totalPages}
           >
             <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
-              Next →
+              Next
             </Text>
+            <Text style={styles.paginationArrow}>→</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

@@ -7,11 +7,15 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
+  Image,
 } from 'react-native';
 import { styles } from './EnhancedAddBankScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import personicon from '../../../assets/icons/Vector (3).png'
+import creditcardicon from '../../../assets/icons/creditcard.fill.png'
+import bankicon from '../../../assets/icons/bank.png'
 
 const EnhancedAddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [accountHolderName, setAccountHolderName] = useState('');
@@ -89,7 +93,7 @@ const EnhancedAddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>Account Holder Name</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>👤</Text>
+              <Image source={personicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="Account Holder Name"
@@ -104,7 +108,7 @@ const EnhancedAddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>Account Number</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>💳</Text>
+              <Image source={creditcardicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="Enter account number"
@@ -120,7 +124,7 @@ const EnhancedAddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>IFSC Code</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>🏛️</Text>
+              <Image source={bankicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="IFSC Code"
@@ -136,7 +140,7 @@ const EnhancedAddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>Bank Name</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>🏛️</Text>
+              <Image source={bankicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="Bank Name"
@@ -151,7 +155,7 @@ const EnhancedAddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>Branch Name</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>🏛️</Text>
+              <Image source={bankicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="Branch Name"
@@ -166,7 +170,7 @@ const EnhancedAddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>Bank State</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>🏛️</Text>
+              <Image source={bankicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="Bank State"
@@ -181,7 +185,7 @@ const EnhancedAddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>Bank City</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>🏛️</Text>
+              <Image source={bankicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="Bank City"

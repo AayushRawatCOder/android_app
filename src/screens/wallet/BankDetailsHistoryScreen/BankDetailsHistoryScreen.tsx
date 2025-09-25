@@ -1,4 +1,3 @@
-// src/screens/wallet/BankDetailsHistoryScreen/BankDetailsHistoryScreen.tsx
 import React, { useState } from 'react';
 import {
   View,
@@ -91,92 +90,103 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
 
             <View style={styles.bankInfo}>
               <Text style={styles.dateText}>{bank.dateAdded}</Text>
-
+              
               {bank.isVerified && (
-                <View style={styles.verifiedBadge}>
-                  <Text style={styles.verifiedText}>⚠️ VERIFIED</Text>
+                <View style={styles.verifiedContainer}>
+                  <View style={styles.verifiedIcon}>
+                    <Text style={styles.verifiedIconText}>✓</Text>
+                  </View>
+                  <Text style={styles.verifiedText}>
+                    {bank.status === 'active' ? 'ACTIVE' : 'VERIFIED'}
+                  </Text>
                 </View>
               )}
             </View>
 
+            <View style={styles.divider} />
+
             <View style={styles.bankDetails}>
               <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Account Holder Name</Text>
-                <Text style={styles.detailLabel}>Account Number</Text>
+                <View style={styles.detailColumn}>
+                  <Text style={styles.detailLabel}>Account Holder Name</Text>
+                  <Text style={styles.detailValue}>{bank.accountHolderName}</Text>
+                </View>
+                <View style={styles.detailColumn}>
+                  <Text style={styles.detailLabel}>Account Number</Text>
+                  <Text style={styles.detailValue}>{bank.accountNumber}</Text>
+                </View>
               </View>
 
               <View style={styles.detailRow}>
-                <Text style={styles.detailValue}>{bank.accountHolderName}</Text>
-                <Text style={styles.detailValue}>{bank.accountNumber}</Text>
-              </View>
-
-              <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Bank Name :</Text>
-                <Text style={styles.detailLabel}>IFSC Code</Text>
-              </View>
-
-              <View style={styles.detailRow}>
-                <Text style={styles.detailValue}>{bank.bankName}</Text>
-                <Text style={styles.detailValue}>{bank.ifscCode}</Text>
+                <View style={styles.detailColumn}>
+                  <Text style={styles.detailLabel}>Bank Name :</Text>
+                  <Text style={styles.detailValue}>{bank.bankName}</Text>
+                </View>
+                <View style={styles.divider} />
+                
+                <View style={styles.detailColumn}>
+                  <Text style={styles.detailLabel}>IFSC Code</Text>
+                  <Text style={styles.detailValue}>{bank.ifscCode}</Text>
+                </View>
               </View>
             </View>
           </View>
         ))}
+      </ScrollView>
 
-        <View style={styles.pagination}>
+      <View style={styles.pagination}>
+        <TouchableOpacity
+          style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
+          onPress={handlePreviousPage}
+          disabled={currentPage === 1}
+        >
+          <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
+            ← Previous
+          </Text>
+        </TouchableOpacity>
+
+        <View style={styles.pageNumbers}>
           <TouchableOpacity
-            style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
-            onPress={handlePreviousPage}
-            disabled={currentPage === 1}
+            style={[styles.pageButton, currentPage === 1 && styles.activePageButton]}
+            onPress={() => handlePageNumber(1)}
           >
-            <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
-              ← Previous
-            </Text>
+            <Text style={[styles.pageText, currentPage === 1 && styles.activePageText]}>1</Text>
           </TouchableOpacity>
 
-          <View style={styles.pageNumbers}>
-            <TouchableOpacity
-              style={[styles.pageButton, currentPage === 1 && styles.activePageButton]}
-              onPress={() => handlePageNumber(1)}
-            >
-              <Text style={[styles.pageText, currentPage === 1 && styles.activePageText]}>1</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.pageButton, currentPage === 2 && styles.activePageButton]}
-              onPress={() => handlePageNumber(2)}
-            >
-              <Text style={[styles.pageText, currentPage === 2 && styles.activePageText]}>2</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.pageButton, currentPage === 3 && styles.activePageButton]}
-              onPress={() => handlePageNumber(3)}
-            >
-              <Text style={[styles.pageText, currentPage === 3 && styles.activePageText]}>3</Text>
-            </TouchableOpacity>
-
-            <Text style={styles.ellipsis}>...</Text>
-
-            <TouchableOpacity
-              style={styles.pageButton}
-              onPress={() => handlePageNumber(totalPages)}
-            >
-              <Text style={styles.pageText}>{totalPages}</Text>
-            </TouchableOpacity>
-          </View>
+          <TouchableOpacity
+            style={[styles.pageButton, currentPage === 2 && styles.activePageButton]}
+            onPress={() => handlePageNumber(2)}
+          >
+            <Text style={[styles.pageText, currentPage === 2 && styles.activePageText]}>2</Text>
+          </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.paginationButton, currentPage === totalPages && styles.disabledButton]}
-            onPress={handleNextPage}
-            disabled={currentPage === totalPages}
+            style={[styles.pageButton, currentPage === 3 && styles.activePageButton]}
+            onPress={() => handlePageNumber(3)}
           >
-            <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
-              Next →
-            </Text>
+            <Text style={[styles.pageText, currentPage === 3 && styles.activePageText]}>3</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.ellipsis}>...</Text>
+
+          <TouchableOpacity
+            style={styles.pageButton}
+            onPress={() => handlePageNumber(totalPages)}
+          >
+            <Text style={styles.pageText}>{totalPages}</Text>
           </TouchableOpacity>
         </View>
-      </ScrollView>
+
+        <TouchableOpacity
+          style={[styles.paginationButton, currentPage === totalPages && styles.disabledButton]}
+          onPress={handleNextPage}
+          disabled={currentPage === totalPages}
+        >
+          <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
+            Next →
+          </Text>
+        </TouchableOpacity>
+      </View>
     </SafeAreaView>
   );
 };

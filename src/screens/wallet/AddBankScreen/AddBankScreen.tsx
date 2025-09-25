@@ -6,11 +6,15 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
+  Image,
 } from 'react-native';
 import { styles } from './AddBankScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import personicon from '../../../assets/icons/Vector (3).png'
+import creditcardicon from '../../../assets/icons/creditcard.fill.png'
+import bankicon from '../../../assets/icons/bank.png'
 
 const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [accountHolderName, setAccountHolderName] = useState('');
@@ -62,7 +66,7 @@ const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>Account Holder Name</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>👤</Text>
+              <Image source={personicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="Account Holder Name"
@@ -76,7 +80,7 @@ const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>Account Number</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>💳</Text>
+              <Image source={creditcardicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="Enter account number"
@@ -91,7 +95,7 @@ const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>IFSC Code</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>🏛️</Text>
+              <Image source={bankicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="IFSC Code"
@@ -106,7 +110,7 @@ const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.inputSection}>
             <Text style={styles.inputLabel}>Bank Name</Text>
             <View style={styles.inputContainer}>
-              <Text style={styles.inputIcon}>🏦</Text>
+              <Image source={bankicon} style={styles.inputIcon}/>
               <TextInput
                 style={styles.textInput}
                 placeholder="Bank Name"

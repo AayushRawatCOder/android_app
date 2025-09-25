@@ -168,7 +168,7 @@ const App: React.FC = () => {
               component={WithdrawPolicyScreen}
             />
             <Stack.Screen
-              name="WithdrawFundMain"
+              name="WithdrawFundMainScreen"
               component={WithdrawFundMainScreen}
             />
             <Stack.Screen
