@@ -78,23 +78,52 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
 
   const getInitials = (name: string) => name.slice(1, 2).toUpperCase();
 
+  // const menuItems = [
+  //   { id: 1, title: 'Set Reminder', icon: alarmClockIcon, screen: 'SetReminderScreen' },
+  //   { id: 2, title: 'How to play', icon: interrogationIcon, screen: 'HowToPlayScreen' },
+  //   { id: 3, title: 'Charts', icon: chartIcon, screen: 'ChartsScreen' },
+  //   { id: 4, title: 'Game Rate', icon: groupIcon, screen: 'GameRateScreen' },
+  //   { id: 5, title: 'Feedback', icon: likeIcon, screen: 'FeedbackScreen' },
+  //   { id: 6, title: 'Change MPIN', icon: unlockIcon, screen: 'ChangeMPIN' },
+  //   { id: 7, title: 'Languages', icon: translateIcon, screen: 'LanguageScreen' },
+  //   { id: 8, title: 'Offers', icon: giftIcon, screen: 'OffersScreen' },
+  //   { id: 9, title: 'Terms & Conditions', icon: taskIcon, screen: 'TermsConditionsScreen' },
+  //   { id: 10, title: 'About', icon: PersonIcon, screen: 'About' },
+  //   // { id: 11, title: 'Settings', icon: settingsIcon, screen: 'SettingsScreen' },
+  //   { id: 11, title: 'Settings', icon: settingsIcon, screen: 'NewSettingScreen' },
+  //   { id: 12, title: 'Share Application', icon: shareIcon, screen: 'ReferEarnScreen' },
+  //   { id: 13, title: 'Log Out', icon: logoutIcon, screen: 'Logout' },
+  //   { id: 14, title: 'DigitOneDashboard', icon: settingsIcon, screen: 'DigitOneDashboard' },
+  // ];
   const menuItems = [
-    { id: 1, title: 'Set Reminder', icon: alarmClockIcon, screen: 'SetReminderScreen' },
-    { id: 2, title: 'How to play', icon: interrogationIcon, screen: 'HowToPlayScreen' },
-    { id: 3, title: 'Charts', icon: chartIcon, screen: 'ChartsScreen' },
-    { id: 4, title: 'Game Rate', icon: groupIcon, screen: 'GameRateScreen' },
-    { id: 5, title: 'Feedback', icon: likeIcon, screen: 'FeedbackScreen' },
-    { id: 6, title: 'Change MPIN', icon: unlockIcon, screen: 'ChangeMPIN' },
-    { id: 7, title: 'Languages', icon: translateIcon, screen: 'LanguageScreen' },
-    { id: 8, title: 'Offers', icon: giftIcon, screen: 'OffersScreen' },
-    { id: 9, title: 'Terms & Conditions', icon: taskIcon, screen: 'TermsConditionsScreen' },
-    { id: 10, title: 'About', icon: PersonIcon, screen: 'About' },
-    // { id: 11, title: 'Settings', icon: settingsIcon, screen: 'SettingsScreen' },
-    { id: 11, title: 'Settings', icon: settingsIcon, screen: 'NewSettingScreen' },
-    { id: 12, title: 'Share Application', icon: shareIcon, screen: 'ReferEarnScreen' },
-    { id: 13, title: 'Log Out', icon: logoutIcon, screen: 'Logout' },
-    { id: 14, title: 'DigitOneDashboard', icon: settingsIcon, screen: 'DigitOneDashboard' },
-  ];
+  // Primary Navigation & User Account (Based on first list)
+  { id: 14, title: 'VIP Rewards', icon: '👑Icon', screen: 'VIPRewardsScreen' }, // New ID/Title
+  { id: 9, title: 'Refer & Earn', icon: '👥Icon', screen: 'ReferEarnScreen' }, // Shares screen with 'Share Application'
+  { id: 8, title: 'Offers', icon: '🏷️Icon', screen: 'OffersScreen' }, // Matches 'Offers'
+  { id: 2, title: 'Enhanced Offers', icon: '🎁Icon', screen: 'EnhancedOffersScreen' }, // New ID/Title
+  { id: 7, title: 'Notifications', icon: '🔔Icon', screen: 'NotificationsScreen' }, // New ID/Title
+
+  // Settings & App Configuration (Based on first list)
+  { id: 11, title: 'Settings', icon: settingsIcon, screen: 'NewSettingScreen' }, // Prioritizing the more detailed 'Settings' from the second list
+  { id: 6, title: 'Language', icon: translateIcon, screen: 'LanguageScreen' }, // Matches 'Languages'
+  { id: 10, title: 'Set Reminder', icon: alarmClockIcon, screen: 'SetReminderScreen' }, // Matches 'Set Reminder'
+  { id: 4, title: 'Game Rate', icon: groupIcon, screen: 'GameRateScreen' }, // Matches 'Game Rate'
+
+  // Help & Information (Based on first list)
+  { id: 5, title: 'How to Play', icon: interrogationIcon, screen: 'HowToPlayScreen' }, // Matches 'How to play'
+  { id: 3, title: 'Feedback', icon: likeIcon, screen: 'FeedbackScreen' }, // Matches 'Feedback'
+  { id: 1, title: 'About Screen', icon: PersonIcon, screen: 'AboutScreen' }, // Prioritizing 'About Screen' from the first list over 'About'
+
+  // Unique Items from the Second List
+  { id: 66, title: 'Change MPIN', icon: unlockIcon, screen: 'ChangeMPIN' }, // Unique to second list, assigned a new arbitrary ID
+  { id: 100, title: 'Log Out', icon: logoutIcon, screen: 'Logout' }, // Unique to second list, assigned a new arbitrary ID
+  { id: 101, title: 'DigitOneDashboard', icon: settingsIcon, screen: 'DigitOneDashboard' }, // Unique to second list, assigned a new arbitrary ID
+
+  // Miscellaneous (Based on first list, unique/different screens)
+  { id: 15, title: 'Charts', icon: chartIcon, screen: 'ChartsScreen' }, // Matches 'Charts'
+  { id: 12, title: 'Sidebar Menu', icon: '☰Icon', screen: 'SidebarMenuScreen' }, // New ID/Title
+  { id: 13, title: 'Terms & Conditions', icon: taskIcon, screen: 'TermsConditionsScreen' }, // Matches 'Terms & Conditions'
+];
 
   return (
     <SafeAreaView style={styles.container}>

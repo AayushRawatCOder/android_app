@@ -17,15 +17,15 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       id: 'callUs',
       title: 'Call US',
       subtitle: 'Talk directly with our support team for quick assistance',
-      icon: '📞',
+      image: require('../../../assets/icons/call-incoming.png'),
       backgroundColor: '#D70F2F',
       onPress: () => navigation.navigate('CallSupport'),
     },
     {
       id: 'whatsappChat',
       title: 'WhatsApp Chat',
-      subtitle: 'Send us a message on WhatsApp - we\'ll reply shortly',
-      icon: '💬',
+      subtitle: "Send us a message on WhatsApp - we'll reply shortly",
+      image: require('../../../assets/icons/whatsapp.png'),
       backgroundColor: '#D70F2F',
       onPress: () => navigation.navigate('ChatSupport'),
     },
@@ -33,7 +33,7 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       id: 'liveChat',
       title: 'Live Chat',
       subtitle: 'Chat in real time with a real support agent',
-      icon: '💬',
+      image: require('../../../assets/icons/messages-2.png'),
       backgroundColor: '#D70F2F',
       onPress: () => navigation.navigate('ChatSupport'),
     },
@@ -49,8 +49,17 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       style={styles.optionCard}
       onPress={option.onPress}
     >
-      <View style={[styles.optionIcon, { backgroundColor: option.backgroundColor }]}>
-        <Text style={styles.optionIconText}>{option.icon}</Text>
+      <View
+        style={[
+          styles.optionIcon,
+          { backgroundColor: option.backgroundColor },
+        ]}
+      >
+        <Image
+          source={option.image}
+          style={styles.optionImage}
+          resizeMode="contain"
+        />
       </View>
       <View style={styles.optionContent}>
         <Text style={styles.optionTitle}>{option.title}</Text>
@@ -64,6 +73,7 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
           <Text style={styles.backIcon}>←</Text>
@@ -72,12 +82,13 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        {/* Illustration (PNG instead of SVG) */}
         <View style={styles.illustrationContainer}>
-          <View style={styles.illustrationPlaceholder}>
-            <Text style={styles.illustrationIcon}>🎧</Text>
-            <Text style={styles.illustrationText}>📞</Text>
-            <Text style={styles.illustrationPerson}>👨‍💻</Text>
-          </View>
+          <Image
+            source={require('../../../assets/images/SupportTeamIllustration.jpg')}
+            style={{ width: 220, height: 220 }}
+            resizeMode="contain"
+          />
         </View>
 
         <View style={styles.titleContainer}>

@@ -18,6 +18,7 @@ import SupportIcon from '../assets/icons/support.png';
 
 // Import the new AppHeader
 import AppHeader from '../components/common/AppHeader';
+import HelpSupportScreen2 from '../screens/support/HelpSupportScreen/HelpSupportScreen2';
 
 const Tab = createBottomTabNavigator();
 
@@ -178,7 +179,7 @@ const MainTabNavigator = () => {
         }}
       >
         {(props) => (
-          <HelpSupportScreen {...props} />
+          <HelpSupportScreen2 {...props} />
         )}
       </Tab.Screen>
     </Tab.Navigator>

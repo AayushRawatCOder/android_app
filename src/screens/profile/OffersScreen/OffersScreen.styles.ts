@@ -1,10 +1,16 @@
 // // src/screens/profile/OffersScreen/OffersScreen.styles.ts
-import { StyleSheet } from 'react-native';
+import { StyleSheet,Dimensions } from 'react-native';
+const screenWidth = Dimensions.get('window').width;
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f5f5f5',
+  },
+    headerImage: {
+    width: screenWidth, // Full width
+    // height: 150,        // Adjust as needed
+    // borderRadius: 10,   // Optional, adds rounded corners
   },
   
   // Header Styles
