@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Alert,
   ImageBackground,
+  Image,
 } from 'react-native';
 import { styles } from './OffersScreen.styles';
 import { NavigationProps } from '../../../types';
@@ -155,8 +156,8 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       </View>
 
       {/* Banner Section */}
-      <View style={styles.bannerContainer}>
-        <ImageBackground 
+      <View>
+        {/* <ImageBackground 
           style={styles.banner}
           imageStyle={styles.bannerImage}
         >
@@ -178,7 +179,12 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
               </View>
             </View>
           </View>
-        </ImageBackground>
+        </ImageBackground> */}
+        <Image
+      source={require('../../../assets/images/offer.png')} // **<-- Update the path to your offer.png file**
+      style={styles.headerImage}
+      resizeMode="cover" // Use 'cover' to fill the area, or 'contain' to show the whole image
+    />
       </View>
 
       {/* Tabs Section */}

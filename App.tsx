@@ -98,6 +98,7 @@ import MarketResultHistory from './src/screens/mybids/MarketResultHistory/Market
 import DigitOneResultHistory from './src/screens/mybids/DigitOneResultHistory/DigitOneResultHistory';
 import JackpotResultHistory from './src/screens/mybids/JackpotResultHistory/JackpotResultHistory';
 import StarlineResultHistory from './src/screens/mybids/StarlineResultHistory/StarlineResultHistory';
+import HelpSupportScreen2 from './src/screens/support/HelpSupportScreen/HelpSupportScreen2';
 
 // CORRECTED: Fix the import path for BidHistoryScreen
 
@@ -245,7 +246,8 @@ const App: React.FC = () => {
             />
 
             {/* Help & Support Screens */}
-            <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
+            <Stack.Screen name="HelpSupportScreen" component={HelpSupportScreen} />
+            <Stack.Screen name="HelpSupportScreen2" component={HelpSupportScreen2} />
             <Stack.Screen
               name="HelpTypeSelection"
               component={HelpTypeSelectionModal}

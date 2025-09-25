@@ -4,6 +4,7 @@ import {
   View,
   Text,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { styles } from './CallingScreen.styles';
 import { NavigationProps } from '../../../types';
@@ -21,6 +22,8 @@ interface CallingScreenProps extends NavigationProps {
 
 const CallingScreen: React.FC<CallingScreenProps> = ({ navigation, route }) => {
   const [callStatus, setCallStatus] = useState<'calling' | 'connected' | 'ended'>('calling');
+  const [isMuted, setIsMuted] = useState(false);
+  const [isSpeakerOn, setIsSpeakerOn] = useState(false);
   const phoneNumber = route?.params?.phoneNumber || '+91 9876543210';
 
   useEffect(() => {
@@ -41,20 +44,30 @@ const CallingScreen: React.FC<CallingScreenProps> = ({ navigation, route }) => {
   };
 
   const handleMute = () => {
-    // Implement mute functionality
+    setIsMuted(!isMuted);
   };
 
   const handleSpeaker = () => {
-    // Implement speaker functionality
+    setIsSpeakerOn(!isSpeakerOn);
+  };
+
+  const handleGoBack = () => {
+    navigation.goBack();
   };
 
   return (
     <SafeAreaView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <TouchableOpacity style={styles.backButton} onPress={handleGoBack}>
+          <Text style={styles.backIcon}>←</Text>
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>CALLING</Text>
+      </View>
+
       <View style={styles.content}>
+        {/* Call Info */}
         <View style={styles.callInfo}>
-          <View style={styles.avatarContainer}>
-            <Text style={styles.avatarText}>S</Text>
-          </View>
           <Text style={styles.callerName}>Karan</Text>
           <Text style={styles.callStatus}>
             {callStatus === 'calling' ? 'Ringing...' :
@@ -63,17 +76,30 @@ const CallingScreen: React.FC<CallingScreenProps> = ({ navigation, route }) => {
           </Text>
         </View>
 
-        <View style={styles.brandingContainer}>
-          <Text style={styles.brandingText}>SANA777</Text>
+        {/* SANA777 Logo Container */}
+        <View style={styles.logoContainer}>
+          <View style={styles.logoCircle}>
+            {/* Replace this with actual logo image */}
+            {/* <Text style={styles.logoText}>SANA777</Text> */}
+            {/* Uncomment and use actual logo when available */}
+            <Image source={require('../../../assets/images/Logo.png')} style={styles.logo} />
+          </View>
         </View>
 
+        {/* Controls */}
         <View style={styles.controlsContainer}>
-          <TouchableOpacity style={styles.controlButton} onPress={handleSpeaker}>
-            <Text style={styles.controlIcon}>🔊</Text>
+          <TouchableOpacity 
+            style={[styles.controlButton, isSpeakerOn && styles.controlButtonActive]} 
+            onPress={handleSpeaker}
+          >
+            <Text style={styles.speakerIcon}>🔊</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.controlButton} onPress={handleMute}>
-            <Text style={styles.controlIcon}>🔇</Text>
+          <TouchableOpacity 
+            style={[styles.controlButton, isMuted && styles.controlButtonActive]} 
+            onPress={handleMute}
+          >
+            <Text style={styles.muteIcon}>🎤</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.endCallButton} onPress={handleEndCall}>
@@ -81,6 +107,7 @@ const CallingScreen: React.FC<CallingScreenProps> = ({ navigation, route }) => {
           </TouchableOpacity>
         </View>
 
+        {/* End Call Message */}
         {callStatus === 'ended' && (
           <View style={styles.endCallMessage}>
             <Text style={styles.endCallText}>Your call has ended.</Text>

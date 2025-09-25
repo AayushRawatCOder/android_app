@@ -1,11 +1,6 @@
 // src/screens/profile/GameRateScreen/GameRateScreen.tsx
 import React from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { styles } from './GameRateScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
@@ -42,31 +37,53 @@ const GameRateScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
+        >
           <Text style={styles.backIcon}>←</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>GAME RATE</Text>
-        <View style={styles.placeholder} />
       </View>
 
-      {/* List */}
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.ratesList}>
-          {gameRates.map((rate) => (
+      {/* Content */}
+      <View style={styles.content}>
+        <ScrollView
+          style={styles.scrollView}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
+          {gameRates.map(rate => (
             <TouchableOpacity
               key={rate.id}
               style={styles.rateCard}
               onPress={() => navigation.navigate(rate.route)}
+              activeOpacity={0.7}
             >
+              <View style={styles.rateIconContainer}>
+                {/* <View style={styles.rateIcon}>
+                  <Text style={styles.rupeeSymbol}>₹</Text>
+                </View> */}
+                <View style={styles.rateIcon}>
+                  <Image
+                    source={require('../../../assets/icons/currency-inr.png')}
+                    style={styles.rupeeImage}
+                  />
+                </View>
+              </View>
+
               <View style={styles.rateContent}>
                 <Text style={styles.rateTitle}>{rate.title}</Text>
                 <Text style={styles.rateDescription}>{rate.description}</Text>
               </View>
-              <Text style={styles.rateArrow}>›</Text>
+
+              <View style={styles.arrowContainer}>
+                <Text style={styles.rateArrow}>›</Text>
+              </View>
             </TouchableOpacity>
           ))}
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </View>
     </SafeAreaView>
   );
 };
