@@ -1,16 +1,18 @@
-// src/screens/profile/NotificationsScreen/NotificationsScreen.styles.ts
+// NotificationsScreen.styles.ts
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F8F8F8',
   },
+
+  // Header Styles
   header: {
-    backgroundColor: '#E91E63',
-    paddingTop: 10,
-    paddingBottom: 15,
-    paddingHorizontal: 15,
+    backgroundColor: '#DC143C',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    height: 60,
   },
   backButton: {
     flexDirection: 'row',
@@ -19,124 +21,109 @@ export const styles = StyleSheet.create({
   backIcon: {
     color: '#FFFFFF',
     fontSize: 20,
-    marginRight: 8,
     fontWeight: 'bold',
+    marginRight: 8,
   },
   backText: {
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: 'bold',
   },
+
+  // Tabs Styles
   tabsContainer: {
     flexDirection: 'row',
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
   },
   tab: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
-    marginRight: 15,
-    backgroundColor: '#F5F5F5',
+    marginRight: 12,
+    backgroundColor: '#F0F0F0',
   },
   activeTab: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#DC143C',
   },
   tabText: {
     fontSize: 14,
-    color: '#666',
     fontWeight: '500',
+    color: '#666666',
   },
   activeTabText: {
     color: '#FFFFFF',
-    fontWeight: 'bold',
   },
+
+  // Content Styles
   content: {
     flex: 1,
-    padding: 20,
+    paddingHorizontal: 16,
+    paddingTop: 16,
   },
+
+  // Notification Card Styles
   notificationCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 20,
-    elevation: 3,
+    padding: 16,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    elevation: 2,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
   },
-  notificationHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 15,
-  },
-  notificationIcon: {
-    fontSize: 20,
-    marginHorizontal: 8,
-  },
-  notificationTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#E91E63',
-    textAlign: 'center',
-  },
-  notificationSubtitle: {
-    fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
-    lineHeight: 22,
-    marginBottom: 20,
-  },
-  howItWorksTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 15,
-  },
-  stepsList: {
-    marginBottom: 25,
-  },
-  step: {
+
+  cardHeader: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginBottom: 15,
+    marginBottom: 8,
   },
-  stepNumber: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: '#E91E63',
+  notificationIcon: {
+    fontSize: 16,
+    marginRight: 8,
+    marginTop: 2,
+  },
+  notificationTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#333333',
+    flex: 1,
+    lineHeight: 20,
+  },
+
+  notificationMessage: {
+    fontSize: 14,
+    color: '#555555',
+    lineHeight: 20,
+    marginBottom: 12,
+    marginLeft: 24, // Align with title (icon width + margin)
+  },
+
+  timestamp: {
+    fontSize: 12,
+    color: '#999999',
+    textAlign: 'right',
+    marginTop: 8,
+  },
+
+  // Empty State
+  emptyState: {
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 15,
+    paddingTop: 100,
   },
-  stepNumberText: {
+  emptyText: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-  },
-  stepContent: {
-    flex: 1,
-  },
-  stepTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 4,
-  },
-  stepDescription: {
-    fontSize: 14,
-    color: '#666',
-    lineHeight: 18,
-  },
-  actionButton: {
-    marginTop: 10,
+    color: '#999999',
+    textAlign: 'center',
   },
 });

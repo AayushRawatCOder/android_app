@@ -1,6 +1,6 @@
 // TimeSlotDashboard.tsx
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { styles } from './TimeSlotDashboard.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -10,16 +10,36 @@ const TimeSlotDashboard = () => {
   const navigation = useNavigation<any>();
   const { time } = route.params; // coming from DigitOneDashboard
 
+  // const options = [
+  //   { id: 1, title: 'Single Digit', icon: '⭕', screen: 'SingleDigitScreen' },
+  //   {
+  //     id: 2,
+  //     title: 'Single Digit Bulk',
+  //     icon: '⭕',
+  //     screen: 'SingleDigitBulkScreen',
+  //   },
+  //   { id: 3, title: 'Odd Even', icon: '⚽', screen: 'OddEvenScreen' },
+  // ];
   const options = [
-    { id: 1, title: 'Single Digit', icon: '⭕', screen: 'SingleDigitScreen' },
-    {
-      id: 2,
-      title: 'Single Digit Bulk',
-      icon: '⭕',
-      screen: 'SingleDigitBulkScreen',
+    { 
+        id: 1, 
+        title: 'Single Digit', 
+        icon: require('../../../assets/icons/smallcircle.filled.png'), 
+        screen: 'SingleDigitScreen' 
     },
-    { id: 3, title: 'Odd Even', icon: '⚽', screen: 'OddEvenScreen' },
-  ];
+    {
+        id: 2,
+        title: 'Single Digit Bulk',
+        icon: require('../../../assets/icons/smallcircle.filled.red.png'),
+        screen: 'SingleDigitBulkScreen',
+    },
+    { 
+        id: 3, 
+        title: 'Odd Even', 
+        icon: require('../../../assets/icons/soccerball.inverse.png'), 
+        screen: 'OddEvenScreen' 
+    },
+];
 
   return (
     <SafeAreaView style={styles.container}>
@@ -40,7 +60,8 @@ const TimeSlotDashboard = () => {
               style={styles.card}
               onPress={() => navigation.navigate(opt.screen, { time })}
             >
-              <Text style={styles.icon}>{opt.icon}</Text>
+              {/* <Text style={styles.icon}>{opt.icon}</Text> */}
+              <Image source={opt.icon} style={{ width: 40, height: 30,padding:25,backgroundColor:'#D2042D',borderRadius:50 }} />
               <Text style={styles.cardText}>{opt.title}</Text>
             </TouchableOpacity>
           ))}
