@@ -8,6 +8,7 @@ import {
   Share,
   Clipboard,
   Alert,
+  Image,
 } from 'react-native';
 import { styles } from './ReferEarnScreen.styles';
 import { NavigationProps } from '../../../types';
@@ -61,10 +62,10 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
   ];
 
   const shareOptions = [
-    { name: 'WhatsApp', icon: '💬', color: '#25D366', platform: 'whatsapp' },
-    { name: 'Telegram', icon: '✈️', color: '#0088CC', platform: 'telegram' },
-    { name: 'Facebook', icon: '📘', color: '#1877F2', platform: 'facebook' },
-    { name: 'More', icon: '📤', color: '#999', platform: 'more' }
+    { name: 'WhatsApp', icon: require('../../../assets/icons/whatsapp1.png'), color: '#25D366', platform: 'whatsapp' },
+    { name: 'Telegram', icon: require('../../../assets/icons/telegram1.png'), color: '#0088CC', platform: 'telegram' },
+    { name: 'Facebook', icon: require('../../../assets/icons/facebook1.png'), color: '#1877F2', platform: 'facebook' },
+    { name: 'More', icon: require('../../../assets/icons/share1.png'), color: '#999', platform: 'more' }
   ];
 
   return (
@@ -122,7 +123,8 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 style={[styles.shareButton, { backgroundColor: option.color }]}
                 onPress={() => handleShare(option.platform)}
               >
-                <Text style={styles.shareIcon}>{option.icon}</Text>
+                {/* <Text style={styles.shareIcon}>{option.icon}</Text> */}
+                <Image source={option.icon} style={{ width: 24, height: 30}} />
                 <Text style={styles.shareName}>{option.name}</Text>
               </TouchableOpacity>
             ))}
