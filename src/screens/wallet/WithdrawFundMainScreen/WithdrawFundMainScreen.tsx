@@ -1,5 +1,14 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput, Alert, Image, Modal } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+  Alert,
+  Image,
+  Modal,
+} from 'react-native';
 import { styles } from './WithdrawFundMainScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
@@ -9,7 +18,6 @@ import historyIcon from '../../../assets/icons/history.png';
 import EditIcon from '../../../assets/icons/square-edit-outline.png';
 import PersonIcon from '../../../assets/icons/person.fill (1).png';
 import BankIcon from '../../../assets/icons/Bank--Streamline-Plump.png';
-
 
 const WithdrawFundMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [amount, setAmount] = useState('');
@@ -56,43 +64,70 @@ const WithdrawFundMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Modal animationType="fade" transparent visible={modalVisible} onRequestClose={handleAcceptPolicy}>
+      <Modal
+        animationType="fade"
+        transparent
+        visible={modalVisible}
+        onRequestClose={handleAcceptPolicy}
+      >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Withdrawal Policy</Text>
             </View>
-            <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false}>
+            <ScrollView
+              style={styles.modalBody}
+              showsVerticalScrollIndicator={false}
+            >
               <View style={styles.policyItem}>
                 <Text style={styles.policyIcon}>👉</Text>
-                <Text style={styles.policyText}>Minimum Withdraw is 500/RS</Text>
+                <Text style={styles.policyText}>
+                  Minimum Withdraw is 500/RS
+                </Text>
               </View>
               <View style={styles.policyItem}>
                 <Text style={styles.policyIcon}>👉</Text>
-                <Text style={styles.policyText}>Maximum Withdraw is 25 Lakhs Per Day</Text>
+                <Text style={styles.policyText}>
+                  Maximum Withdraw is 25 Lakhs Per Day
+                </Text>
               </View>
               <View style={styles.policyItem}>
                 <Text style={styles.policyIcon}>👉</Text>
-                <Text style={styles.policyText}>Per day you can send a withdrawal request of maximum 25 Lakh Automatic</Text>
+                <Text style={styles.policyText}>
+                  Per day you can send a withdrawal request of maximum 25 Lakh
+                  Automatic
+                </Text>
               </View>
               <View style={styles.policyItem}>
                 <Text style={styles.policyIcon}>👉</Text>
-                <Text style={styles.policyText}>Unlimited Request Accepted Per Day</Text>
+                <Text style={styles.policyText}>
+                  Unlimited Request Accepted Per Day
+                </Text>
               </View>
               <View style={styles.policyItem}>
                 <Text style={styles.policyIcon}>👉</Text>
-                <Text style={styles.policyText}>Withdraw Request Timing 10:00 AM to 12:00 PM</Text>
+                <Text style={styles.policyText}>
+                  Withdraw Request Timing 10:00 AM to 12:00 PM
+                </Text>
               </View>
               <View style={styles.policyItem}>
                 <Text style={styles.policyIcon}>👉</Text>
-                <Text style={styles.policyText}>Process Time Minimum 1 Hour Maximum Upto 72 Hours. Depending On Bank Server.</Text>
+                <Text style={styles.policyText}>
+                  Process Time Minimum 1 Hour Maximum Upto 72 Hours. Depending
+                  On Bank Server.
+                </Text>
               </View>
               <View style={styles.policyItem}>
                 <Text style={styles.policyIcon}>👉</Text>
-                <Text style={styles.policyText}>Withdraw is Available on All 7 Days of Week</Text>
+                <Text style={styles.policyText}>
+                  Withdraw is Available on All 7 Days of Week
+                </Text>
               </View>
             </ScrollView>
-            <TouchableOpacity style={styles.acceptButton} onPress={handleAcceptPolicy}>
+            <TouchableOpacity
+              style={styles.acceptButton}
+              onPress={handleAcceptPolicy}
+            >
               <Text style={styles.acceptButtonText}>Accept</Text>
             </TouchableOpacity>
           </View>
@@ -141,7 +176,7 @@ const WithdrawFundMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
             </TouchableOpacity>
           </View>
 
-          <View style={styles.bankAccountContainer}>
+          {/* <View style={styles.bankAccountContainer}>
             <View style={styles.bankAccountColumn}>
               <Text style={styles.accountLabel}>Account Number</Text>
               <Text style={styles.accountNumber}>{accountNumber}</Text>
@@ -166,11 +201,48 @@ const WithdrawFundMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
               keyboardType="numeric"
               placeholderTextColor="#999"
             />
+          </View> */}
+
+          <View style={styles.mergedContainer}>
+            {/* Bank Account Section */}
+            <View style={styles.bankAccountRow}>
+              <View style={styles.bankAccountColumn}>
+                <Text style={styles.accountLabel}>Account Number</Text>
+                <Text style={styles.accountNumber}>{accountNumber}</Text>
+              </View>
+              <View style={styles.bankAccountColumn}>
+                <Text style={styles.ifscLabel}>IFSC Code</Text>
+                <Text style={styles.ifscCode}>{ifscCode}</Text>
+              </View>
+            </View>
+
+            {/* Divider Line */}
+            <View style={styles.divider} />
+
+            {/* Amount Input Section */}
+            <View style={styles.amountInputContainer}>
+              <View style={styles.rupeeContainer}>
+                <Text style={styles.rupeeSymbol}>₹</Text>
+              </View>
+              <TextInput
+                style={styles.amountInput}
+                placeholder="Enter Amount"
+                value={amount}
+                onChangeText={setAmount}
+                keyboardType="numeric"
+                placeholderTextColor="#999"
+              />
+            </View>
           </View>
         </View>
 
         <View style={styles.withdrawButton}>
-          <Button title="WITHDRAW FUND" onPress={handleWithdrawFund} variant="primary" size="large" />
+          <Button
+            title="WITHDRAW FUND"
+            onPress={handleWithdrawFund}
+            variant="primary"
+            size="large"
+          />
         </View>
       </ScrollView>
     </SafeAreaView>
