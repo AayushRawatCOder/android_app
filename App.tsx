@@ -132,7 +132,7 @@ const App: React.FC = () => {
             />
             <Stack.Screen name="SetMPIN" component={SetMPINScreen} />
             <Stack.Screen
-              name="LoginWithMPIN"
+              name="LoginWithMPINScreen"
               component={LoginWithMPINScreen}
             />
             <Stack.Screen name="ChangeMPIN" component={ChangeMPINScreen} />

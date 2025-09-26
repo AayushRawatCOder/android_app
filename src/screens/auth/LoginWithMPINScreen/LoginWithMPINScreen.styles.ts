@@ -1,106 +1,110 @@
-// src/screens/auth/LoginWithMPINScreen/LoginWithMPINScreen.styles.ts - Welcome banner design
+// src/screens/auth/LoginWithMPINScreen/LoginWithMPINScreen.styles.ts
 import { StyleSheet } from 'react-native';
+
+const RED = '#D81B3A';
+const RED_DARK = '#B1142E';
+const CANVAS = '#FFFF';
+const CARD = '#FFFFFF';
+const TEXT_DARK = '#3A3A3A';
+const TEXT_MID = '#6B6B6B';
+const BOX_BG = '#FFFFFF';
+const BOX_BORDER = '#E7E7E7';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: CANVAS,
   },
   content: {
     flex: 1,
-    paddingHorizontal: 20,
-    paddingVertical: 40,
-    justifyContent: 'space-between',
+    paddingHorizontal: 18,
+    paddingTop: 22,
+    paddingBottom: 16,
   },
   header: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 20,
+    gap: 10,
   },
   iconContainer: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#FFE5E5',
-    justifyContent: 'center',
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     alignItems: 'center',
-    marginBottom: 16,
+    justifyContent: 'center',
   },
   icon: {
-    fontSize: 24,
-    color: '#E91E63',
+    width:40,
+    height:40
   },
   title: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#E91E63',
-    letterSpacing: 1,
+    fontWeight: '700',
+    color: RED,
+    letterSpacing: 0.4,
   },
+
   welcomeBanner: {
-    backgroundColor: '#E91E63',
-    borderRadius: 20,
-    paddingVertical: 30,
-    paddingHorizontal: 20,
-    marginVertical: 20,
+    marginTop: 25,
+    paddingVertical: 22,
+    paddingHorizontal: 16,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 5,
   },
   bannerContent: {
+    width: '100%',
     alignItems: 'center',
-    position: 'relative',
   },
-  bannerText: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    letterSpacing: 2,
-    textAlign: 'center',
+  bannericon: {
+    height:250,
+    width:250
   },
   characterContainer: {
-    position: 'absolute',
-    top: -10,
-    right: -40,
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 16,
   },
   character: {
-    fontSize: 40,
-    transform: [{ rotate: '15deg' }],
+    fontSize: 70,
   },
+
   formContainer: {
-    flex: 2,
-    justifyContent: 'center',
+    marginTop: 8,
     alignItems: 'center',
   },
   mpinLabel: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 30,
+    width: '100%',
+    paddingHorizontal: 6,
+    fontSize: 14,
+    fontWeight: '700',
+    color: TEXT_MID,
+    marginBottom: 14,
   },
   mpinContainer: {
+    width: '100%',
+    paddingHorizontal: 6,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 40,
-    position: 'relative',
+    marginBottom: 26,
   },
   mpinBox: {
-    width: 60,
-    height: 60,
-    borderWidth: 2,
-    borderColor: '#E0E0E0',
-    borderRadius: 15,
-    justifyContent: 'center',
+    width: 56,
+    height: 56,
+    borderRadius: 10,
+    backgroundColor: BOX_BG,
+    borderWidth: 1,
+    borderColor: BOX_BORDER,
     alignItems: 'center',
-    backgroundColor: '#FAFAFA',
-    marginHorizontal: 10,
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 3,
   },
   mpinBoxText: {
-    fontSize: 30,
-    fontWeight: 'bold',
-    color: '#333',
+    fontSize: 22,
+    fontWeight: '800',
+    color: TEXT_DARK,
   },
   hiddenInput: {
     position: 'absolute',
@@ -108,41 +112,71 @@ export const styles = StyleSheet.create({
     width: 1,
     height: 1,
   },
+
   buttonContainer: {
     width: '100%',
-    marginBottom: 20,
+    paddingHorizontal: 6,
+    marginTop: 4,
+    marginBottom: 14,
   },
+
+  primaryButtonWrap: {
+    borderRadius: 28,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.18,
+    shadowRadius: 8,
+    elevation: 6,
+  },
+  primaryButton: {
+    backgroundColor: RED,
+    height: 54,
+    borderRadius: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  primaryButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+  },
+
   forgotContainer: {
     alignItems: 'center',
-    marginBottom: 30,
-  },
-  forgotText: {
-    fontSize: 14,
-    color: '#E91E63',
-    textDecorationLine: 'underline',
-    fontWeight: '500',
-  },
-  fingerprintContainer: {
-    alignItems: 'center',
     marginBottom: 20,
   },
-  fingerprintButton: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#F0F0F0',
-    justifyContent: 'center',
+  forgotText: {
+    fontSize: 13,
+    color: RED,
+    fontWeight: '600',
+  },
+
+  fingerprintContainer: {
     alignItems: 'center',
+    marginTop: 6,
+    marginBottom: 14,
+  },
+  fingerprintButton: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: CARD,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   fingerprintIcon: {
-    fontSize: 30,
+    fontSize: 34,
+    color: TEXT_DARK,
   },
+
   footerContainer: {
     alignItems: 'center',
   },
   footerText: {
-    fontSize: 11,
-    color: '#999',
+    fontSize: 10.5,
+    color: '#9A9A9A',
     textAlign: 'center',
   },
 });
