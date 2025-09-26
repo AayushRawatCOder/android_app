@@ -1,249 +1,164 @@
-// src/screens/profile/SingleDigitScreen/SingleDigitScreen.styles.ts
+// SingleDigitScreen.styles.ts
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#FFFFFF",
   },
+  
+  // Header Styles
   header: {
+    backgroundColor: "#DC143C", // Red header
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: "#ee0808ff",
-    borderBottomWidth: 1,
-    borderBottomColor: "#e50808ff",
+    height: 60,
   },
   backIcon: {
+    color: "#FFFFFF",
     fontSize: 24,
-    color: "#333",
+    fontWeight: "bold",
   },
   headerTitle: {
-    fontSize: 16,
+    color: "#FFFFFF",
+    fontSize: 14,
     fontWeight: "bold",
-    color: "#333",
-    textAlign: "center",
     flex: 1,
-    marginHorizontal: 10,
+    textAlign: "center",
+    marginLeft: -20, // Compensate for back button
   },
   balance: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#4CAF50",
-  },
-  gameInfo: {
-    backgroundColor: "#e3f2fd",
-    padding: 12,
-    margin: 16,
-    borderRadius: 8,
-  },
-  gameStatus: {
+    color: "#FFFFFF",
     fontSize: 14,
-    fontWeight: "600",
-    color: "#1976d2",
+    fontWeight: "bold",
   },
-  bidTime: {
-    fontSize: 12,
-    color: "#666",
-    marginTop: 4,
-  },
+
+  // Content Styles
   content: {
     flex: 1,
-    padding: 16,
+    backgroundColor: "#F8F8F8",
   },
-  digitGrid: {
-    marginBottom: 20,
-  },
-  entriesSection: {
-    marginBottom: 20,
-  },
-  sectionHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: "#333",
-  },
-  addMoreText: {
-    color: "#3b82f6",
-    fontWeight: "600",
-  },
-  grid: {
+
+  // Entries Grid
+  entriesGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    marginTop: 10,
+    paddingHorizontal: 16,
+    paddingTop: 20,
   },
-  digitButton: {
-    width: "18%",
-    aspectRatio: 1,
-    backgroundColor: "#fff",
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: 8,
-    marginBottom: 10,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  digitText: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: "#333",
-  },
+
+  // Point Row (each number + input pair)
   pointRow: {
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: "#fff",
-    padding: 16,
+    width: "48%", // Two columns with some spacing
+    backgroundColor: "#FFFFFF",
     borderRadius: 8,
-    marginBottom: 8,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  pointLabel: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  pointNumber: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#333",
-    marginRight: 8,
-    minWidth: 20,
-  },
-  pointText: {
-    fontSize: 14,
-    color: "#666",
-  },
-  pointInputContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: "#ddd",
-    borderRadius: 4,
-    padding: 8,
-    width: 60,
-    textAlign: "center",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  clearButton: {
-    padding: 8,
-    marginLeft: 8,
-  },
-  clearText: {
-    fontSize: 18,
-    color: "#666",
-    fontWeight: "bold",
-  },
-  summarySection: {
-    backgroundColor: "#fff",
-    padding: 16,
-    borderRadius: 8,
-    marginBottom: 20,
-  },
-  summaryTitle: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#333",
+    paddingHorizontal: 12,
+    paddingVertical: 12,
     marginBottom: 12,
+    elevation: 1,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
   },
-  summaryRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
+
+  // Number Circle
+  numberCircle: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: "#DC143C",
     alignItems: "center",
-    marginBottom: 8,
+    justifyContent: "center",
+    marginRight: 12,
   },
-  summaryLabel: {
-    fontSize: 14,
-    color: "#666",
-  },
-  summaryValue: {
+  numberText: {
+    color: "#FFFFFF",
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: "bold",
+  },
+
+  // Input Field
+  input: {
+    flex: 1,
+    fontSize: 14,
     color: "#333",
+    paddingVertical: 4,
   },
+
+  // Bottom Section
   bottomSection: {
-    backgroundColor: "#fff",
-    padding: 16,
+    backgroundColor: "#FFFFFF",
+    paddingTop: 12,
+    paddingHorizontal: 16,
+    paddingBottom: 20,
     borderTopWidth: 1,
-    borderTopColor: "#e0e0e0",
+    borderTopColor: "#E0E0E0",
   },
+
+  // Tabs Styles
   tabs: {
     flexDirection: "row",
     marginBottom: 16,
-    backgroundColor: "#f5f5f5",
-    borderRadius: 8,
-    padding: 4,
+    backgroundColor: "#F5F5F5",
+    borderRadius: 4,
+    padding: 2,
   },
   tab: {
     flex: 1,
-    paddingVertical: 8,
+    paddingVertical: 12,
     alignItems: "center",
-    borderRadius: 6,
+    borderRadius: 4,
   },
   activeTab: {
-    backgroundColor: "#fff",
+    backgroundColor: "#FFFFFF",
+    elevation: 2,
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
     shadowOpacity: 0.1,
     shadowRadius: 2,
-    elevation: 2,
   },
   tabText: {
     fontSize: 14,
-    color: "#666",
     fontWeight: "500",
+    color: "#666",
   },
   activeTabText: {
-    color: "#3b82f6",
+    color: "#333",
     fontWeight: "600",
   },
-  actionButtons: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  clearAllButton: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderWidth: 1,
-    borderColor: "#dc2626",
-    borderRadius: 8,
-    flex: 1,
-    marginRight: 8,
-    alignItems: "center",
-  },
-  clearAllText: {
-    color: "#dc2626",
-    fontWeight: "600",
-  },
+
+  // Submit Button
   submitButton: {
-    backgroundColor: "#3b82f6",
-    paddingVertical: 12,
-    paddingHorizontal: 24,
+    backgroundColor: "#DC143C",
+    paddingVertical: 16,
     borderRadius: 8,
-    flex: 2,
-    marginLeft: 8,
     alignItems: "center",
+    elevation: 3,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
   },
   submitText: {
-    color: "#fff",
-    fontWeight: "bold",
+    color: "#FFFFFF",
     fontSize: 16,
+    fontWeight: "bold",
+    letterSpacing: 0.5,
   },
 });

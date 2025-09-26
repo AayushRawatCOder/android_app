@@ -15,7 +15,9 @@ interface BankHistoryItem {
   isVerified: boolean;
 }
 
-const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
+const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
+  navigation,
+}) => {
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = 67;
 
@@ -72,14 +74,20 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {bankHistory.map((bank) => (
+        {bankHistory.map(bank => (
           <View key={bank.id} style={styles.bankCard}>
-            <View style={[
-              styles.statusBanner,
-              bank.status === 'active' ? styles.activeStatus : styles.disabledStatus
-            ]}>
+            <View
+              style={[
+                styles.statusBanner,
+                bank.status === 'active'
+                  ? styles.activeStatus
+                  : styles.disabledStatus,
+              ]}
+            >
               <Text style={styles.statusText}>
-                {bank.status === 'active' ? 'Currently Active' : 'Currently Disabled'}
+                {bank.status === 'active'
+                  ? 'Currently Active'
+                  : 'Currently Disable'}
               </Text>
             </View>
 
@@ -87,10 +95,36 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
               <Text style={styles.dateText}>{bank.dateAdded}</Text>
               {bank.isVerified && (
                 <View style={styles.verifiedContainer}>
-                  <View style={styles.verifiedIcon}>
+                  {/* <View style={styles.verifiedIcon}>
+                    <Text style={styles.verifiedIconText}>✓</Text>
+                  </View> */}
+                  <View
+                    style={[
+                      styles.verifiedIcon,
+                      {
+                        backgroundColor:
+                          bank.status === 'active' || bank.status === 'verified'
+                            ? '#4CAF50' // Green for 'ACTIVE' and 'VERIFIED'
+                            : '#FFC107', // Golden Yellow for not 'verified' (e.g., 'pending')
+                      },
+                    ]}
+                  >
                     <Text style={styles.verifiedIconText}>✓</Text>
                   </View>
-                  <Text style={styles.verifiedText}>
+                  {/* <Text style={styles.verifiedText}>
+                    {bank.status === 'active' ? 'ACTIVE' : 'VERIFIED'}
+                  </Text> */}
+                  <Text
+                    style={[
+                      styles.verifiedText,
+                      {
+                        color:
+                          bank.status === 'active' || bank.status === 'verified'
+                            ? '#4CAF50' // Bright Green for 'ACTIVE' and 'VERIFIED'
+                            : '#FFC107', // Amber/Golden Yellow for any other status (Not Verified)
+                      },
+                    ]}
+                  >
                     {bank.status === 'active' ? 'ACTIVE' : 'VERIFIED'}
                   </Text>
                 </View>
@@ -102,6 +136,7 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
             <View style={styles.bankDetails}>
               <View style={styles.detailRow}>
                 <View style={styles.detailColumn}>
+
                   <Text style={styles.detailLabel}>Account Holder Name:</Text>
                   <Text style={styles.detailValue}>{bank.accountHolderName}</Text>
                 </View>
@@ -117,6 +152,7 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
                   <Text style={styles.detailLabel}>Bank Name:</Text>
                   <Text style={styles.detailValue}>{bank.bankName}</Text>
                 </View>
+                <View style={styles.divider} />
                 <View style={styles.detailColumn}>
                   <Text style={styles.detailLabelRight}>IFSC Code:</Text>
                   <Text style={styles.detailValueRight}>{bank.ifscCode}</Text>
@@ -130,35 +166,73 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
 
       <View style={styles.pagination}>
         <TouchableOpacity
-          style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
+          style={[
+            styles.paginationButton,
+            currentPage === 1 && styles.disabledButton,
+          ]}
           onPress={handlePreviousPage}
           disabled={currentPage === 1}
         >
-          <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
+          <Text
+            style={[
+              styles.paginationText,
+              currentPage === 1 && styles.disabledText,
+            ]}
+          >
             ← Previous
           </Text>
         </TouchableOpacity>
 
         <View style={styles.pageNumbers}>
           <TouchableOpacity
-            style={[styles.pageButton, currentPage === 1 && styles.activePageButton]}
+            style={[
+              styles.pageButton,
+              currentPage === 1 && styles.activePageButton,
+            ]}
             onPress={() => handlePageNumber(1)}
           >
-            <Text style={[styles.pageText, currentPage === 1 && styles.activePageText]}>1</Text>
+            <Text
+              style={[
+                styles.pageText,
+                currentPage === 1 && styles.activePageText,
+              ]}
+            >
+              1
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.pageButton, currentPage === 2 && styles.activePageButton]}
+            style={[
+              styles.pageButton,
+              currentPage === 2 && styles.activePageButton,
+            ]}
             onPress={() => handlePageNumber(2)}
           >
-            <Text style={[styles.pageText, currentPage === 2 && styles.activePageText]}>2</Text>
+            <Text
+              style={[
+                styles.pageText,
+                currentPage === 2 && styles.activePageText,
+              ]}
+            >
+              2
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.pageButton, currentPage === 3 && styles.activePageButton]}
+            style={[
+              styles.pageButton,
+              currentPage === 3 && styles.activePageButton,
+            ]}
             onPress={() => handlePageNumber(3)}
           >
-            <Text style={[styles.pageText, currentPage === 3 && styles.activePageText]}>3</Text>
+            <Text
+              style={[
+                styles.pageText,
+                currentPage === 3 && styles.activePageText,
+              ]}
+            >
+              3
+            </Text>
           </TouchableOpacity>
 
           <Text style={styles.ellipsis}>...</Text>
@@ -172,11 +246,19 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
         </View>
 
         <TouchableOpacity
-          style={[styles.paginationButton, currentPage === totalPages && styles.disabledButton]}
+          style={[
+            styles.paginationButton,
+            currentPage === totalPages && styles.disabledButton,
+          ]}
           onPress={handleNextPage}
           disabled={currentPage === totalPages}
         >
-          <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
+          <Text
+            style={[
+              styles.paginationText,
+              currentPage === totalPages && styles.disabledText,
+            ]}
+          >
             Next →
           </Text>
         </TouchableOpacity>

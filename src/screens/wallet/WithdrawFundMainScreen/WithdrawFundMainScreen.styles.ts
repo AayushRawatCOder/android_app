@@ -581,18 +581,12 @@ export const styles = StyleSheet.create({
     marginTop:20
   },
   rupeeContainer: {
-    backgroundColor: '#D70F2F',
-    borderRadius: 25,
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 15,
+    marginRight: 6,
   },
   rupeeSymbol: {
     fontSize: 18,
-    color: '#FFFFFF',
-    fontWeight: 'bold',
+    fontWeight: "bold",
+    color: "#000",
   },
   
   amountInput: {

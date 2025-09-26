@@ -85,7 +85,7 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
         {/* Illustration (PNG instead of SVG) */}
         <View style={styles.illustrationContainer}>
           <Image
-            source={require('../../../assets/images/SupportTeamIllustration.jpg')}
+            source={require('../../../assets/images/SupportTeamIllustration-1.png')}
             style={{ width: 220, height: 220 }}
             resizeMode="contain"
           />
