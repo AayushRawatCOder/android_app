@@ -99,6 +99,7 @@ import DigitOneResultHistory from './src/screens/mybids/DigitOneResultHistory/Di
 import JackpotResultHistory from './src/screens/mybids/JackpotResultHistory/JackpotResultHistory';
 import StarlineResultHistory from './src/screens/mybids/StarlineResultHistory/StarlineResultHistory';
 import HelpSupportScreen2 from './src/screens/support/HelpSupportScreen/HelpSupportScreen2';
+import JackportDashboard from './src/screens/profile/JackportDashboard';
 
 // CORRECTED: Fix the import path for BidHistoryScreen
 
@@ -324,6 +325,10 @@ const App: React.FC = () => {
             <Stack.Screen
               name="DigitOneDashboard"
               component={DigitOneDashboard}
+            />
+            <Stack.Screen
+              name="JackportDashboard"
+              component={JackportDashboard}
             />
             <Stack.Screen
               name="TimeSlotDashboard"
