@@ -141,7 +141,7 @@ const DigitOneResultHistory: React.FC = () => {
           <Text style={styles.dateButtonText}>{selectedDate}</Text>
         </TouchableOpacity>
       </View>
-
+     <View style={styles.resultsContainer}>
       <FlatList
         data={results}
         renderItem={renderTimeResult}
@@ -149,6 +149,7 @@ const DigitOneResultHistory: React.FC = () => {
         style={styles.resultsList}
         showsVerticalScrollIndicator={false}
       />
+      </View>
 
       <Modal
         animationType="fade"

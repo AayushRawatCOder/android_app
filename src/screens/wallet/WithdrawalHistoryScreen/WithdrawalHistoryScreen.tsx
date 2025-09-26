@@ -1,15 +1,9 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { styles } from './WithdrawalHistoryScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import moneytickicon from '../../../assets/icons/money-tick.png'
+import moneytickicon from '../../../assets/icons/money-tick.png';
 
 interface WithdrawalHistoryItem {
   id: string;
@@ -36,12 +30,12 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       amount: 1000.0,
       requestType: 'Debit',
       withdrawalMode: 'Bank',
-      accountHolderName: 'Karan singh',
+      accountHolderName: 'Karan Singh',
       accountNumber: '031810099799',
-      bankName: 'INDIA POST PAYMENT BANK',
+      bankName: 'India Post Payment Bank',
       ifscCode: 'IPOS0000001',
       status: 'success',
-      dateTime: '19/06/2025 [ 11:18:10 PM ]'
+      dateTime: '19/06/2025 [ 11:18:10 PM ]',
     },
     {
       id: '2',
@@ -49,12 +43,12 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       amount: 1000.0,
       requestType: 'Debit',
       withdrawalMode: 'Bank',
-      accountHolderName: 'Karan singh',
+      accountHolderName: 'Karan Singh',
       accountNumber: '031810099799',
-      bankName: 'INDIA POST PAYMENT BANK',
+      bankName: 'India Post Payment Bank',
       ifscCode: 'IPOS0000001',
       status: 'declined',
-      dateTime: '19/06/2025 [ 11:18:10 PM ]'
+      dateTime: '19/06/2025 [ 11:18:10 PM ]',
     },
     {
       id: '3',
@@ -62,13 +56,13 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
       amount: 1000.0,
       requestType: 'Debit',
       withdrawalMode: 'Bank',
-      accountHolderName: 'Karan singh',
+      accountHolderName: 'Karan Singh',
       accountNumber: '031810099799',
-      bankName: 'INDIA POST PAYMENT BANK',
+      bankName: 'India Post Payment Bank',
       ifscCode: 'IPOS0000001',
       status: 'pending',
-      dateTime: '19/06/2025 [ 11:18:10 PM ]'
-    }
+      dateTime: '19/06/2025 [ 11:18:10 PM ]',
+    },
   ];
 
   const handleBack = () => {
@@ -156,7 +150,7 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
             <View style={styles.orderInfo}>
               <View style={styles.orderIcon}>
-                <Image source={moneytickicon} />
+                <Image source={moneytickicon} style={styles.iconImage} />
               </View>
               <View style={styles.orderDetails}>
                 <Text style={styles.orderIdLabel}>Withdrawal ID:</Text>
@@ -165,35 +159,38 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
               <Text style={styles.amountText}>₹ {withdrawal.amount.toFixed(1)}</Text>
             </View>
 
-            <View style={styles.divider} />
+            <View style={styles.dividerDashed} />
 
             <View style={styles.transactionDetails}>
               <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Request type :</Text>
-                <Text style={styles.detailLabelRight}>Withdrawal Mode</Text>
+                <Text style={styles.detailLabel}>Request Type:</Text>
+                <Text style={styles.detailLabelRight}>Withdrawal Mode:</Text>
               </View>
               <View style={styles.detailRow}>
                 <Text style={styles.detailValue}>{withdrawal.requestType}</Text>
                 <Text style={styles.detailValueRight}>{withdrawal.withdrawalMode}</Text>
               </View>
+              <View style={styles.divider} />
 
               <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Account Holder Name</Text>
-                <Text style={styles.detailLabelRight}>Account Number</Text>
+                <Text style={styles.detailLabel}>Account Holder Name:</Text>
+                <Text style={styles.detailLabelRight}>Account Number:</Text>
               </View>
               <View style={styles.detailRow}>
                 <Text style={styles.detailValue}>{withdrawal.accountHolderName}</Text>
                 <Text style={styles.detailValueRight}>{withdrawal.accountNumber}</Text>
               </View>
+              <View style={styles.divider} />
 
               <View style={styles.detailRow}>
-                <Text style={styles.detailLabel}>Bank Name :</Text>
-                <Text style={styles.detailLabelRight}>IFSC Code</Text>
+                <Text style={styles.detailLabel}>Bank Name:</Text>
+                <Text style={styles.detailLabelRight}>IFSC Code:</Text>
               </View>
               <View style={styles.detailRow}>
                 <Text style={styles.detailValue}>{withdrawal.bankName}</Text>
                 <Text style={styles.detailValueRight}>{withdrawal.ifscCode}</Text>
               </View>
+              <View style={styles.divider} />
             </View>
           </View>
         ))}

@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 15,
     paddingHorizontal: 15,
     height: 80,
-    justifyContent: 'flex-end'
+    justifyContent: 'flex-end',
   },
   backButton: {
     flexDirection: 'row',
@@ -21,12 +21,12 @@ export const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 20,
     marginRight: 8,
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
   backText: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
   content: {
     flex: 1,
@@ -49,7 +49,7 @@ export const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: 14,
-    fontWeight: 'bold',
+    fontWeight: '600',
     textAlign: 'center',
     color: '#FFFFFF',
   },
@@ -67,8 +67,9 @@ export const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   dateText: {
-    fontSize: 12,
+    fontSize: 13,
     color: '#666',
+    fontWeight: '500',
   },
   verifiedContainer: {
     flexDirection: 'row',
@@ -86,17 +87,21 @@ export const styles = StyleSheet.create({
   verifiedIconText: {
     color: '#FFFFFF',
     fontSize: 10,
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
   verifiedText: {
     color: '#4CAF50',
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
   divider: {
     height: 1,
     backgroundColor: '#E0E0E0',
-    marginHorizontal: 15,
+  },
+  dividerDashed: {
+    borderBottomWidth: 1,
+    borderBottomColor: '#E0E0E0',
+    borderStyle: 'dashed',
   },
   bankDetails: {
     padding: 15,
@@ -104,21 +109,35 @@ export const styles = StyleSheet.create({
   detailRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 15,
+    marginBottom: 10,
   },
   detailColumn: {
     flex: 1,
     marginRight: 10,
   },
   detailLabel: {
-    fontSize: 12,
+    fontSize: 13,
     color: '#666',
     marginBottom: 4,
+    fontWeight: '500',
+  },
+  detailLabelRight: {
+    fontSize: 13,
+    color: '#666',
+    flex: 1,
+    textAlign: 'right',
+    fontWeight: '500',
   },
   detailValue: {
-    fontSize: 12,
+    fontSize: 13,
     color: '#333',
-    fontWeight: 'bold',
+    fontWeight: '600',
+  },
+  detailValueRight: {
+    fontSize: 13,
+    color: '#333',
+    fontWeight: '600',
+    textAlign: 'right',
   },
   pagination: {
     flexDirection: 'row',
@@ -130,7 +149,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 10,
     marginTop: 20,
     width: '90%',
-    alignSelf: 'center'
+    alignSelf: 'center',
   },
   paginationButton: {
     paddingHorizontal: 10,
@@ -139,7 +158,7 @@ export const styles = StyleSheet.create({
   paginationText: {
     color: '#FFFFFF',
     fontSize: 14,
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
   disabledButton: {
     opacity: 0.5,
@@ -165,7 +184,7 @@ export const styles = StyleSheet.create({
   pageText: {
     color: '#FFFFFF',
     fontSize: 14,
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
   activePageText: {
     color: '#FFFFFF',
@@ -173,6 +192,7 @@ export const styles = StyleSheet.create({
   ellipsis: {
     color: '#FFFFFF',
     fontSize: 14,
+    fontWeight: '600',
     marginHorizontal: 5,
   },
 });

@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './BidHistoryScreen.styles';
 import filterIcon from '../../../assets/icons/filter-f 1.png'
+import { useNavigation } from '@react-navigation/native';
 
 type PlayType = 'Open' | 'Close';
 type BidStatus = 'win' | 'loss' | 'pending' | 'hold';
@@ -110,6 +111,7 @@ const BidHistoryScreen: React.FC = () => {
   const [selectedFilters, setSelectedFilters] = useState<FilterState>(defaultFilters);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+  const navigation = useNavigation();
 
   const allBidHistory = fallbackItems;
 
@@ -267,82 +269,121 @@ const BidHistoryScreen: React.FC = () => {
   };
 
   const renderFilterModal = () => (
-    <Modal visible={filterModalVisible} transparent animationType="slide" onRequestClose={() => setFilterModalVisible(false)}>
-      <View style={styles.modalOverlay}>
-        <View style={styles.filterModal}>
-          <View style={styles.filterHeader}>
-            <Text style={styles.filterTitle}>FILTER TYPE</Text>
+  <Modal visible={filterModalVisible} transparent animationType="slide" onRequestClose={() => setFilterModalVisible(false)}>
+    <View style={styles.modalOverlay}>
+      <View style={styles.filterModal}>
+        <View style={styles.filterHeader}>
+          <Text style={styles.filterTitle}>FILTER TYPE</Text>
+        </View>
+
+        <ScrollView style={styles.filterContent}>
+          <View style={styles.filterSection}>
+            <Text style={styles.filterSectionTitle}>By Game Type</Text>
+            <View style={styles.checkboxRow}>
+              <TouchableOpacity style={styles.checkbox} onPress={() => toggleGameType('open')}>
+                <View 
+                  style={[
+                    styles.checkboxInner, 
+                    selectedFilters.gameType.open && styles.checked
+                  ]} 
+                >
+                  {selectedFilters.gameType.open && (
+                    <Text style={styles.checkIcon}>✔</Text>
+                  )}
+                </View>
+                <Text style={styles.checkboxLabel}>Open</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity style={styles.checkbox} onPress={() => toggleGameType('close')}>
+                <View 
+                  style={[
+                    styles.checkboxInner, 
+                    selectedFilters.gameType.close && styles.checked
+                  ]} 
+                >
+                  {selectedFilters.gameType.close && (
+                    <Text style={styles.checkIcon}>✔</Text>
+                  )}
+                </View>
+                <Text style={styles.checkboxLabel}>Close</Text>
+              </TouchableOpacity>
+            </View>
           </View>
 
-          <ScrollView style={styles.filterContent}>
-            <View style={styles.filterSection}>
-              <Text style={styles.filterSectionTitle}>By Game Type</Text>
-              <View style={styles.checkboxRow}>
-                <TouchableOpacity style={styles.checkbox} onPress={() => toggleGameType('open')}>
-                  <View style={[styles.checkboxInner, selectedFilters.gameType.open && styles.checked]} />
-                  <Text style={styles.checkboxLabel}>Open</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.checkbox} onPress={() => toggleGameType('close')}>
-                  <View style={[styles.checkboxInner, selectedFilters.gameType.close && styles.checked]} />
-                  <Text style={styles.checkboxLabel}>Close</Text>
-                </TouchableOpacity>
-              </View>
+          <View style={styles.filterSection}>
+            <Text style={styles.filterSectionTitle}>By Winning Status</Text>
+            <View style={styles.checkboxGrid}>
+              <TouchableOpacity style={styles.checkbox} onPress={() => toggleWinStatus('placed')}>
+                <View style={[styles.checkboxInner, selectedFilters.winningStatus.placed && styles.checked]}>
+                  {selectedFilters.winningStatus.placed && (
+                    <Text style={styles.checkIcon}>✔</Text>
+                  )}
+                </View>
+                <Text style={styles.checkboxLabel}>Placed</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.checkbox} onPress={() => toggleWinStatus('win')}>
+                <View style={[styles.checkboxInner, selectedFilters.winningStatus.win && styles.checked]}>
+                  {selectedFilters.winningStatus.win && (
+                    <Text style={styles.checkIcon}>✔</Text>
+                  )}
+                </View>
+                <Text style={styles.checkboxLabel}>Win</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.checkbox} onPress={() => toggleWinStatus('loss')}>
+                <View style={[styles.checkboxInner, selectedFilters.winningStatus.loss && styles.checked]}>
+                  {selectedFilters.winningStatus.loss && (
+                    <Text style={styles.checkIcon}>✔</Text>
+                  )}
+                </View>
+                <Text style={styles.checkboxLabel}>Loss</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.checkbox} onPress={() => toggleWinStatus('hold')}>
+                <View style={[styles.checkboxInner, selectedFilters.winningStatus.hold && styles.checked]}>
+                  {selectedFilters.winningStatus.hold && (
+                    <Text style={styles.checkIcon}>✔</Text>
+                  )}
+                </View>
+                <Text style={styles.checkboxLabel}>Hold</Text>
+              </TouchableOpacity>
             </View>
-
-            <View style={styles.filterSection}>
-              <Text style={styles.filterSectionTitle}>By Winning Status</Text>
-              <View style={styles.checkboxGrid}>
-                <TouchableOpacity style={styles.checkbox} onPress={() => toggleWinStatus('placed')}>
-                  <View style={[styles.checkboxInner, selectedFilters.winningStatus.placed && styles.checked]} />
-                  <Text style={styles.checkboxLabel}>Placed</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.checkbox} onPress={() => toggleWinStatus('win')}>
-                  <View style={[styles.checkboxInner, selectedFilters.winningStatus.win && styles.checked]} />
-                  <Text style={styles.checkboxLabel}>Win</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.checkbox} onPress={() => toggleWinStatus('loss')}>
-                  <View style={[styles.checkboxInner, selectedFilters.winningStatus.loss && styles.checked]} />
-                  <Text style={styles.checkboxLabel}>Loss</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.checkbox} onPress={() => toggleWinStatus('hold')}>
-                  <View style={[styles.checkboxInner, selectedFilters.winningStatus.hold && styles.checked]} />
-                  <Text style={styles.checkboxLabel}>Hold</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={styles.filterSection}>
-              <Text style={styles.filterSectionTitle}>By Games</Text>
-              <View style={styles.gamesGrid}>
-                {Object.entries(selectedFilters.games).map(([key, value]) => (
-                  <TouchableOpacity key={key} style={styles.gameCheckbox} onPress={() => toggleGame(key)}>
-                    <View style={[styles.checkboxInner, value && styles.checked]} />
-                    <Text style={styles.gameCheckboxLabel}>{gameNameMapping[key]}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </View>
-          </ScrollView>
-
-          <View style={styles.filterActions}>
-            <TouchableOpacity style={styles.cancelButton} onPress={() => setFilterModalVisible(false)}>
-              <Text style={styles.cancelButtonText}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.setFilterButton} onPress={applyFilters}>
-              <Text style={styles.setFilterButtonText}>Set Filter</Text>
-            </TouchableOpacity>
           </View>
+
+          <View style={styles.filterSection}>
+            <Text style={styles.filterSectionTitle}>By Games</Text>
+            <View style={styles.gamesGrid}>
+              {Object.entries(selectedFilters.games).map(([key, value]) => (
+                <TouchableOpacity key={key} style={styles.gameCheckbox} onPress={() => toggleGame(key)}>
+                  <View style={[styles.checkboxInner, value && styles.checked]}>
+                    {value && (
+                      <Text style={styles.checkIcon}>✔</Text>
+                    )}
+                  </View>
+                  <Text style={styles.gameCheckboxLabel}>{gameNameMapping[key]}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+        </ScrollView>
+
+        <View style={styles.filterActions}>
+          <TouchableOpacity style={styles.cancelButton} onPress={() => setFilterModalVisible(false)}>
+            <Text style={styles.cancelButtonText}>Cancel</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.setFilterButton} onPress={applyFilters}>
+            <Text style={styles.setFilterButtonText}>Set Filter</Text>
+          </TouchableOpacity>
         </View>
       </View>
-    </Modal>
-  );
+    </View>
+  </Modal>
+);
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor={Platform.OS === 'android' ? '#D70F2F' : undefined} barStyle="light-content" />
 
       <View style={styles.header}>
-        <TouchableOpacity style={styles.headerLeft}>
+        <TouchableOpacity style={styles.headerLeft} onPress={() => navigation.goBack()}>
           <Text style={styles.backIcon}>←</Text>
           <Text style={styles.headerTitle}>Bid HISTORY</Text>
         </TouchableOpacity>

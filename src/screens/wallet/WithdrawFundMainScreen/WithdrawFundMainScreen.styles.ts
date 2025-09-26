@@ -461,6 +461,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.18,
     shadowRadius: 3,
   },  
+  
   illusImage: {
     width: 18,
     height: 18,
@@ -570,17 +571,30 @@ export const styles = StyleSheet.create({
     marginVertical: 10,
   },
   amountInputContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    minHeight: 60,
+    paddingHorizontal: 20,
+    borderWidth:2,
+    marginTop:20
   },
   rupeeContainer: {
-    marginRight: 6,
+    backgroundColor: '#D70F2F',
+    borderRadius: 25,
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 15,
   },
   rupeeSymbol: {
     fontSize: 18,
-    fontWeight: "bold",
-    color: "#000",
+    color: '#FFFFFF',
+    fontWeight: 'bold',
   },
+  
   amountInput: {
     flex: 1,
     fontSize: 16,

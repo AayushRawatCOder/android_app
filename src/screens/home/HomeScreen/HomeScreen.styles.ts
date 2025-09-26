@@ -137,6 +137,8 @@ export const styles = StyleSheet.create({
     top: 14,
     right: 14,
     padding: 6,
+    width:40,
+    height:40
   },
   modalTitle: {
     fontSize: 20,
@@ -158,7 +160,7 @@ export const styles = StyleSheet.create({
     modalStatus: {
     fontSize: 14,
     textAlign: 'center',
-    color: '#D70F2F',
+    color: '#FF6B4F',
     backgroundColor: '#F3F6F8',
     paddingVertical: 10,
     paddingHorizontal: 14,
@@ -213,7 +215,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 14,
     height: 48,
-    borderTopWidth: 1,
+    borderTopWidth: 2,
     borderTopColor: '#EAEFF3',
   },
   modalTimeLabel: { fontSize: 14, color: '#27323C', fontWeight: '600' },

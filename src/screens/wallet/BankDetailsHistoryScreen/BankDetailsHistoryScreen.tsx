@@ -1,10 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { styles } from './BankDetailsHistoryScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -27,24 +22,24 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
   const bankHistory: BankHistoryItem[] = [
     {
       id: '1',
-      accountHolderName: 'Karan singh',
+      accountHolderName: 'Karan Singh',
       accountNumber: '031810099799',
-      bankName: 'INDIA POST PAYMENT BANK',
+      bankName: 'India Post Payment Bank',
       ifscCode: 'IPOS0000001',
       dateAdded: '19/06/2025 [ 11:18:10 PM ]',
       status: 'active',
-      isVerified: true
+      isVerified: true,
     },
     {
       id: '2',
-      accountHolderName: 'Karan singh',
+      accountHolderName: 'Karan Singh',
       accountNumber: '031810099799',
-      bankName: 'INDIA POST PAYMENT BANK',
+      bankName: 'India Post Payment Bank',
       ifscCode: 'IPOS0000001',
       dateAdded: '19/06/2025 [ 11:18:10 PM ]',
       status: 'disabled',
-      isVerified: true
-    }
+      isVerified: true,
+    },
   ];
 
   const handleBack = () => {
@@ -84,13 +79,12 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
               bank.status === 'active' ? styles.activeStatus : styles.disabledStatus
             ]}>
               <Text style={styles.statusText}>
-                {bank.status === 'active' ? 'Currently Active' : 'Currently Disable'}
+                {bank.status === 'active' ? 'Currently Active' : 'Currently Disabled'}
               </Text>
             </View>
 
             <View style={styles.bankInfo}>
               <Text style={styles.dateText}>{bank.dateAdded}</Text>
-              
               {bank.isVerified && (
                 <View style={styles.verifiedContainer}>
                   <View style={styles.verifiedIcon}>
@@ -103,32 +97,32 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
               )}
             </View>
 
-            <View style={styles.divider} />
+            <View style={styles.dividerDashed} />
 
             <View style={styles.bankDetails}>
               <View style={styles.detailRow}>
                 <View style={styles.detailColumn}>
-                  <Text style={styles.detailLabel}>Account Holder Name</Text>
+                  <Text style={styles.detailLabel}>Account Holder Name:</Text>
                   <Text style={styles.detailValue}>{bank.accountHolderName}</Text>
                 </View>
                 <View style={styles.detailColumn}>
-                  <Text style={styles.detailLabel}>Account Number</Text>
-                  <Text style={styles.detailValue}>{bank.accountNumber}</Text>
+                  <Text style={styles.detailLabelRight}>Account Number:</Text>
+                  <Text style={styles.detailValueRight}>{bank.accountNumber}</Text>
                 </View>
               </View>
+              <View style={styles.divider} />
 
               <View style={styles.detailRow}>
                 <View style={styles.detailColumn}>
-                  <Text style={styles.detailLabel}>Bank Name :</Text>
+                  <Text style={styles.detailLabel}>Bank Name:</Text>
                   <Text style={styles.detailValue}>{bank.bankName}</Text>
                 </View>
-                <View style={styles.divider} />
-                
                 <View style={styles.detailColumn}>
-                  <Text style={styles.detailLabel}>IFSC Code</Text>
-                  <Text style={styles.detailValue}>{bank.ifscCode}</Text>
+                  <Text style={styles.detailLabelRight}>IFSC Code:</Text>
+                  <Text style={styles.detailValueRight}>{bank.ifscCode}</Text>
                 </View>
               </View>
+              <View style={styles.divider} />
             </View>
           </View>
         ))}

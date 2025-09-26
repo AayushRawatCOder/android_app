@@ -1,4 +1,6 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
+
+const { width } = Dimensions.get('window');
 
 export const styles = StyleSheet.create({
   container: {
@@ -11,17 +13,17 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 16,
-    paddingTop: 50,
+    paddingVertical: 12,
   },
   
-   backButton: {
+  backButton: {
     marginRight: 12,
+    padding: 4,
   },
 
   backIcon: {
     color: 'white',
-    fontSize: 24,
+    fontSize: 20,
     fontWeight: 'bold',
   },
   
@@ -33,39 +35,49 @@ export const styles = StyleSheet.create({
   },
   
   dateSelector: {
-    backgroundColor: 'white',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
     paddingHorizontal: 16,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0',
+    paddingVertical: 14,
   },
   
   selectDateLabel: {
     fontSize: 16,
     color: '#333',
     fontWeight: '500',
+    marginRight:10
   },
   
   dateButton: {
-    backgroundColor: '#f8f8f8',
+    backgroundColor: '#ffffff',
     paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 4,
+    paddingVertical: 10,
+    borderRadius: 6,
     borderWidth: 1,
     borderColor: '#ddd',
+    minWidth: 120,
+    alignItems: 'center',
   },
   
   dateButtonText: {
     fontSize: 14,
     color: '#333',
+    fontWeight: '500',
+  },
+  
+  resultsContainer: {
+    flex: 1,
+    marginHorizontal: 16,
+    marginTop: 8,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#333232ff',
+    borderRadius:20
   },
   
   resultsList: {
     flex: 1,
-    backgroundColor: 'white',
   },
   
   resultRow: {
@@ -73,22 +85,23 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 16,
+    paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderColor: '#333232ff',
   },
   
   marketName: {
-    fontSize: 16,
+    fontSize: 15,
     color: '#333',
     fontWeight: '500',
     flex: 1,
   },
   
   marketNumber: {
-    fontSize: 16,
+    fontSize: 15,
     color: '#D70F2F',
     fontWeight: '600',
+    letterSpacing: 0.5,
   },
   
   hiddenNumber: {
@@ -100,27 +113,30 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
     justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: 20,
   },
   
   modalContent: {
     backgroundColor: 'white',
-    margin: 20,
     borderRadius: 8,
     overflow: 'hidden',
-    elevation: 5,
+    elevation: 10,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 5,
     },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+    maxWidth: width - 40,
+    width: '100%',
   },
   
   calendarHeader: {
     backgroundColor: '#D70F2F',
     paddingVertical: 16,
     paddingHorizontal: 20,
+    alignItems: 'center',
   },
   
   calendarTitle: {
@@ -140,6 +156,13 @@ export const styles = StyleSheet.create({
   
   navButton: {
     padding: 8,
+    borderRadius: 4,
+  },
+  
+  navArrow: {
+    fontSize: 20,
+    color: '#666',
+    fontWeight: 'bold',
   },
   
   monthYear: {
@@ -150,7 +173,7 @@ export const styles = StyleSheet.create({
   
   weekDaysHeader: {
     flexDirection: 'row',
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#f8f8f8',
     paddingVertical: 12,
   },
   
@@ -166,25 +189,33 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     backgroundColor: 'white',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   
   calendarDay: {
     width: '14.28%',
     aspectRatio: 1,
     justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 0.5,
-    borderColor: '#f0f0f0',
+    alignItems: 'center', 
+    borderRadius: 30, 
+    backgroundColor: '#fff', 
   },
   
   selectedDay: {
+    borderWidth: 3, 
+    borderColor: '#D70F2F', 
+    borderRadius: 30,
     backgroundColor: '#D70F2F',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   
   todayDay: {
-    backgroundColor: '#fff',
     borderWidth: 2,
     borderColor: '#D70F2F',
+    borderRadius: 30,
+    backgroundColor: '#fff',
   },
   
   calendarDayText: {
@@ -210,30 +241,32 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingVertical: 16,
     backgroundColor: '#fafafa',
-    gap: 8,
+    gap: 16,
   },
   
   cancelButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
   },
   
   cancelButtonText: {
     color: '#666',
     fontSize: 14,
     fontWeight: '600',
+    letterSpacing: 0.5,
   },
   
   okButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
   },
   
   okButtonText: {
     color: '#D70F2F',
     fontSize: 14,
     fontWeight: '600',
+    letterSpacing: 0.5,
   },
 });

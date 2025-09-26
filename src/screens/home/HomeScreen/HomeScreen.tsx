@@ -161,10 +161,10 @@ const HomeScreen: React.FC = () => {
       </View>
       <Text style={styles.gameResult}>{item.result}</Text>
       <View style={styles.gameFooter}>
+        <View style={styles.gameTimings}>
         <Text style={[styles.gameStatus, { color: item.statusColor }]}>
           {item.statusText}
         </Text>
-        <View style={styles.gameTimings}>
           <Text style={styles.gameTime}>Open: {item.openTime}</Text>
           <Text style={styles.gameTime}>Close: {item.closeTime}</Text>
         </View>
@@ -223,7 +223,7 @@ const HomeScreen: React.FC = () => {
 
             <View style={[styles.modalOpenSection]}>
               <Text
-                style={[styles.modalSectionOpenTitle, { color: '#27AE60' }]}
+                style={[styles.modalSectionOpenTitle, { color: '#000' }]}
               >
                 OPEN
               </Text>
@@ -243,19 +243,19 @@ const HomeScreen: React.FC = () => {
 
             <View style={[styles.modalCloseSection]}>
               <Text
-                style={[styles.modalSectionCloseTitle, { color: '#D70F2F' }]}
+                style={[styles.modalSectionCloseTitle, { color: '#FFFF' }]}
               >
                 CLOSE
               </Text>
               <View style={styles.modalTimeRow}>
                 <Text style={styles.modalTimeLabel}>Close Result Time</Text>
-                <Text style={styles.modalTimeValue}>
+                <Text style={[styles.modalTimeValue,{color:'#FF6B4F'}]}>
                   {selectedGame?.closeTime}
                 </Text>
               </View>
               <View style={styles.modalTimeRow}>
                 <Text style={styles.modalTimeLabel}>Close BID Last Time</Text>
-                <Text style={styles.modalTimeValue}>
+                <Text style={[styles.modalTimeValue,{color:'#FF6B4F'}]}>
                   {selectedGame?.closeTime}
                 </Text>
               </View>

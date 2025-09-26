@@ -38,10 +38,11 @@ export const styles = StyleSheet.create({
     height:40
   },
   title: {
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 20,
+    fontWeight: 'bold',
     color: RED,
     letterSpacing: 0.4,
+    marginLeft:15
   },
 
   welcomeBanner: {
