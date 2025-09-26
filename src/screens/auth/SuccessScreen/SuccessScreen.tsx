@@ -25,7 +25,7 @@ const SuccessScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const onPress = () => {
     if (type === 'signup') {
-      navigation.navigate('MainTabs');
+      navigation.navigate('LoginWithMPINScreen');
     } else {
       navigation.goBack();
     }
@@ -36,7 +36,7 @@ const SuccessScreen: React.FC<Props> = ({ navigation, route }) => {
       console.log('Setting timeout for navigation to MainTabs');
       const t = setTimeout(() => {
         console.log('Navigating to MainTabs after 3 seconds');
-        navigation.navigate('MainTabs');
+        navigation.navigate('LoginWithMPINScreen');
       }, 3000);
       return () => clearTimeout(t);
     }

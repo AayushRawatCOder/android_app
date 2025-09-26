@@ -1,38 +1,27 @@
-// src/screens/auth/LoginWithMPINScreen/LoginWithMPINScreen.tsx - Welcome banner design
-import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  Alert,
-  TouchableOpacity,
-} from 'react-native';
+// src/screens/auth/LoginWithMPINScreen/LoginWithMPINScreen.tsx
+import React, { useState, useRef } from 'react';
+import { View, Text, TextInput, Alert, TouchableOpacity, Image } from 'react-native';
 import { styles } from './LoginWithMPINScreen.styles';
 import { NavigationProps } from '../../../types';
-import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import personicon from '../../../assets/icons/person.badge.shield.checkmark.fill (1).png'
+import WelcomeIcon from '../../../assets/icons/Welcome-1--Streamline-Brooklyn (2).png'
+import fingerprintIcon from '../../../assets/icons/fi-rs-fingerprint (1).png'
 
 const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [mpin, setMpin] = useState('');
-  const [loading, setLoading] = useState(false);
+  const inputRef = useRef<TextInput>(null);
 
-  const handleLogin = async () => {
+  const handleLogin = () => {
     if (!mpin) {
       Alert.alert('Error', 'Please enter your MPIN');
       return;
     }
-
     if (mpin.length !== 4) {
       Alert.alert('Error', 'MPIN must be exactly 4 digits');
       return;
     }
-
-    setLoading(true);
-
-    setTimeout(() => {
-      setLoading(false);
-      navigation.navigate('MainTabs');
-    }, 2000);
+    navigation.navigate('MainTabs');
   };
 
   const handleForgotMPIN = () => {
@@ -40,17 +29,12 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
   };
 
   const renderMPINBoxes = () => {
-    const boxes = [];
-    for (let i = 0; i < 4; i++) {
-      boxes.push(
-        <View key={i} style={styles.mpinBox}>
-          <Text style={styles.mpinBoxText}>
-            {mpin.length > i ? '*' : ''}
-          </Text>
-        </View>
-      );
-    }
-    return boxes;
+    const arr = new Array(4).fill(0);
+    return arr.map((_, i) => (
+      <TouchableOpacity key={i} style={styles.mpinBox} activeOpacity={0.8} onPress={() => inputRef.current?.focus()}>
+        <Text style={styles.mpinBoxText}>{mpin.length > i ? '•' : ''}</Text>
+      </TouchableOpacity>
+    ));
   };
 
   return (
@@ -58,17 +42,14 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
       <View style={styles.content}>
         <View style={styles.header}>
           <View style={styles.iconContainer}>
-            <Text style={styles.icon}>👤</Text>
+            <Image source={personicon} style={styles.icon}/>
           </View>
           <Text style={styles.title}>LOGIN</Text>
         </View>
 
         <View style={styles.welcomeBanner}>
           <View style={styles.bannerContent}>
-            <Text style={styles.bannerText}>WELCOME</Text>
-            <View style={styles.characterContainer}>
-              <Text style={styles.character}>🎉</Text>
-            </View>
+           <Image source={WelcomeIcon} style={styles.bannericon}/>
           </View>
         </View>
 
@@ -78,23 +59,23 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <View style={styles.mpinContainer}>
             {renderMPINBoxes()}
             <TextInput
+              ref={inputRef}
               style={styles.hiddenInput}
               value={mpin}
-              onChangeText={setMpin}
-              keyboardType="numeric"
+              onChangeText={(t) => setMpin(t.replace(/[^0-9]/g, '').slice(0, 4))}
+              inputMode="numeric"
+              keyboardType="number-pad"
               maxLength={4}
               autoFocus
             />
           </View>
 
           <View style={styles.buttonContainer}>
-            <Button
-              title="LOGIN"
-              onPress={handleLogin}
-              loading={loading}
-              variant="primary"
-              size="large"
-            />
+            <View style={styles.primaryButtonWrap}>
+              <TouchableOpacity style={styles.primaryButton} activeOpacity={0.9} onPress={handleLogin}>
+                <Text style={styles.primaryButtonText}>LOGIN</Text>
+              </TouchableOpacity>
+            </View>
           </View>
 
           <View style={styles.forgotContainer}>
@@ -105,17 +86,15 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
 
         <View style={styles.fingerprintContainer}>
-          <TouchableOpacity style={styles.fingerprintButton}>
-            <Text style={styles.fingerprintIcon}>👆</Text>
+          <TouchableOpacity style={styles.fingerprintButton} activeOpacity={0.85} onPress={() => inputRef.current?.focus()}>
+            <Image source={fingerprintIcon} style={styles.icon}/>
           </TouchableOpacity>
         </View>
 
-        <View style={styles.footerContainer}>
-          <Text style={styles.footerText}>
-            © 2025 SANA777 PVT. LLM All Rights Reserved.
-          </Text>
-        </View>
       </View>
+        <View style={styles.footerContainer}>
+          <Text style={styles.footerText}>© 2025 SANA777 PVT. LLM All Rights Reserved.</Text>
+        </View>
     </SafeAreaView>
   );
 };

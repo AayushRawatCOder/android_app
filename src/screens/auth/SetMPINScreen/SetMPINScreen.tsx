@@ -44,7 +44,7 @@ const SetMPINScreen: React.FC<Props> = ({ navigation }) => {
   const handleModalClose = () => {
     setShowSuccess(false);
     if (successType === 'signup') {
-      navigation.navigate('MainTabs');
+      navigation.navigate('LoginWithMPINScreen');
     }
   };
 

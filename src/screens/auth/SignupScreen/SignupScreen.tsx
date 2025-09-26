@@ -12,6 +12,7 @@ import {
 import { styles } from './SignupScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import PersonIcon from '../../../assets/icons/personfillbadgeplus.png';
+import MobileIcon from '../../../assets/icons/mobile (2).png';
 
 type Nav = { navigate: (screen: string, params?: any) => void };
 type Props = { navigation: Nav };
@@ -66,7 +67,7 @@ const SignupScreen: React.FC<Props> = ({ navigation }) => {
           <Text style={styles.subtitle}>Players You are Welcome in Sana777</Text>
 
           <View style={styles.inputWrapper}>
-            <Text style={styles.inputIcon}>📱</Text>
+            <Image source={MobileIcon} style={styles.inputIcon}/>
             <TextInput
               style={styles.input}
               placeholder="Enter Mobile Number"
