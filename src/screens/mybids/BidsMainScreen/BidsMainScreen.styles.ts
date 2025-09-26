@@ -168,8 +168,10 @@ arrowContainer: {
   elevation: 3,
 },
 arrowIcon: {
-  fontSize: 18,
+  fontSize: 20,
   color: '#0C0A1A',
+  lineHeight: 18, 
+  height: 18,  
 },
 
   footer: {

@@ -136,6 +136,8 @@ const JackpotResultHistory: React.FC = () => {
         </TouchableOpacity>
       </View>
 
+      <View style={styles.resultsContainer}>
+
       <FlatList
         data={results}
         renderItem={renderTimeResult}
@@ -143,7 +145,7 @@ const JackpotResultHistory: React.FC = () => {
         style={styles.resultsList}
         showsVerticalScrollIndicator={false}
       />
-
+</View>
       <Modal
         animationType="fade"
         transparent={true}

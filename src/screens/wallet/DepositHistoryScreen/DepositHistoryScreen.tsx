@@ -163,7 +163,7 @@ const DepositHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
               <Text style={styles.amountText}>₹ {deposit.amount.toFixed(1)}</Text>
             </View>
 
-            <View style={styles.divider} />
+            <View style={styles.dividerdashed} />
 
             <View style={styles.transactionDetails}>
               <View style={styles.detailRow}>

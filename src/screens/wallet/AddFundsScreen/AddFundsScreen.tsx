@@ -14,11 +14,16 @@ import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import WalletIcon from '../../../assets/icons/icon _wallet_.png';
 import historyIcon from '../../../assets/icons/history.png';
+import PersonIcon from '../../../assets/icons/person.fill (1).png';
 
-const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
+const AddFundsScreen: React.FC<NavigationProps> = ({ navigation,}) => {
   const [selectedAmount, setSelectedAmount] = useState<string>('');
   const [customAmount, setCustomAmount] = useState<string>('');
   const [loading, setLoading] = useState(false);
+
+    const userBalance = 1000.0;
+  const userName = '@Karan';
+  const userPhone = '+91 8645672467';
 
   const quickAmounts = [
     { label: '₹500', value: '500' },
@@ -92,27 +97,23 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </TouchableOpacity>
       </View>
 
-      <View style={styles.userInfo}>
-        <View style={styles.userDetails}>
-          <View style={styles.userAvatar}>
-            <Image
-              source={require('../../../assets/icons/person.fill.png')} // Update with your actual path
-              style={styles.userAvatarImage}
-              resizeMode="cover"
-            />
+<View style={styles.userInfo}>
+          <View style={styles.userDetails}>
+            <View style={styles.userAvatar}>
+              <Image source={PersonIcon} style={styles.illusImage} />
+            </View>
+            <View style={styles.userTextContainer}>
+              <Text style={styles.userName}>{userName}</Text>
+              <Text style={styles.userPhone}>{userPhone}</Text>
+            </View>
           </View>
-          <View style={styles.userTextContainer}>
-            <Text style={styles.userName}>@Karan</Text>
-            <Text style={styles.userPhone}>+91 8645672467</Text>
+          <View style={styles.balanceContainer}>
+            <View style={styles.walletIconContainer}>
+              <Image source={WalletIcon} style={styles.illusImage} />
+            </View>
+            <Text style={styles.balanceText}>₹{userBalance}</Text>
           </View>
         </View>
-        <View style={styles.balanceContainer}>
-          <View style={styles.walletIconContainer}>
-            <Image source={WalletIcon} style={styles.illusImage} />
-          </View>
-          <Text style={styles.balanceText}>₹{1000}</Text>
-        </View>
-      </View>
 
       <View style={styles.content}>
         <View style={styles.amountGrid}>

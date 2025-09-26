@@ -15,7 +15,6 @@ const MarketResultHistory: React.FC = () => {
   const route = useRoute();
   const navigation = useNavigation();
 
-  // Access the props passed from the previous screen
   const { title, subtitle, icon, backgroundColor } = route.params as { 
     id: string;
     title: string;
@@ -24,7 +23,7 @@ const MarketResultHistory: React.FC = () => {
     backgroundColor: string;
   };
 
-  const [selectedDate] = useState('04/07/2025');
+  const [selectedDate, setSelectedDate] = useState('04/07/2025');
   const [marketResults] = useState<MarketResult[]>([
     { id: '1', name: 'KRANTI MORNING', number: '123-65-456' },
     { id: '2', name: 'KALYANI MORNING', number: '123-65-456' },
@@ -40,6 +39,7 @@ const MarketResultHistory: React.FC = () => {
 
   const [modalVisible, setModalVisible] = useState(false);
   const [currentDate, setCurrentDate] = useState(new Date(2025, 7, 3));
+  const [selectedDay, setSelectedDay] = useState(3);
 
   const getDaysInMonth = (date: Date) => {
     return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
@@ -81,6 +81,15 @@ const MarketResultHistory: React.FC = () => {
     });
   };
 
+  const handleDateSelect = (day: number) => {
+    if (day) {
+      setSelectedDay(day);
+      const newDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+      const formattedDate = `${String(day).padStart(2, '0')}/${String(currentDate.getMonth() + 1).padStart(2, '0')}/${currentDate.getFullYear()}`;
+      setSelectedDate(formattedDate);
+    }
+  };
+
   const renderMarketResult = ({ item }: { item: MarketResult }) => (
     <View style={styles.resultRow}>
       <Text style={styles.marketName}>{item.name}</Text>
@@ -91,7 +100,7 @@ const MarketResultHistory: React.FC = () => {
   );
 
   const renderCalendarDay = (day: number | null, index: number) => {
-    const isSelected = day === 3;
+    const isSelected = day === selectedDay;
     const isToday = day === 5;
 
     return (
@@ -103,6 +112,7 @@ const MarketResultHistory: React.FC = () => {
           isToday && styles.todayDay
         ]}
         disabled={!day}
+        onPress={() => handleDateSelect(day)}
       >
         <Text style={[
           styles.calendarDayText,
@@ -119,7 +129,6 @@ const MarketResultHistory: React.FC = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        {/* Added onPress handler to navigate back */}
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Text style={styles.backIcon}>←</Text>
         </TouchableOpacity>
@@ -136,13 +145,15 @@ const MarketResultHistory: React.FC = () => {
         </TouchableOpacity>
       </View>
 
-      <FlatList
-        data={marketResults}
-        renderItem={renderMarketResult}
-        keyExtractor={(item) => item.id}
-        style={styles.resultsList}
-        showsVerticalScrollIndicator={false}
-      />
+      <View style={styles.resultsContainer}>
+        <FlatList
+          data={marketResults}
+          renderItem={renderMarketResult}
+          keyExtractor={(item) => item.id}
+          style={styles.resultsList}
+          showsVerticalScrollIndicator={false}
+        />
+      </View>
 
       <Modal
         animationType="fade"
@@ -153,7 +164,7 @@ const MarketResultHistory: React.FC = () => {
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.calendarHeader}>
-              <Text style={styles.calendarTitle}>Mon, Aug 3</Text>
+              <Text style={styles.calendarTitle}>Mon, Aug {selectedDay}</Text>
             </View>
             
             <View style={styles.calendarNavigation}>

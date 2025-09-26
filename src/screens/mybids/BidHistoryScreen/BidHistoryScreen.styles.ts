@@ -190,7 +190,10 @@ export const styles = StyleSheet.create({
     color: '#2B3440',
     marginBottom: 12,
   },
-  checkboxRow: { flexDirection: 'row', justifyContent: 'space-around' },
+  checkboxRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around'
+  },
   checkboxGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -207,11 +210,27 @@ export const styles = StyleSheet.create({
     height: 18,
     borderWidth: 2,
     borderColor: '#E0E6EC',
+    backgroundColor: '#FFFFFF',
     borderRadius: 3,
     marginRight: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  checked: { backgroundColor: '#D2042D', borderColor: '#D2042D' },
-  checkboxLabel: { fontSize: 14, color: '#2B3440' },
+  checked: {
+    borderColor: '#D2042D',
+    backgroundColor: '#D2042D',
+  },
+  checkboxLabel: {
+    fontSize: 14,
+    color: '#2B3440'
+  },
+  checkIcon: {
+  fontSize: 14,
+  color: '#FFFFFF',
+  lineHeight: 14, 
+  textAlignVertical: 'center', 
+  includeFontPadding: false,
+  },
   gamesGrid: { flexDirection: 'row', flexWrap: 'wrap' },
   gameCheckbox: {
     flexDirection: 'row',

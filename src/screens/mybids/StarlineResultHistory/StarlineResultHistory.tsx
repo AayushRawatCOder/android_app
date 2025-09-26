@@ -133,7 +133,7 @@ const StarlineResultHistory: React.FC = () => {
           <Text style={styles.dateButtonText}>{selectedDate}</Text>
         </TouchableOpacity>
       </View>
-
+       <View style={styles.resultsContainer}>
       <FlatList
         data={results}
         renderItem={renderTimeResult}
@@ -141,7 +141,7 @@ const StarlineResultHistory: React.FC = () => {
         style={styles.resultsList}
         showsVerticalScrollIndicator={false}
       />
-
+    </View>
       <Modal
         animationType="fade"
         transparent={true}

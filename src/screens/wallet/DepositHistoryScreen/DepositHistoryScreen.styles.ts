@@ -113,10 +113,19 @@ export const styles = StyleSheet.create({
     marginHorizontal: 20,
     marginBottom: 15,
   },
+    dividerdashed: {
+    borderBottomWidth: 1, 
+    borderBottomColor: '#000', 
+    borderStyle: 'dashed', 
+    marginHorizontal: 15,
+    height: 0, 
+    backgroundColor: 'transparent',
+},
   transactionDetails: {
     paddingHorizontal: 20,
     paddingBottom: 20,
-    columnGap:80
+    columnGap:80,
+    marginTop:10
   },
   detailRow: {
     flexDirection: 'row',
@@ -125,12 +134,12 @@ export const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 13,
-    color: '#999',
+    color: '#000',
     flex: 1,
   },
     detailLabelRight: {
     fontSize: 13,
-    color: '#999',
+    color: '#000',
     flex: 1,
     textAlign: 'right',
   },
