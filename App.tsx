@@ -99,6 +99,13 @@ import DigitOneResultHistory from './src/screens/mybids/DigitOneResultHistory/Di
 import JackpotResultHistory from './src/screens/mybids/JackpotResultHistory/JackpotResultHistory';
 import StarlineResultHistory from './src/screens/mybids/StarlineResultHistory/StarlineResultHistory';
 import HelpSupportScreen2 from './src/screens/support/HelpSupportScreen/HelpSupportScreen2';
+import JackportDashboard from './src/screens/profile/JackportDashboard';
+import JackpotTimeSlotDashboard from './src/screens/profile/JackportDashboard/JackpotTimeSlotDashboard';
+import JodiDigitScreen from './src/screens/profile/JackportDashboard/JodiDigitScreen';
+import JodiDigitBulkScreen from './src/screens/profile/JackportDashboard/JodiDigitBulkScreen';
+import GroupJodiScreen from './src/screens/profile/JackportDashboard/GroupJodi';
+import HalfRedJodiScreen from './src/screens/profile/JackportDashboard/HalfRedJodiScreen';
+import FullRedJodiScreen from './src/screens/profile/JackportDashboard/FullRedJodiScreen';
 
 // CORRECTED: Fix the import path for BidHistoryScreen
 
@@ -324,6 +331,40 @@ const App: React.FC = () => {
             <Stack.Screen
               name="DigitOneDashboard"
               component={DigitOneDashboard}
+            />
+            <Stack.Screen
+              name="JackportDashboard"
+              component={JackportDashboard}
+            />
+            <Stack.Screen
+              name="JackpotTimeSlotDashboard"
+              component={JackpotTimeSlotDashboard}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="JodiDigitScreen"
+              component={JodiDigitScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="JodiDigitBulkScreen"
+              component={JodiDigitBulkScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="GroupJodiScreen"
+              component={GroupJodiScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="HalfRedJodiScreen"
+              component={HalfRedJodiScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="FullRedJodiScreen"
+              component={FullRedJodiScreen}
+              options={{ headerShown: false }}
             />
             <Stack.Screen
               name="TimeSlotDashboard"

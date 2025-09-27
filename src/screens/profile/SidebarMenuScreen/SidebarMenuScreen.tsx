@@ -118,6 +118,7 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
   { id: 66, title: 'Change MPIN', icon: unlockIcon, screen: 'ChangeMPIN' }, // Unique to second list, assigned a new arbitrary ID
   { id: 100, title: 'Log Out', icon: logoutIcon, screen: 'Logout' }, // Unique to second list, assigned a new arbitrary ID
   { id: 101, title: 'DigitOneDashboard', icon: settingsIcon, screen: 'DigitOneDashboard' }, // Unique to second list, assigned a new arbitrary ID
+  { id: 103, title: 'JackportDashboard', icon: '☰Icon', screen: 'JackportDashboard' },
 
   // Miscellaneous (Based on first list, unique/different screens)
   { id: 15, title: 'Charts', icon: chartIcon, screen: 'ChartsScreen' }, // Matches 'Charts'
