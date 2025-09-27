@@ -62,7 +62,7 @@ const JackportDashboard: React.FC<NavigationProps> = ({ navigation }) => {
       : gamesData.filter(game => game.slot === activeSlot);
 
   const handleGamePress = (game: any) => {
-    navigation.navigate('TimeSlotDashboard', { time: game.time, game });
+    navigation.navigate('JackpotTimeSlotDashboard', { time: game.time, game });
   };
 
   const handlePlayPress = (game: any) => {
