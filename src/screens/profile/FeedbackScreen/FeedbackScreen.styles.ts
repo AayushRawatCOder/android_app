@@ -30,8 +30,8 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   backText: {
-    fontSize: 18,
-    fontWeight: 400,
+    fontSize: 20,
+    fontWeight: 'bold',
     color: '#FFFFFF',
     letterSpacing: 1,
   },

@@ -1,4 +1,3 @@
-// src/screens/profile/ReferEarnScreen/ReferEarnScreen.tsx
 import React from 'react';
 import {
   View,
@@ -9,11 +8,16 @@ import {
   Clipboard,
   Alert,
   Image,
+  StyleSheet
 } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient'; 
+
 import { styles } from './ReferEarnScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../../../components/common/Button';
+import appsIcon from '../../../assets/icons/fi-rr-apps.png';
+import giftIcon from '../../../assets/icons/gift.fill.png';
 
 const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const referralCode = 'SATTA2024';
@@ -45,19 +49,16 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
       number: '1',
       title: 'Share Your Code',
       description: 'Send your referral code to friends',
-      color: '#D70F2F'
     },
     {
       number: '2',
       title: 'Friend Joins',
       description: 'They sign up using your code',
-      color: '#D70F2F'
     },
     {
       number: '3',
       title: 'Earn Rewards',
       description: 'Get ₹100 when they make first deposit',
-      color: '#D70F2F'
     }
   ];
 
@@ -70,17 +71,21 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.backText}>REFER & EARN</Text>
+      <View
+        style={styles.header}
+      >
+        <View style={styles.headerContent}>
+          <View style={styles.iconContainer}>
+            <Image source={appsIcon} style={styles.illusImage} />
+          </View>
+          <Text style={styles.headerTitle}>REFER & EARN</Text>
+        </View>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.heroSection}>
           <View style={styles.giftIcon}>
-            <Text style={styles.giftText}>🎁</Text>
+            <Image source={giftIcon} style={styles.giftText}/>
           </View>
           <Text style={styles.heroTitle}>Invite Friends & Win Big!</Text>
           <Text style={styles.heroSubtitle}>
@@ -88,7 +93,11 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </Text>
         </View>
 
-        <View style={styles.referralCodeSection}>
+        <LinearGradient
+        colors={['#D2042D', '#EA5976']}
+        start={{ x: 0, y: 0.5 }}
+        end={{ x: 1, y: 0.5 }}
+        style={styles.referralCodeSection}>
           <Text style={styles.codeLabel}>Your Referral Code</Text>
           <View style={styles.codeContainer}>
             <Text style={styles.codeText}>{referralCode}</Text>
@@ -97,13 +106,13 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
               <Text style={styles.copyText}>Copy</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </LinearGradient>
 
         <View style={styles.stepsSection}>
           <Text style={styles.stepsTitle}>How it Works</Text>
           {steps.map((step) => (
             <View key={step.number} style={styles.stepItem}>
-              <View style={[styles.stepNumber, { backgroundColor: step.color }]}>
+              <View style={styles.stepNumber}>
                 <Text style={styles.stepNumberText}>{step.number}</Text>
               </View>
               <View style={styles.stepContent}>
@@ -123,8 +132,7 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 style={[styles.shareButton, { backgroundColor: option.color }]}
                 onPress={() => handleShare(option.platform)}
               >
-                {/* <Text style={styles.shareIcon}>{option.icon}</Text> */}
-                <Image source={option.icon} style={{ width: 24, height: 30}} />
+                <Image source={option.icon} style={styles.shareIconImage} />
                 <Text style={styles.shareName}>{option.name}</Text>
               </TouchableOpacity>
             ))}

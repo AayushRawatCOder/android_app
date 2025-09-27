@@ -1,4 +1,3 @@
-// src/screens/profile/GameRateScreen/GameRateScreen.styles.ts
 import { StyleSheet, Dimensions } from 'react-native';
 
 const { width } = Dimensions.get('window');
@@ -6,42 +5,33 @@ const { width } = Dimensions.get('window');
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#E8F4F0', // Light mint green background
+    backgroundColor: '#E6F0EB',
   },
   header: {
-    backgroundColor: '#DC2626', // Red header background
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
+    flexDirection: "row",
+    alignItems: 'flex-end',
+    backgroundColor: "#D32F2F",
+    paddingVertical: 14,
+    paddingHorizontal: 12,
+    height:90
   },
   backButton: {
-    marginRight: 16,
-    padding: 4,
+    marginRight: 8,
   },
   backIcon: {
     fontSize: 20,
-    color: '#FFFFFF',
-    fontWeight: 'bold',
+    color: '#fff',
+    fontWeight:'bold'
   },
   headerTitle: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: 'bold',
-    color: '#FFFFFF',
-    letterSpacing: 0.5,
+    color: '#fff',
+    textTransform: 'uppercase',
   },
   content: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    marginTop: 8,
+    padding: 12,
   },
   scrollView: {
     flex: 1,
@@ -50,47 +40,34 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   rateCard: {
-    backgroundColor: '#FFFFFF',
-    marginHorizontal: 16,
-    marginVertical: 4,
-    paddingVertical: 16,
-    paddingHorizontal: 16,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    marginBottom: 12,
+    padding: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
     shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 0 },
+    shadowRadius: 4,
+    elevation: 8,
+    height:80
   },
   rateIconContainer: {
-    marginRight: 16,
+    marginRight: 12,
   },
   rateIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#DC2626', // Red background for icon
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#D32F2F',
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#DC2626',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 4,
   },
-  rupeeSymbol: {
-    fontSize: 20,
-    color: '#FFFFFF',
-    fontWeight: 'bold',
+  rupeeImage: {
+    width: 24,
+    height: 24,
+    tintColor: '#fff',
   },
   rateContent: {
     flex: 1,
@@ -100,27 +77,21 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#1F2937',
-    marginBottom: 4,
-    lineHeight: 22,
   },
   rateDescription: {
-    fontSize: 13,
+    fontSize: 12,
     color: '#6B7280',
-    lineHeight: 18,
-    fontWeight: '400',
   },
-  arrowContainer: {
+arrowContainer: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: '#14011C33',
     justifyContent: 'center',
     alignItems: 'center',
   },
   rateArrow: {
     fontSize: 20,
-    color: '#9CA3AF',
-    fontWeight: '300',
+    color: '#000',
   },
-  rupeeImage: {
-  width: 24,
-  height: 24,
-  tintColor: '#FFFFFF', // Makes the image white
-},
 });

@@ -9,10 +9,14 @@ export const styles = StyleSheet.create({
 
   // Header Styles
   header: {
-    backgroundColor: '#DC143C',
+    backgroundColor: '#D2042D',
     paddingHorizontal: 16,
-    paddingVertical: 12,
-    height: 60,
+    paddingTop: 10,
+    paddingBottom: 14,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    height: 90,
   },
   backButton: {
     flexDirection: 'row',
@@ -26,7 +30,7 @@ export const styles = StyleSheet.create({
   },
   backText: {
     color: '#FFFFFF',
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
   },
 

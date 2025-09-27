@@ -1,20 +1,17 @@
-// src/screens/profile/SettingsScreen/SettingsScreen.styles.ts
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#E6F0EB", // light background like in screenshot
+    backgroundColor: "#E6F0EB",
   },
-
-  // ===== HEADER =====
   header: {
     flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#D32F2F", // red top bar
+    alignItems: 'flex-end',
+    backgroundColor: "#D32F2F",
     paddingVertical: 14,
     paddingHorizontal: 12,
-    justifyContent: "space-between",
+    height:90
   },
   backIcon: {
     fontSize: 20,
@@ -22,7 +19,7 @@ export const styles = StyleSheet.create({
     marginRight: 8,
   },
   headerTitle: {
-    fontSize: 16,
+    fontSize: 20,
     fontWeight: "bold",
     color: "#fff",
     textTransform: "uppercase",
@@ -30,18 +27,13 @@ export const styles = StyleSheet.create({
   placeholder: {
     width: 20,
   },
-
-  // ===== CONTENT =====
   content: {
     flex: 1,
     padding: 12,
   },
-
-  // ===== CARD CONTAINERS =====
   card: {
     backgroundColor: "#fff",
     borderRadius: 8,
-    paddingVertical: 10,
     marginBottom: 14,
     shadowColor: "#000",
     shadowOpacity: 0.05,
@@ -59,8 +51,6 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 8,
     fontSize: 14,
   },
-
-  // ===== ROWS =====
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -74,8 +64,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: "#333",
   },
-
-  // ===== EXPANDABLE =====
   expandHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -88,6 +76,10 @@ export const styles = StyleSheet.create({
   expandTitle: {
     fontSize: 14,
     fontWeight: "600",
+    color: "#fff",
+  },
+  expandIcon: {
+    fontSize: 14,
     color: "#fff",
   },
 });

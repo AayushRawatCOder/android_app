@@ -5,10 +5,14 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { styles } from './SetReminderScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
+import moonIcon from '../../../assets/icons/moon.png'
+import sunIcon from '../../../assets/icons/sun (1).png'
+import sunriseIcon from '../../../assets/icons/sunrise-svgrepo-com 1.png'
 
 const SetReminderScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [morningGamesEnabled, setMorningGamesEnabled] = useState(true);
@@ -106,7 +110,7 @@ const SetReminderScreen: React.FC<NavigationProps> = ({ navigation }) => {
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.section}>
           <TouchableOpacity style={styles.sectionHeader} onPress={toggleMorningGames}>
-            <Text style={styles.sectionIcon}>🌅</Text>
+            <Image source={moonIcon} style={styles.sectionIcon}/>
             <Text style={styles.sectionTitle}>MORNING GAMES</Text>
             {renderToggle(morningGamesEnabled)}
           </TouchableOpacity>
@@ -121,7 +125,7 @@ const SetReminderScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
         <View style={styles.section}>
           <TouchableOpacity style={styles.sectionHeader} onPress={toggleDayGames}>
-            <Text style={styles.sectionIcon}>☀️</Text>
+            <Image source={sunIcon} style={styles.sectionIcon}/>
             <Text style={styles.sectionTitle}>DAY GAMES</Text>
             {renderToggle(dayGamesEnabled)}
           </TouchableOpacity>
@@ -139,7 +143,7 @@ const SetReminderScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
         <View style={styles.section}>
           <TouchableOpacity style={styles.sectionHeader} onPress={toggleNightGames}>
-            <Text style={styles.sectionIcon}>🌙</Text>
+            <Image source={sunriseIcon} style={styles.sectionIcon}/>
             <Text style={styles.sectionTitle}>NIGHT GAMES</Text>
             {renderToggle(nightGamesEnabled)}
           </TouchableOpacity>

@@ -1,24 +1,17 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  Alert,
-  ImageBackground,
-  Image,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Image, Modal } from 'react-native';
 import { styles } from './OffersScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../../../components/common/Button';
+import LinearGradient from 'react-native-linear-gradient';
+import historyIcon from '../../../assets/icons/clock.arrow.circlepath.png';
+import bellIcon from '../../../assets/icons/icon _bell_ (1).png';
 
 const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [selectedTab, setSelectedTab] = useState('All Offers');
-
-  const tabs = ['All Offers', 'Bonus', 'Cashback'];
-
-  const offers = [
+  const [selectedOffer, setSelectedOffer] = useState(null);
+  const [offersState, setOffersState] = useState([
     {
       id: '1',
       type: 'First Deposit Bonus',
@@ -26,10 +19,11 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       description: 'Get 100% match bonus',
       minAmount: 'Min ₹1',
       maxAmount: 'Max ₹5,000',
-      color: '#4CAF50',
-      bgColor: '#E8F5E8',
+      color: '#16A34A',
+      bgColor: ['#16A34A', '#4ADE80'],
       status: 'NEW',
-      claimed: false
+      claimed: false,
+      detailedDescription: 'Sign up and make your first-ever deposit.\nDeposit amount must be between ₹1 and ₹5000.\nYou receive 100% bonus instantly (e.g., deposit ₹2,000 and get ₹2,000 bonus).\nBonus can be used as per platform terms (e.g., gameplay, wagering).\nAvailable only once per user and for a limited time.'
     },
     {
       id: '2',
@@ -38,10 +32,11 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       description: 'Get 100% bonus on first deposit',
       minAmount: 'Min ₹1',
       maxAmount: 'Max ₹5000',
-      color: '#FF5722',
-      bgColor: '#FFE8E1',
+      color: '#EE5A24',
+      bgColor: ['#EE5A24', '#FF6B6B'],
       status: 'HOT',
-      claimed: false
+      claimed: false,
+      detailedDescription: 'Sign up as a new user.\nMake your first deposit between ₹1 and ₹5,000.\nGet Up to 100% bonus added to your account.\nBonus is credited immediately after your deposit.\nThis offer is valid only per user and only on the first deposit.'
     },
     {
       id: '3',
@@ -50,14 +45,15 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       description: 'Earn 10% for first Deposit every person.',
       minAmount: 'Min ₹100',
       maxAmount: 'Max ₹5000',
-      color: '#2196F3',
-      bgColor: '#E3F2FD',
+      color: '#0ABDE3',
+      bgColor: ['#0ABDE3', '#48DBFB'],
       status: 'NEW',
-      claimed: false
+      claimed: false,
+      detailedDescription: 'Share your unique referral link with friends.\nWhen they sign up and make their first deposit, you get 10% of that amount.\n(e.g., if they deposit ₹5,000, you get ₹500)\nThere\'s no limit to how many people you can refer.\nYour bonus is credited once their first deposit is successful.\nBoth you and your friend benefit - win-win!'
     }
-  ];
+  ]);
 
-  const claimedOffers = [
+  const [claimedOffersState, setClaimedOffersState] = useState([
     {
       id: '4',
       type: 'First Deposit Bonus',
@@ -68,51 +64,71 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       transactionType: 'Referral Type: Bonus Credit',
       status: 'Claimed'
     }
-  ];
+  ]);
+
+  const tabs = ['All Offers', 'Bonus', 'Cashback'];
 
   const handleBack = () => {
     navigation.goBack();
   };
 
-  const handleClaimOffer = (offerId: string) => {
-    Alert.alert('Offer Claimed', 'Congratulations! You have successfully claimed this offer.');
+  const handleClaimOffer = (offer: any) => {
+    setSelectedOffer(offer);
   };
 
-  const handleViewOffer = (offerId: string) => {
-    Alert.alert('Offer Details', 'View detailed terms and conditions for this offer.');
+  const handleOk = () => {
+    if (selectedOffer) {
+      setOffersState(prev => prev.map(o => o.id === selectedOffer.id ? {...o, claimed: true} : o));
+      setClaimedOffersState(prev => [...prev, {
+        id: selectedOffer.id,
+        type: selectedOffer.type,
+        percentage: selectedOffer.percentage,
+        amount: '₹100.0',
+        description: selectedOffer.description,
+        date: '27/09/2025',
+        transactionType: selectedOffer.type.includes('Refer') ? 'Referral Type: Bonus Credit' : 'Bonus Credit',
+        status: 'Claimed'
+      }]);
+    }
+    setSelectedOffer(null);
   };
 
   const renderOfferCard = (offer: any) => (
-    <View key={offer.id} style={[styles.offerCard, { backgroundColor: offer.bgColor }]}>
-      <View style={styles.offerHeader}>
-        <View style={styles.offerHeaderLeft}>
-          <Text style={[styles.offerType, { color: offer.color }]}>{offer.type}</Text>
-          <View style={[styles.statusBadge, { backgroundColor: offer.color }]}>
-            <Text style={styles.statusText}>{offer.status}</Text>
+    <View key={offer.id} style={styles.offerCardWrapper}>
+      <LinearGradient
+        colors={offer.bgColor}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.offerCard}
+      >
+        <View style={styles.offerHeader}>
+          <View style={styles.offerHeaderLeft}>
+            <Text style={[styles.offerType]}>{offer.type}</Text>
+            <View style={[styles.statusBadge, { backgroundColor: offer.color }]}>
+              <Text style={styles.statusText}>{offer.status}</Text>
+            </View>
+          </View>
+          <View style={styles.percentageContainer}>
+            <Text style={[styles.offerPercentage, { color: offer.color }]}>{offer.percentage}</Text>
           </View>
         </View>
-        <View style={styles.percentageContainer}>
-          <Text style={[styles.offerPercentage, { color: offer.color }]}>{offer.percentage}</Text>
+        <View style={styles.offerContent}>
+          <Text style={styles.offerDescription}>{offer.description}</Text>
+          <View style={styles.offerDetails}>
+            <Text style={styles.offerAmount}>{offer.minAmount}</Text>
+            <Text style={styles.offerAmount}>{offer.maxAmount}</Text>
+          </View>
+          <View style={styles.offerActions}>
+            <TouchableOpacity
+              style={[styles.claimButton, { backgroundColor: offer.color }]}
+              onPress={() => handleClaimOffer(offer)}
+              disabled={offer.claimed}
+            >
+              <Text style={styles.claimButtonText}>{offer.claimed ? 'Claimed' : 'Claim Now'}</Text>
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
-
-      <View style={styles.offerContent}>
-        <Text style={styles.offerDescription}>{offer.description}</Text>
-        
-        <View style={styles.offerDetails}>
-          <Text style={styles.offerAmount}>{offer.minAmount}</Text>
-          <Text style={styles.offerAmount}>{offer.maxAmount}</Text>
-        </View>
-
-        <View style={styles.offerActions}>
-          <TouchableOpacity 
-            style={[styles.claimButton, { backgroundColor: offer.color }]}
-            onPress={() => handleClaimOffer(offer.id)}
-          >
-            <Text style={styles.claimButtonText}>Claimed</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
+      </LinearGradient>
     </View>
   );
 
@@ -121,13 +137,11 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       <View style={styles.claimedHeader}>
         <Text style={styles.claimedDate}>{offer.date}</Text>
         <View style={styles.claimedBadge}>
-          <Text style={styles.claimedText}>Claimed</Text>
+          <Text style={styles.claimedText}>{offer.status}</Text>
         </View>
       </View>
-
       <Text style={styles.claimedAmount}>{offer.amount}</Text>
       <Text style={styles.claimedTransaction}>{offer.transactionType}</Text>
-
       <View style={styles.claimedActions}>
         <TouchableOpacity style={styles.expiredButton}>
           <Text style={styles.expiredText}>Expired</Text>
@@ -138,7 +152,6 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header with gradient background */}
       <View style={styles.headerContainer}>
         <View style={styles.header}>
           <TouchableOpacity style={styles.backButton} onPress={handleBack}>
@@ -150,44 +163,19 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
             </View>
           </TouchableOpacity>
           <TouchableOpacity style={styles.notificationIcon}>
-            <Text style={styles.bellIcon}>🔔</Text>
+            <Image source={bellIcon} style={styles.bellIcon} />
           </TouchableOpacity>
         </View>
       </View>
 
-      {/* Banner Section */}
       <View>
-        {/* <ImageBackground 
-          style={styles.banner}
-          imageStyle={styles.bannerImage}
-        >
-          <View style={styles.bannerContent}>
-            <View style={styles.bannerLeft}>
-              <View style={styles.giftIcon}>
-                <Text style={styles.giftEmoji}>🎁</Text>
-              </View>
-              <View style={styles.bannerTextContainer}>
-                <Text style={styles.bannerText}>Complete Download offers 🎉</Text>
-                <Text style={styles.bannerSubtext}>Earn Money Daily</Text>
-              </View>
-            </View>
-            <View style={styles.bannerRight}>
-              <View style={styles.coinsContainer}>
-                <Text style={styles.coinEmoji}>🪙</Text>
-                <Text style={styles.coinEmoji}>🪙</Text>
-                <Text style={styles.coinEmoji}>🪙</Text>
-              </View>
-            </View>
-          </View>
-        </ImageBackground> */}
         <Image
-      source={require('../../../assets/images/offer.png')} // **<-- Update the path to your offer.png file**
-      style={styles.headerImage}
-      resizeMode="cover" // Use 'cover' to fill the area, or 'contain' to show the whole image
-    />
+          source={require('../../../assets/images/offer.png')}
+          style={styles.headerImage}
+          resizeMode="cover"
+        />
       </View>
 
-      {/* Tabs Section */}
       <View style={styles.tabsContainer}>
         <View style={styles.tabsWrapper}>
           {tabs.map((tab) => (
@@ -203,17 +191,13 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
           ))}
         </View>
         <TouchableOpacity style={styles.timerIcon}>
-          <Text style={styles.timerText}>⏰</Text>
+          <Image source={historyIcon} style={styles.timerText} />
         </TouchableOpacity>
       </View>
 
-      {/* Content */}
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.sectionTitle}>Offers</Text>
-        
-        <View style={styles.offersContainer}>
-          {offers.map(renderOfferCard)}
-        </View>
+        <View style={styles.offersContainer}>{offersState.map(renderOfferCard)}</View>
 
         <Text style={styles.sectionTitle}>More Offers</Text>
         <View style={styles.moreOffersSection}>
@@ -244,12 +228,31 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Text style={styles.termItem}>• Management reserves the right to modify offers</Text>
         </View>
 
-        {/* Show claimed offers for user's reference */}
         <Text style={styles.sectionTitle}>Your Claimed Offers</Text>
-        {claimedOffers.map(renderClaimedOfferCard)}
-        
+        {claimedOffersState.map(renderClaimedOfferCard)}
         <View style={styles.bottomSpacing} />
       </ScrollView>
+
+      <Modal
+        visible={!!selectedOffer}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setSelectedOffer(null)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>{selectedOffer?.type}</Text>
+            </View>
+            <View style={styles.modalBody}>
+              <Text style={styles.modalDescription}>{selectedOffer?.detailedDescription}</Text>
+            </View>
+            <TouchableOpacity style={styles.okButton} onPress={handleOk}>
+              <Text style={styles.okButtonText}>OK</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };

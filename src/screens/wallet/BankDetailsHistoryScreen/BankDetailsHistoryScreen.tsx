@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { styles } from './BankDetailsHistoryScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -32,7 +31,6 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
       dateAdded: '19/06/2025 [ 11:18:10 PM ]',
       status: 'active',
       isVerified: true,
-      isVerified: true,
     },
     {
       id: '2',
@@ -42,8 +40,6 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
       ifscCode: 'IPOS0000001',
       dateAdded: '19/06/2025 [ 11:18:10 PM ]',
       status: 'disabled',
-      isVerified: true,
-    },
       isVerified: true,
     },
   ];

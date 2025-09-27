@@ -1,21 +1,24 @@
-// src/screens/support/CallSupportScreen/CallSupportScreen.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   TextInput,
-  Alert,
+  Image,
 } from 'react-native';
 import { styles } from './CallSupportScreen.styles';
 import { NavigationProps } from '../../../types';
-import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import GlobelIcon from '../../../assets/icons/fi-rr-world.png';
+import CallIcon from '../../../assets/icons/fi-rr-phone-call.png';
+
+type CallState = 'initial' | 'connecting' | 'connected' | 'ended';
 
 const CallSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [selectedLanguage, setSelectedLanguage] = useState('Select Language');
   const [phoneNumber, setPhoneNumber] = useState('+91 9876543210');
   const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
+  const [callState, setCallState] = useState<CallState>('initial');
 
   const languages = [
     'English',
@@ -33,16 +36,105 @@ const CallSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
   };
 
   const handleCallNow = () => {
-    navigation.navigate('CallingScreen', {
-      phoneNumber,
-      language: selectedLanguage,
-      callType: 'Deposit Related Issue'
-    });
+    setCallState('connecting');
+    setTimeout(() => {
+      setCallState('connected');
+      setTimeout(() => {
+        setCallState('ended');
+      }, 3000);
+    }, 2000);
+  };
+
+  const handleCancelRequest = () => {
+    setCallState('initial');
+  };
+
+  const handleEndCall = () => {
+    setCallState('initial');
   };
 
   const handleLanguageSelect = (language: string) => {
     setSelectedLanguage(language);
     setShowLanguageDropdown(false);
+  };
+
+  const renderButton = () => {
+    switch (callState) {
+      case 'connecting':
+        return (
+          <TouchableOpacity style={styles.cancelButton} onPress={handleCancelRequest}>
+            <Text style={styles.cancelButtonText}>CANCEL REQUEST</Text>
+          </TouchableOpacity>
+        );
+      case 'connected':
+        return (
+          <TouchableOpacity style={styles.endCallButton} onPress={handleEndCall}>
+            <Text style={styles.endCallButtonText}>END CALL</Text>
+          </TouchableOpacity>
+        );
+      case 'ended':
+        return null;
+      default:
+        return (
+          <TouchableOpacity style={styles.callButton} onPress={handleCallNow}>
+            <Text style={styles.callButtonText}>CALL ME NOW</Text>
+          </TouchableOpacity>
+        );
+    }
+  };
+
+  const renderStatusMessage = () => {
+    switch (callState) {
+      case 'connecting':
+        return (
+          <View style={styles.statusContainer}>
+            <View style={styles.statusRow}>
+              <View style={styles.statusIconGreen}>
+                <Text style={styles.checkIcon}>✓</Text>
+              </View>
+              <Text style={styles.statusTextGreen}>Connecting you to customer service</Text>
+            </View>
+            <Text style={styles.statusDescription}>
+              We are connecting you to customer service now.{'\n'}
+              When your phone rings, please answer it. If you{'\n'}
+              cannot accept the call anymore, feel free to cancel{'\n'}
+              the request below.
+            </Text>
+          </View>
+        );
+      case 'connected':
+        return (
+          <View style={styles.statusContainer}>
+            <View style={styles.statusRow}>
+              <View style={styles.statusIconGreen}>
+                <Text style={styles.checkIcon}>✓</Text>
+              </View>
+              <Text style={styles.statusTextGreen}>You are connected</Text>
+            </View>
+            <Text style={styles.statusDescription}>
+              If you believe this is a mistake, tap the End call{'\n'}
+              button
+            </Text>
+          </View>
+        );
+      case 'ended':
+        return (
+          <View style={styles.statusContainer}>
+            <View style={styles.statusRow}>
+              <View style={styles.statusIconRed}>
+                <Text style={styles.crossIcon}>×</Text>
+              </View>
+              <Text style={styles.statusTextRed}>Your call has ended</Text>
+            </View>
+            <Text style={styles.statusDescription}>
+              You may request another call if you have another{'\n'}
+              question or different issue.
+            </Text>
+          </View>
+        );
+      default:
+        return null;
+    }
   };
 
   return (
@@ -64,14 +156,17 @@ const CallSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Text style={styles.fieldLabel}>Preferred language</Text>
           <TouchableOpacity
             style={styles.dropdownButton}
-            onPress={() => setShowLanguageDropdown(!showLanguageDropdown)}
+            onPress={() => callState === 'initial' && setShowLanguageDropdown(!showLanguageDropdown)}
+            disabled={callState !== 'initial'}
           >
-            <Text style={styles.globeIcon}>🌐</Text>
-            <Text style={styles.dropdownText}>{selectedLanguage}</Text>
-            <Text style={styles.dropdownArrow}>▼</Text>
+            <View style={styles.globeIconContainer}>
+              <Image source={GlobelIcon} style={styles.globeIcon}/>
+            </View>
+            <Text style={[styles.dropdownText, callState !== 'initial' && styles.disabledText]}>{selectedLanguage}</Text>
+            <Text style={[styles.dropdownArrow, callState !== 'initial' && styles.disabledText]}>⌄</Text>
           </TouchableOpacity>
 
-          {showLanguageDropdown && (
+          {showLanguageDropdown && callState === 'initial' && (
             <View style={styles.dropdownMenu}>
               {languages.map((language) => (
                 <TouchableOpacity
@@ -87,24 +182,19 @@ const CallSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
           <Text style={styles.fieldLabel}>We will call you on this number</Text>
           <View style={styles.phoneInputContainer}>
-            <Text style={styles.phoneIcon}>📞</Text>
-            <TextInput
-              style={styles.phoneInput}
-              value={phoneNumber}
-              onChangeText={setPhoneNumber}
-              keyboardType="phone-pad"
-              editable={false}
-            />
+            <View style={styles.phoneIconContainer}>
+              <Image source={CallIcon} style={styles.phoneIcon}/>
+            </View>
+            <Text style={[styles.phoneText, callState !== 'initial' && styles.disabledText]}>{phoneNumber}</Text>
           </View>
         </View>
 
-        <View style={styles.buttonSection}>
-          <Button
-            title="CALL ME NOW"
-            onPress={handleCallNow}
-            variant="primary"
-            size="large"
-          />
+        {renderStatusMessage()}
+
+        <View style={styles.spacer} />
+
+        <View style={styles.buttonContainer}>
+          {renderButton()}
         </View>
 
         <View style={styles.disclaimer}>

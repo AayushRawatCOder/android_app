@@ -1,177 +1,136 @@
 // src/screens/support/CallingScreen/CallingScreen.styles.ts
-import { StyleSheet, Dimensions } from 'react-native';
-
-const { width, height } = Dimensions.get('window');
+import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#E8F4F0', // Light mint green background
+    backgroundColor: '#fff'
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: 'transparent',
+    paddingTop: 8,
+    paddingBottom: 6,
+    backgroundColor: 'transparent'
   },
   backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#DC2626', // Red background like in the image
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: '#CC0E2E',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 16,
+    marginRight: 14, 
+    textAlign:'center'
   },
   backIcon: {
     fontSize: 20,
     color: '#FFFFFF',
-    fontWeight: 'bold',
+    fontWeight:'bold'
   },
-  headerTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#6B7280',
-    letterSpacing: 0.5,
+  headerTitleWrap: {
+    flexDirection: 'column'
+  },
+  headerName: {
+    fontSize: 14,
+    color: '#111827',
+    fontWeight: '600'
+  },
+  headerStatus: {
+    fontSize: 12,
+    color: '#9CA3AF',
+    marginTop: 2
   },
   content: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-    marginTop: 8,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    paddingTop: 40,
+    marginTop: 10,
+    borderTopLeftRadius: 18,
+    borderTopRightRadius: 18,
+    paddingTop: 28,
     alignItems: 'center',
+    justifyContent: 'space-between'
   },
-  callInfo: {
-    alignItems: 'center',
-    marginBottom: 60,
-  },
-  callerName: {
-    fontSize: 24,
-    fontWeight: '600',
-    color: '#1F2937',
-    marginBottom: 8,
-  },
-  callStatus: {
-    fontSize: 16,
-    color: '#6B7280',
-    fontWeight: '400',
+  topSpacer: {
+    height: 4
   },
   logoContainer: {
-    flex: 1,
-    justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 100,
+    justifyContent: 'center'
   },
-  logoCircle: {
-    width: 160,
-    height: 160,
-    borderRadius: 80,
-    backgroundColor: '#F9FAFB',
+  logoRing: {
+    width: 220,
+    height: 220,
+    borderRadius: 110,
     borderWidth: 2,
     borderColor: '#E5E7EB',
-    justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
-  },
-  logoText: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#1F2937',
-    letterSpacing: 1,
+    justifyContent: 'center'
   },
   logo: {
-    width: 100,
-    height: 60,
-    resizeMode: 'contain',
-  },
-  controlsContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    paddingHorizontal: 60,
-    paddingBottom: 40,
-    width: '100%',
-  },
-  controlButton: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: '#374151',
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 4,
-  },
-  controlButtonActive: {
-    backgroundColor: '#059669',
-  },
-  speakerIcon: {
-    fontSize: 24,
-    color: '#FFFFFF',
-  },
-  muteIcon: {
-    fontSize: 24,
-    color: '#FFFFFF',
-  },
-  endCallButton: {
-    width: 64,
+    width: 160,
     height: 64,
-    borderRadius: 32,
-    backgroundColor: '#DC2626',
-    justifyContent: 'center',
+    resizeMode: 'contain'
+  },
+  bottomBarWrap: {
+    width: '100%',
     alignItems: 'center',
-    transform: [{ rotate: '135deg' }], // Rotate the phone icon
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
-    elevation: 8,
+    paddingBottom: 18
   },
-  endCallIcon: {
-    fontSize: 28,
-    color: '#FFFFFF',
-    transform: [{ rotate: '-135deg' }], // Counter-rotate the icon
-  },
-  endCallMessage: {
-    position: 'absolute',
-    bottom: 100,
-    left: 20,
-    right: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-    borderRadius: 12,
-    padding: 20,
+  bottomBar: {
+    width: '88%',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    paddingHorizontal: 18,
+    paddingVertical: 14,
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    shadowColor: '#000000',
+    shadowOpacity: 0.15,
+    shadowOffset: { width: 0, height: 6 },
+    shadowRadius: 10,
+    elevation: 8
   },
-  endCallText: {
-    fontSize: 18,
-    fontWeight: '600',
+  ctl: {
+    width: 54,
+    height: 54,
+    borderRadius: 27,
+    backgroundColor: '#0B0713',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  ctlIcon: {
+    fontSize: 20,
+    color: '#FFFFFF'
+  },
+  micCtl: {
+    width: 54,
+    height: 54,
+    borderRadius: 27,
+    backgroundColor: '#0B0713',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  micIcon: {
+    fontSize: 20,
+    color: '#FFFFFF'
+  },
+  endCtl: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: '#D80F2B',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  endIconWrap: {
+    transform: [{ rotate: '135deg' }]
+  },
+  endIcon: {
+    fontSize: 22,
     color: '#FFFFFF',
-    marginBottom: 8,
-    textAlign: 'center',
-  },
-  endCallSubtext: {
-    fontSize: 14,
-    color: '#D1D5DB',
-    textAlign: 'center',
-    lineHeight: 20,
-  },
-});
+    transform: [{ rotate: '-135deg' }]
+  }
+})

@@ -9,15 +9,12 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
-    paddingTop: Platform.OS === 'android' ? 25 : 0,
-    paddingBottom: 15,
-    paddingHorizontal: 16,
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
+    flexDirection: "row",
+    alignItems: 'flex-end',
+    backgroundColor: "#D32F2F",
+    paddingVertical: 14,
+    paddingHorizontal: 12,
+    height:90
   },
   backButton: {
     flexDirection: 'row',

@@ -100,7 +100,7 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
   { id: 14, title: 'VIP Rewards', icon: '👑Icon', screen: 'VIPRewardsScreen' }, // New ID/Title
   { id: 9, title: 'Refer & Earn', icon: '👥Icon', screen: 'ReferEarnScreen' }, // Shares screen with 'Share Application'
   { id: 8, title: 'Offers', icon: '🏷️Icon', screen: 'OffersScreen' }, // Matches 'Offers'
-  { id: 2, title: 'Enhanced Offers', icon: '🎁Icon', screen: 'EnhancedOffersScreen' }, // New ID/Title
+  // { id: 2, title: 'Enhanced Offers', icon: '🎁Icon', screen: 'EnhancedOffersScreen' }, // New ID/Title
   { id: 7, title: 'Notifications', icon: '🔔Icon', screen: 'NotificationsScreen' }, // New ID/Title
 
   // Settings & App Configuration (Based on first list)
@@ -112,7 +112,7 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
   // Help & Information (Based on first list)
   { id: 5, title: 'How to Play', icon: interrogationIcon, screen: 'HowToPlayScreen' }, // Matches 'How to play'
   { id: 3, title: 'Feedback', icon: likeIcon, screen: 'FeedbackScreen' }, // Matches 'Feedback'
-  { id: 1, title: 'About Screen', icon: PersonIcon, screen: 'AboutScreen' }, // Prioritizing 'About Screen' from the first list over 'About'
+  { id: 1, title: 'About', icon: PersonIcon, screen: 'AboutScreen' }, // Prioritizing 'About Screen' from the first list over 'About'
 
   // Unique Items from the Second List
   { id: 66, title: 'Change MPIN', icon: unlockIcon, screen: 'ChangeMPIN' }, // Unique to second list, assigned a new arbitrary ID
@@ -121,7 +121,7 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
 
   // Miscellaneous (Based on first list, unique/different screens)
   { id: 15, title: 'Charts', icon: chartIcon, screen: 'ChartsScreen' }, // Matches 'Charts'
-  { id: 12, title: 'Sidebar Menu', icon: '☰Icon', screen: 'SidebarMenuScreen' }, // New ID/Title
+  // { id: 12, title: 'Sidebar Menu', icon: '☰Icon', screen: 'SidebarMenuScreen' }, // New ID/Title
   { id: 13, title: 'Terms & Conditions', icon: taskIcon, screen: 'TermsConditionsScreen' }, // Matches 'Terms & Conditions'
 ];
 

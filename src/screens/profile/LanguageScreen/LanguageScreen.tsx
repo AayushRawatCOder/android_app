@@ -1,9 +1,8 @@
-// LanguageScreen.tsx
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, FlatList, StyleSheet, Alert } from "react-native";
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import { View, Text, TouchableOpacity, FlatList } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from "../../../types";
+
 
 const languages = [
   "English",
@@ -12,158 +11,135 @@ const languages = [
   "ગુજરાતી",
   "తెలుగు",
   "ಕನ್ನಡ",
-  "தமிழ்",
   "বাংলা",
   "Português",
-  "Español",
-  "Français",
-  "Deutsch",
-  "日本語",
-  "한국어",
-  "中文 (简体)",
-  "中文 (繁體)",
-  "Русский",
-  "اردو",
-  "فارسی",
-  "العربية",
 ];
 
-const LanguageScreen : React.FC<NavigationProps> = ({ navigation})=>{
+const LanguageScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [selectedLanguage, setSelectedLanguage] = useState("English");
 
-  const handleSave = () => {
-    // 👇 You can integrate i18n or AsyncStorage here
-    Alert.alert(`Language set to: ${selectedLanguage}`);
-  };
-
-   const handleBack = () => {
-    navigation.goBack();
-  };
-
   return (
-    <>
-     <SafeAreaView style={styles.safeArea}>
-    <View style={styles.container}>
-      {/* Header */}
+    <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-                  <Text style={styles.backIcon}>←</Text>
-                </TouchableOpacity>
-        <Text style={styles.headerText}>LANGUAGE</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Text style={styles.backIcon}>←</Text>
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>LANGUAGE</Text>
+        <View style={styles.placeholder} />
       </View>
 
-      {/* Card */}
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Language Setting</Text>
-        <FlatList
-          data={languages}
-          keyExtractor={(item) => item}
-          renderItem={({ item }) => (
-            <TouchableOpacity
-              style={styles.option}
-              onPress={() => setSelectedLanguage(item)}
-            >
-              <Text style={styles.optionText}>{item}</Text>
-              <Ionicons
-                name={
-                  selectedLanguage === item ? "radio-button-on" : "radio-button-off"
-                }
-                size={22}
-                color={selectedLanguage === item ? "#D70F2F" : "gray"}
-              />
-            </TouchableOpacity>
-          )}
-        />
+      <View style={styles.content}>
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Language Setting</Text>
+          <FlatList
+            data={languages}
+            keyExtractor={(item) => item}
+            renderItem={({ item }) => (
+              <TouchableOpacity
+                style={styles.option}
+                onPress={() => setSelectedLanguage(item)}
+              >
+                <Text style={styles.optionText}>{item}</Text>
+                <View style={[
+                  styles.radioCircle,
+                  selectedLanguage === item && styles.radioCircleSelected
+                ]}>
+                  {selectedLanguage === item && <View style={styles.radioDot} />}
+                </View>
+              </TouchableOpacity>
+            )}
+          />
+        </View>
       </View>
-
-      {/* Save Button */}
-      <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
-        <Text style={styles.saveButtonText}>Save</Text>
-      </TouchableOpacity>
-    </View>
-  </SafeAreaView>
-  </>
-);
+    </SafeAreaView>
+  );
 }
 
 export default LanguageScreen;
 
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#F5F5F5',
-  },
+
+import { StyleSheet } from "react-native";
+
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#E6F0EB",
   },
   header: {
-    backgroundColor: '#D70F2F',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    flexDirection: 'row',
-    alignItems:'flex-end',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    height:90,
-  },
-  backButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: 'flex-end',
+    backgroundColor: "#D32F2F",
+    paddingVertical: 14,
+    paddingHorizontal: 12,
+    height:90
   },
   backIcon: {
-    color: '#FFFFFF',
     fontSize: 20,
+    color: "#fff",
     marginRight: 8,
-    fontWeight: 'bold',
   },
-  headerText: {
-    fontSize: 18,
-    fontWeight: 400,
-    color: '#FFFFFF',
-    letterSpacing: 1,
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    color: "#fff",
+    textTransform: "uppercase",
+  },
+  placeholder: {
+    width: 20,
+  },
+  content: {
+    flex: 1,
+    padding: 12,
   },
   card: {
-    backgroundColor: "white",
+    backgroundColor: "#fff",
     borderRadius: 8,
-    marginTop: 15,
-    padding: 10,
-    flex: 1,
-    elevation: 4,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 3,
+    elevation: 2,
   },
   cardTitle: {
-    backgroundColor: "#D70F2F",
-    color: "white",
-    textAlign: "center",
+    backgroundColor: "#D32F2F",
+    color: "#fff",
+    fontWeight: "600",
     paddingVertical: 8,
-    borderRadius: 5,
-    fontWeight: "bold",
+    paddingHorizontal: 12,
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
     fontSize: 14,
+    textAlign: "center",
   },
   option: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingVertical: 12,
+    paddingHorizontal: 14,
     borderBottomWidth: 0.5,
     borderBottomColor: "#ddd",
   },
   optionText: {
-    fontSize: 15,
+    fontSize: 14,
     color: "#333",
   },
-  saveButton: {
-    backgroundColor: "#D70F2F",
-    paddingVertical: 14,
-    borderRadius: 8,
+  radioCircle: {
+    height: 20,
+    width: 20,
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: "#ddd",
     alignItems: "center",
-    marginTop: 15,
+    justifyContent: "center",
   },
-  saveButtonText: {
-    color: "white",
-    fontWeight: "bold",
-    fontSize: 16,
+  radioCircleSelected: {
+    borderColor: "#D32F2F",
+  },
+  radioDot: {
+    height: 10,
+    width: 10,
+    borderRadius: 5,
+    backgroundColor: "#D32F2F",
   },
 });

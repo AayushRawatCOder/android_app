@@ -1,4 +1,3 @@
-// src/screens/profile/GameRateScreen/GameRateScreen.tsx
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { styles } from './GameRateScreen.styles';
@@ -27,7 +26,7 @@ const gameRates = [
   {
     id: 'digitOne',
     title: 'Digit One Rate',
-    description: 'Review your digit rate with full details in one place',
+    description: 'Review your digit one rate with full details in one place',
     route: 'DigitOneRateScreen',
   },
 ];
@@ -35,7 +34,6 @@ const gameRates = [
 const GameRateScreen: React.FC<NavigationProps> = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
@@ -46,7 +44,6 @@ const GameRateScreen: React.FC<NavigationProps> = ({ navigation }) => {
         <Text style={styles.headerTitle}>GAME RATE</Text>
       </View>
 
-      {/* Content */}
       <View style={styles.content}>
         <ScrollView
           style={styles.scrollView}
@@ -61,9 +58,6 @@ const GameRateScreen: React.FC<NavigationProps> = ({ navigation }) => {
               activeOpacity={0.7}
             >
               <View style={styles.rateIconContainer}>
-                {/* <View style={styles.rateIcon}>
-                  <Text style={styles.rupeeSymbol}>₹</Text>
-                </View> */}
                 <View style={styles.rateIcon}>
                   <Image
                     source={require('../../../assets/icons/currency-inr.png')}

@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#333232ff',
+    borderColor: '#bdb9b9ff',
     borderRadius:20
   },
   
@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderColor: '#333232ff',
+    borderColor: '#bdb9b9ff',
   },
   
   timeText: {

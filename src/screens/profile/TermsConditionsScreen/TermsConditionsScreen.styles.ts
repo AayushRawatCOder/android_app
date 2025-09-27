@@ -32,8 +32,8 @@ export const styles = StyleSheet.create({
     marginRight: 12,
   },
   backText: {
-    fontSize: 18,
-    fontWeight: 400,
+    fontSize: 20,
+    fontWeight: 'bold',
     color: '#FFFFFF',
     letterSpacing: 1,
   },

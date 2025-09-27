@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList } from 'react-native';
-import { styles } from './ChartsScreen.styles';
+import { View, Text, TouchableOpacity, FlatList, Image } from 'react-native';
+import { styles } from './Otherchart.style';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
+import ChartIcon from '../../../assets/icons/line - chart 15.png';
 
 const marketData = [
   'KRANTI MORNING',
@@ -30,31 +31,42 @@ const MarketChart: React.FC<NavigationProps> = ({ navigation }) => {
         <View style={styles.placeholder} />
       </View>
 
-      <View style={styles.tabRow}>
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === 'jodi' && styles.activeTab]}
-          onPress={() => setActiveTab('jodi')}
-        >
-          <Text style={styles.tabText}>Jodi Chart</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === 'panel' && styles.activeTab]}
-          onPress={() => setActiveTab('panel')}
-        >
-          <Text style={styles.tabText}>Panel Chart</Text>
-        </TouchableOpacity>
-      </View>
-
-      <FlatList
-        data={marketData}
-        keyExtractor={(item, index) => item + index}
-        renderItem={({ item }) => (
-          <View style={styles.listItem}>
-            <Text style={styles.listIcon}>📊</Text>
-            <Text style={styles.listText}>{item}</Text>
+      <View style={styles.content}>
+        <View style={styles.tabContainer}>
+          <View style={styles.tabButtonsRow}>
+            <TouchableOpacity
+              style={[styles.tabButtonHalf, activeTab === 'jodi' && styles.activeTabButton]}
+              onPress={() => setActiveTab('jodi')}
+            >
+              <Text style={[styles.tabText, activeTab === 'jodi' && styles.activeTabText]}>Jodi Chart</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.tabButtonHalf, activeTab === 'panel' && styles.activeTabButton]}
+              onPress={() => setActiveTab('panel')}
+            >
+              <Text style={[styles.tabText, activeTab === 'panel' && styles.activeTabText]}>Panel Chart</Text>
+            </TouchableOpacity>
           </View>
-        )}
-      />
+        </View>
+
+        <View style={styles.listContainer}>
+          <FlatList
+            data={marketData}
+            keyExtractor={(item, index) => item + index}
+            renderItem={({ item }) => (
+              <TouchableOpacity style={styles.listItem}>
+                <View style={styles.iconContainer}>
+                  <View style={styles.chartIcon}>
+                    <Image source={ChartIcon} style={{ width: 24, height: 24, tintColor: '#fff' }} />
+                  </View>
+                </View>
+                <Text style={styles.listText}>{item}</Text>
+              </TouchableOpacity>
+            )}
+            showsVerticalScrollIndicator={false}
+          />
+        </View>
+      </View>
     </SafeAreaView>
   );
 };

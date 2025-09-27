@@ -1,4 +1,3 @@
-// src/screens/profile/SettingsScreen/SettingsScreen.styles.ts
 import { StyleSheet } from 'react-native';
 import { colors, fonts, dimensions } from '../../../constants';
 
@@ -8,39 +7,32 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   header: {
-    backgroundColor: '#D70F2F',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    flexDirection: 'row',
-    alignItems:'flex-end',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    height:90,
-  },
-  backButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: '#D70F2F',
+    paddingHorizontal: dimensions.padding.md,
+    paddingVertical: dimensions.padding.sm,
+    height: 64,
   },
-  backIcon: {
-    color: '#FFFFFF',
-    fontSize: 20,
-    marginRight: 8,
-    fontWeight: 'bold',
+  backButton: {
+    padding: dimensions.padding.sm,
   },
-  backButtonText: {
-    fontSize: 18,
-    fontWeight: 400,
+  headerTitleContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerTitle: {
+    fontSize: fonts.sizes.lg,
+    fontWeight: fonts.weights.bold,
     color: '#FFFFFF',
-    letterSpacing: 1,
   },
   content: {
     flex: 1,
+    paddingTop: dimensions.padding.sm,
   },
   settingSection: {
-    marginTop: dimensions.margin.lg,
+    marginBottom: dimensions.margin.lg,
   },
   sectionTitle: {
     fontSize: fonts.sizes.md,
@@ -55,9 +47,9 @@ export const styles = StyleSheet.create({
     borderRadius: dimensions.borderRadius.lg,
     shadowColor: colors.black,
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    elevation: 4,
   },
   settingItem: {
     borderBottomWidth: 1,
@@ -80,7 +72,6 @@ export const styles = StyleSheet.create({
     fontSize: fonts.sizes.md,
     fontWeight: fonts.weights.medium,
     color: colors.textPrimary,
-    marginBottom: dimensions.margin.xs,
   },
   settingSubtitle: {
     fontSize: fonts.sizes.sm,
@@ -89,11 +80,6 @@ export const styles = StyleSheet.create({
   },
   destructiveText: {
     color: colors.error,
-  },
-  settingArrow: {
-    fontSize: fonts.sizes.lg,
-    color: colors.textSecondary,
-    fontWeight: fonts.weights.bold,
   },
   appInfo: {
     alignItems: 'center',
@@ -108,5 +94,55 @@ export const styles = StyleSheet.create({
   lastUpdated: {
     fontSize: fonts.sizes.xs,
     color: colors.textSecondary,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: colors.white,
+    padding: dimensions.padding.lg,
+    borderRadius: dimensions.borderRadius.lg,
+    width: '80%',
+    alignItems: 'center',
+  },
+  modalTitle: {
+    fontSize: fonts.sizes.lg,
+    fontWeight: fonts.weights.bold,
+    color: colors.textPrimary,
+    marginBottom: dimensions.margin.md,
+  },
+  modalInput: {
+    width: '100%',
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+    borderRadius: dimensions.borderRadius.sm,
+    padding: dimensions.padding.sm,
+    fontSize: fonts.sizes.md,
+    marginBottom: dimensions.margin.md,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  modalButton: {
+    flex: 1,
+    alignItems: 'center',
+    padding: dimensions.padding.md,
+  },
+  modalConfirmButton: {
+    backgroundColor: '#D70F2F',
+    borderRadius: dimensions.borderRadius.sm,
+  },
+  modalButtonText: {
+    fontSize: fonts.sizes.md,
+    color: '#D70F2F',
+    fontWeight: fonts.weights.bold,
+  },
+  modalConfirmText: {
+    color: '#FFFFFF',
   },
 });

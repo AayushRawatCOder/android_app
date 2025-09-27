@@ -1,4 +1,3 @@
-// // src/screens/profile/OffersScreen/OffersScreen.styles.ts
 import { StyleSheet,Dimensions } from 'react-native';
 const screenWidth = Dimensions.get('window').width;
 
@@ -15,16 +14,21 @@ export const styles = StyleSheet.create({
   
   // Header Styles
   headerContainer: {
-    backgroundColor: '#E53E3E', // Red background matching the image
     paddingBottom: 10,
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 10,
-    paddingBottom: 5,
+  backgroundColor: '#D70F2F',
+  paddingHorizontal: 16,
+  paddingVertical: 12,
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'flex-end',
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.1,
+  shadowRadius: 4,
+  elevation: 3,
+  height: 80,
   },
   backButton: {
     flex: 1,
@@ -46,8 +50,8 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: 400,
+    fontSize: 20,
+    fontWeight: 'bold',
     color: '#FFFFFF',
     letterSpacing: 1,
   },
@@ -55,8 +59,8 @@ export const styles = StyleSheet.create({
     padding: 8,
   },
   bellIcon: {
-    fontSize: 20,
-    color: '#FFFFFF',
+    width:20,
+    height:20
   },
 
   // Banner Styles
@@ -129,6 +133,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderBottomWidth: 1,
     borderBottomColor: '#E0E0E0',
+    width:'100%'
   },
   tabsWrapper: {
     flexDirection: 'row',
@@ -154,10 +159,11 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
   },
   timerIcon: {
-    padding: 8,
+    padding: 4,
   },
   timerText: {
-    fontSize: 20,
+    width:28,
+    height:28,
   },
 
   // Content Styles
@@ -207,6 +213,7 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
     marginRight: 8,
     marginBottom: 4,
+    color:'#fff'
   },
   statusBadge: {
     paddingHorizontal: 8,
@@ -215,7 +222,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   statusText: {
-    color: '#FFFFFF',
+    color: '#fff',
     fontSize: 10,
     fontWeight: 'bold',
   },
@@ -232,7 +239,7 @@ export const styles = StyleSheet.create({
   },
   offerDescription: {
     fontSize: 14,
-    color: '#666666',
+    color: '#fff',
     marginBottom: 8,
     lineHeight: 18,
   },
@@ -243,7 +250,7 @@ export const styles = StyleSheet.create({
   },
   offerAmount: {
     fontSize: 12,
-    color: '#888888',
+    color: '#fff',
     fontWeight: '500',
   },
   offerActions: {
@@ -425,5 +432,55 @@ export const styles = StyleSheet.create({
   // Spacing
   bottomSpacing: {
     height: 20,
+  },
+
+  // Modal Styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    width: '80%',
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  modalHeader: {
+    backgroundColor: '#D70F2F',
+    padding: 10,
+    alignItems: 'center',
+  },
+  modalTitle: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  modalBody: {
+    padding: 15,
+  },
+  modalDescription: {
+    color: '#000',
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  okButton: {
+    backgroundColor: '#D70F2F',
+    padding: 10,
+    alignItems: 'center',
+    borderRadius: 20,
+    margin: 15,
+    width: '50%',
+    alignSelf: 'center',
+  },
+  okButtonText: {
+    color: '#fff',
+    fontWeight: 'bold',
   },
 });
