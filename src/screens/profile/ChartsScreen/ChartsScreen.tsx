@@ -10,7 +10,7 @@ import { styles } from './ChartsScreen.styles';
 import { NavigationProps } from '../../../types';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { SafeAreaView } from 'react-native-safe-area-context';
-// For arrow icon
+import ChartIcon from '../../../assets/icons/line - chart 15.png';
 
 const chartOptions = [
   {
@@ -42,20 +42,16 @@ const chartOptions = [
 const ChartsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          onPress={() => navigation.goBack()}
-          style={styles.backButton}
-        >
-          {/* <Ionicons name="arrow-back" size={22} color="#fff" /> */}
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>CHART</Text>
-        <View style={styles.placeholder} />
-      </View>
+     <View style={styles.header}>
+  <TouchableOpacity
+    onPress={() => navigation.goBack()}
+    style={styles.backButton}
+  >
+    <Text style={styles.backIcon}>←</Text>
+  </TouchableOpacity>
+  <Text style={styles.headerTitle}>CHART</Text>
+</View>
 
-      {/* List */}
       <FlatList
         data={chartOptions}
         keyExtractor={item => item.id}
@@ -64,21 +60,17 @@ const ChartsScreen: React.FC<NavigationProps> = ({ navigation }) => {
             style={styles.card}
             onPress={() => navigation.navigate(item.route)}
           >
-            {/* Left Icon */}
             <View style={styles.iconContainer}>
-              <Ionicons name="stats-chart" size={22} color="#fff" />
+              <Image source={ChartIcon} style={{ width: 24, height: 24, tintColor: '#fff' }} />
             </View>
 
-            {/* Title + Description */}
             <View style={styles.textContainer}>
               <Text style={styles.cardTitle}>{item.title}</Text>
               <Text style={styles.cardDescription}>{item.description}</Text>
             </View>
 
-            {/* Right Arrow */}
             <View style={styles.arrowContainer}>
-              {/* <Ionicons name="chevron-forward" size={20} color="#777" /> */}
-              <Text style={styles.backIcon}>›</Text>
+              <Text style={styles.arrowIcon}>›</Text>
             </View>
           </TouchableOpacity>
         )}

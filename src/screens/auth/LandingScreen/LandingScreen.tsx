@@ -38,7 +38,6 @@ const LandingScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
 
         <View style={styles.footerContainer}>
-          {/* <Text style={styles.footerText}>18+ Only</Text> */}
           <Text style={styles.versionText}>Version 1.3.0</Text>
           <Text style={styles.copyrightText}>Copyright © 2025 Sana777 PVT LTD</Text>
         </View>

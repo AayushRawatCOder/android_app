@@ -23,11 +23,12 @@ export const styles = StyleSheet.create({
   },
   backIcon: {
     color: '#fff',
-    fontSize: 18,
+    fontSize: 20,
+    fontWeight:'bold'
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: 400,
+    fontSize: 20,
+    fontWeight: 'bold',
     color: '#FFFFFF',
     letterSpacing: 1,
   },

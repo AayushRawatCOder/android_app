@@ -1,4 +1,3 @@
-// src/screens/profile/SettingsScreen/SettingsScreen.tsx
 import React, { useState } from "react";
 import {
   View,
@@ -11,7 +10,7 @@ import { styles } from "./NewSettingScreen.styles";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from "../../../types";
 
-const NewSettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
+const NewSettingScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [notifications, setNotifications] = useState({
     app: true,
     market: false,
@@ -48,7 +47,6 @@ const NewSettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Text style={styles.backIcon}>←</Text>
@@ -58,7 +56,6 @@ const NewSettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Notification Settings */}
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Notification Settings</Text>
           {Object.entries(notifications).map(([key, value]) => (
@@ -71,81 +68,98 @@ const NewSettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 onValueChange={(val) =>
                   setNotifications((prev) => ({ ...prev, [key]: val }))
                 }
+                trackColor={{ false: "#767577", true: "#D32F2F" }}
+                thumbColor={value ? "#fff" : "#f4f3f4"}
               />
             </View>
           ))}
         </View>
 
-        {/* Expandable Market Settings */}
         <View style={styles.card}>
           <TouchableOpacity
             style={styles.expandHeader}
             onPress={() => toggleExpand("market")}
           >
             <Text style={styles.expandTitle}>Market Settings</Text>
-            <Text>{expanded.market ? "˅" : ">"}</Text>
+            <Text style={styles.expandIcon}>{expanded.market ? "˅" : ">"}</Text>
           </TouchableOpacity>
           {expanded.market &&
             marketList.map((item) => (
               <View key={item} style={styles.row}>
                 <Text style={styles.rowText}>{item}</Text>
-                <Switch value={false} onValueChange={() => {}} />
+                <Switch
+                  value={false}
+                  onValueChange={() => {}}
+                  trackColor={{ false: "#767577", true: "#D32F2F" }}
+                  thumbColor="#f4f3f4"
+                />
               </View>
             ))}
         </View>
 
-        {/* Starline Settings */}
         <View style={styles.card}>
           <TouchableOpacity
             style={styles.expandHeader}
             onPress={() => toggleExpand("starline")}
           >
             <Text style={styles.expandTitle}>Starline Settings</Text>
-            <Text>{expanded.starline ? "˅" : ">"}</Text>
+            <Text style={styles.expandIcon}>{expanded.starline ? "˅" : ">"}</Text>
           </TouchableOpacity>
           {expanded.starline && (
             <View style={styles.row}>
               <Text style={styles.rowText}>Sample Starline</Text>
-              <Switch value={false} onValueChange={() => {}} />
+              <Switch
+                value={false}
+                onValueChange={() => {}}
+                trackColor={{ false: "#767577", true: "#D32F2F" }}
+                thumbColor="#f4f3f4"
+              />
             </View>
           )}
         </View>
 
-        {/* Jackpot Settings */}
         <View style={styles.card}>
           <TouchableOpacity
             style={styles.expandHeader}
             onPress={() => toggleExpand("jackpot")}
           >
             <Text style={styles.expandTitle}>Jackpot Settings</Text>
-            <Text>{expanded.jackpot ? "˅" : ">"}</Text>
+            <Text style={styles.expandIcon}>{expanded.jackpot ? "˅" : ">"}</Text>
           </TouchableOpacity>
           {expanded.jackpot && (
             <View style={styles.row}>
               <Text style={styles.rowText}>Jodi Digits</Text>
-              <Switch value={false} onValueChange={() => {}} />
+              <Switch
+                value={false}
+                onValueChange={() => {}}
+                trackColor={{ false: "#767577", true: "#D32F2F" }}
+                thumbColor="#f4f3f4"
+              />
             </View>
           )}
         </View>
 
-        {/* Digit One Settings */}
         <View style={styles.card}>
           <TouchableOpacity
             style={styles.expandHeader}
             onPress={() => toggleExpand("digit")}
           >
             <Text style={styles.expandTitle}>Digit One Settings</Text>
-            <Text>{expanded.digit ? "˅" : ">"}</Text>
+            <Text style={styles.expandIcon}>{expanded.digit ? "˅" : ">"}</Text>
           </TouchableOpacity>
           {expanded.digit && (
             <View style={styles.row}>
               <Text style={styles.rowText}>Single Digit</Text>
-              <Switch value={false} onValueChange={() => {}} />
+              <Switch
+                value={false}
+                onValueChange={() => {}}
+                trackColor={{ false: "#767577", true: "#D32F2F" }}
+                thumbColor="#f4f3f4"
+              />
             </View>
           )}
         </View>
 
-        {/* Other Settings */}
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Other Settings</Text>
           {Object.entries(otherSettings).map(([key, value]) => (
@@ -158,6 +172,8 @@ const NewSettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 onValueChange={(val) =>
                   setOtherSettings((prev) => ({ ...prev, [key]: val }))
                 }
+                trackColor={{ false: "#767577", true: "#D32F2F" }}
+                thumbColor={value ? "#fff" : "#f4f3f4"}
               />
             </View>
           ))}
@@ -167,4 +183,4 @@ const NewSettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   );
 };
 
-export default NewSettingsScreen;
+export default NewSettingScreen;

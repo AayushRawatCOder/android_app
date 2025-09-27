@@ -1,4 +1,3 @@
-// src/screens/support/ChatSupportScreen/ChatSupportScreen.tsx
 import React, { useState } from 'react';
 import {
   View,
@@ -6,10 +5,15 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
+  Image,
 } from 'react-native';
 import { styles } from './ChatSupportScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import CallIcon from '../../../assets/icons/call.png';
+import emojiIcon from '../../../assets/icons/emoji-happy.png';
+import MicIcon from '../../../assets/icons/microphone-2.png';
+import attachmentIcon from '../../../assets/icons/div.png';
 
 interface Message {
   id: string;
@@ -26,21 +30,21 @@ const ChatSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       id: '1',
       text: 'I Have Credit related issue',
       isUser: true,
-      timestamp: '10:05 AM'
+      timestamp: '10:00 AM'
     },
     {
       id: '2',
       text: 'Dear Sir/Ma\'am,\n\nKindly share a screenshot of the successful UPI transaction made to our Sana777 application.\n\nPlease ensure the screenshot clearly shows the date, time, transaction ID, and the UPI app used (PhonePe, Google Pay, or Paytm).\n\nThis will help us verify and process your request promptly.',
       isUser: false,
-      timestamp: '10:06 AM'
+      timestamp: '10:00 AM'
     },
     {
       id: '3',
       text: '',
       isUser: false,
-      timestamp: '10:06 AM',
+      timestamp: '10:00 AM',
       isVoice: true,
-      duration: '0:15'
+      duration: '0:45'
     }
   ]);
 
@@ -66,7 +70,6 @@ const ChatSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const handleVoiceRecording = () => {
     setIsRecording(!isRecording);
-    // Implement voice recording functionality
   };
 
   const handleAttachment = () => {
@@ -74,46 +77,63 @@ const ChatSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
   };
 
   const renderMessage = (message: Message) => (
-    <View key={message.id} style={[
-      styles.messageContainer,
-      message.isUser ? styles.userMessage : styles.supportMessage
-    ]}>
-      {message.isVoice ? (
-        <View style={styles.voiceMessage}>
-          <TouchableOpacity style={styles.playButton}>
-            <Text style={styles.playIcon}>▶️</Text>
-          </TouchableOpacity>
-          <View style={styles.voiceProgress}>
+    <View key={message.id} style={styles.messageWrapper}>
+      {!message.isUser && (
+        <Text style={styles.senderName}>SANA777</Text>
+      )}
+      <View style={[
+        styles.messageContainer,
+        message.isUser ? styles.userMessage : styles.supportMessage
+      ]}>
+        {message.isVoice ? (
+          <View style={styles.voiceMessage}>
+            <TouchableOpacity style={styles.playButton}>
+              <Text style={styles.playIcon}>▶</Text>
+            </TouchableOpacity>
+            <View style={styles.waveform}>
+              <View style={styles.waveBar} />
+              <View style={styles.waveBar} />
+              <View style={styles.waveBar} />
+              <View style={styles.waveBar} />
+              <View style={styles.waveBar} />
+              <View style={styles.waveBar} />
+              <View style={styles.waveBar} />
+              <View style={styles.waveBar} />
+            </View>
             <Text style={styles.voiceDuration}>{message.duration}</Text>
           </View>
-        </View>
-      ) : (
-        <Text style={[
-          styles.messageText,
-          message.isUser ? styles.userMessageText : styles.supportMessageText
-        ]}>
-          {message.text}
-        </Text>
-      )}
-      <Text style={styles.messageTime}>{message.timestamp}</Text>
+        ) : (
+          <Text style={[
+            styles.messageText,
+            message.isUser ? styles.userMessageText : styles.supportMessageText
+          ]}>
+            {message.text}
+          </Text>
+        )}
+      </View>
+      <Text style={[styles.messageTime, message.isUser && styles.userMessageTime]}>
+        {message.timestamp}
+      </Text>
     </View>
   );
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
-          <Text style={styles.backText}>CHAT SUPPORT</Text>
-        </TouchableOpacity>
-        <View style={styles.headerStatus}>
+       <View style={styles.header}>
+    <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+      <Text style={styles.backIcon}>←</Text>
+      <View>
+        <Text style={styles.chatSupportText}>CHAT SUPPORT</Text>
+        <View style={styles.supportInfo}>
           <View style={styles.onlineIndicator} />
-          <Text style={styles.supportName}>Sana777</Text>
+          <Text style={styles.supportName}>Karan</Text>
         </View>
-        <TouchableOpacity style={styles.callButton}>
-          <Text style={styles.callIcon}>📞</Text>
-        </TouchableOpacity>
       </View>
+    </TouchableOpacity>
+    <TouchableOpacity style={styles.callButton}>
+      <Image source={CallIcon} style={{ width: 30, height: 30, tintColor: '#fff' }} />
+    </TouchableOpacity>
+  </View>
 
       <View style={styles.dateHeader}>
         <Text style={styles.dateText}>Today</Text>
@@ -140,33 +160,30 @@ const ChatSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
       <View style={styles.inputContainer}>
         <TouchableOpacity style={styles.emojiButton}>
-          <Text style={styles.emojiIcon}>😊</Text>
+          <Image source={emojiIcon} style={styles.emojiIcon} />
         </TouchableOpacity>
 
         <TextInput
           style={styles.messageInput}
           placeholder="Ask me anything"
+          placeholderTextColor="#999"
           value={newMessage}
           onChangeText={setNewMessage}
           multiline
         />
 
         <TouchableOpacity style={styles.attachmentButton} onPress={handleAttachment}>
-          <Text style={styles.attachmentIcon}>📎</Text>
+          <View style={styles.attachmentIconContainer}>
+            <Image source={attachmentIcon} style={styles.attachmentIcon} />
+          </View>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.voiceButton, isRecording && styles.recordingButton]}
+          style={[styles.micButton, isRecording && styles.recordingButton]}
           onPress={handleVoiceRecording}
         >
-          <Text style={styles.voiceIcon}>🎤</Text>
+          <Image source={MicIcon} style={styles.micIcon} />
         </TouchableOpacity>
-
-        {newMessage.trim() && (
-          <TouchableOpacity style={styles.sendButton} onPress={handleSendMessage}>
-            <Text style={styles.sendIcon}>➤</Text>
-          </TouchableOpacity>
-        )}
       </View>
     </SafeAreaView>
   );

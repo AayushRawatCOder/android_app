@@ -85,9 +85,7 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
               ]}
             >
               <Text style={styles.statusText}>
-                {bank.status === 'active'
-                  ? 'Currently Active'
-                  : 'Currently Disable'}
+                {bank.status === 'active' ? 'Currently Active' : 'Currently Disabled'}
               </Text>
             </View>
 
@@ -136,7 +134,6 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
             <View style={styles.bankDetails}>
               <View style={styles.detailRow}>
                 <View style={styles.detailColumn}>
-
                   <Text style={styles.detailLabel}>Account Holder Name:</Text>
                   <Text style={styles.detailValue}>{bank.accountHolderName}</Text>
                 </View>
@@ -152,7 +149,6 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
                   <Text style={styles.detailLabel}>Bank Name:</Text>
                   <Text style={styles.detailValue}>{bank.bankName}</Text>
                 </View>
-                <View style={styles.divider} />
                 <View style={styles.detailColumn}>
                   <Text style={styles.detailLabelRight}>IFSC Code:</Text>
                   <Text style={styles.detailValueRight}>{bank.ifscCode}</Text>

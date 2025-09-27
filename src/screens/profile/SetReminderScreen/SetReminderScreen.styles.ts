@@ -7,10 +7,12 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    backgroundColor: '#E91E63',
-    paddingTop: 10,
-    paddingBottom: 15,
-    paddingHorizontal: 15,
+    flexDirection: "row",
+    alignItems: 'flex-end',
+    backgroundColor: "#D32F2F",
+    paddingVertical: 14,
+    paddingHorizontal: 12,
+    height:90
   },
   backButton: {
     flexDirection: 'row',
@@ -24,7 +26,7 @@ export const styles = StyleSheet.create({
   },
   backText: {
     color: '#FFFFFF',
-    fontSize: 16,
+    fontSize: 20,
     fontWeight: 'bold',
   },
   content: {
@@ -44,7 +46,7 @@ export const styles = StyleSheet.create({
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D2042D',
     paddingHorizontal: 20,
     paddingVertical: 15,
     borderTopLeftRadius: 12,
@@ -86,7 +88,7 @@ export const styles = StyleSheet.create({
     position: 'relative',
   },
   toggleActive: {
-    backgroundColor: '#E91E63',
+    backgroundColor: '#D2042D',
   },
   toggleThumb: {
     width: 24,

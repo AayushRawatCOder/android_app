@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, FlatList } from 'react-native';
-import { styles } from './ChartsScreen.styles';
+import { View, Text, TouchableOpacity, FlatList, Image } from 'react-native';
+import { styles } from './Otherchart.style';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
+import ChartIcon from '../../../assets/icons/line - chart 15.png';
 
 const starlineData = [
   '10:00 AM', '11:00 AM', '12:00 PM', '01:00 PM',
@@ -20,23 +21,32 @@ const StarlineChart: React.FC<NavigationProps> = ({ navigation }) => {
         <Text style={styles.headerTitle}>STARLINE CHART</Text>
         <View style={styles.placeholder} />
       </View>
-
-      <View style={styles.tabRow}>
-        <TouchableOpacity style={[styles.tabButton, styles.activeTab]}>
-          <Text style={styles.tabText}>All Starline Chart</Text>
-        </TouchableOpacity>
+      
+      <View style={styles.content}>
+        <View style={styles.tabContainer}>
+          <TouchableOpacity style={styles.tabButton}>
+            <Text style={styles.tabText}>All Starline Chart</Text>
+          </TouchableOpacity>
+        </View>
+        
+        <View style={styles.listContainer}>
+          <FlatList
+            data={starlineData}
+            keyExtractor={(item, index) => item + index}
+            renderItem={({ item }) => (
+              <TouchableOpacity style={styles.listItem}>
+                <View style={styles.iconContainer}>
+                  <View style={styles.chartIcon}>
+                    <Image source={ChartIcon} style={{ width: 24, height: 24, tintColor: '#fff' }} />
+                  </View>
+                </View>
+                <Text style={styles.listText}>{item}</Text>
+              </TouchableOpacity>
+            )}
+            showsVerticalScrollIndicator={false}
+          />
+        </View>
       </View>
-
-      <FlatList
-        data={starlineData}
-        keyExtractor={(item, index) => item + index}
-        renderItem={({ item }) => (
-          <View style={styles.listItem}>
-            <Text style={styles.listIcon}>📊</Text>
-            <Text style={styles.listText}>{item}</Text>
-          </View>
-        )}
-      />
     </SafeAreaView>
   );
 };

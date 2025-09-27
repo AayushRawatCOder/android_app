@@ -1,21 +1,22 @@
-// src/screens/support/ChatAttachmentScreen/ChatAttachmentScreen.tsx
 import React from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   Alert,
+  Image,
 } from 'react-native';
 import { styles } from './ChatAttachmentScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import CallIcon from '../../../assets/icons/call.png';
 
 const ChatAttachmentScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const attachmentOptions = [
-    { id: 'pdf', label: 'PDF', icon: '📄', color: '#F44336' },
-    { id: 'image', label: 'IMAGE', icon: '🖼️', color: '#4CAF50' },
-    { id: 'video', label: 'VIDEO', icon: '🎥', color: '#2196F3' },
-    { id: 'audio', label: 'AUDIO', icon: '🎵', color: '#FF9800' },
+    { id: 'pdf', label: 'PDF', icon: '📄' },
+    { id: 'image', label: 'IMAGE', icon: '🖼️' },
+    { id: 'video', label: 'VIDEO', icon: '🎥' },
+    { id: 'audio', label: 'AUDIO', icon: '🎵' },
   ];
 
   const handleBack = () => {
@@ -33,19 +34,21 @@ const ChatAttachmentScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
-          <Text style={styles.backText}>CHAT SUPPORT</Text>
-        </TouchableOpacity>
-        <View style={styles.headerStatus}>
-          <View style={styles.onlineIndicator} />
-          <Text style={styles.supportName}>Sana777</Text>
+             <View style={styles.header}>
+          <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+            <Text style={styles.backIcon}>←</Text>
+            <View>
+              <Text style={styles.chatSupportText}>CHAT SUPPORT</Text>
+              <View style={styles.supportInfo}>
+                <View style={styles.onlineIndicator} />
+                <Text style={styles.supportName}>Karan</Text>
+              </View>
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.callButton}>
+            <Image source={CallIcon} style={{ width: 30, height: 30, tintColor: '#fff' }} />
+          </TouchableOpacity>
         </View>
-        <TouchableOpacity style={styles.callButton}>
-          <Text style={styles.callIcon}>📞</Text>
-        </TouchableOpacity>
-      </View>
 
       <View style={styles.content}>
         <View style={styles.welcomeMessage}>
@@ -60,20 +63,18 @@ const ChatAttachmentScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </View>
         </View>
 
-        <View style={styles.attachmentSection}>
+        <View style={styles.attachmentSectionwrp}>
+          <View style={styles.attachmentSection}>
           <Text style={styles.attachmentTitle}>ATTACHMENT</Text>
 
           <View style={styles.attachmentGrid}>
             {attachmentOptions.map((option) => (
               <TouchableOpacity
                 key={option.id}
-                style={[styles.attachmentOption, { borderColor: option.color }]}
+                style={styles.attachmentOption}
                 onPress={() => handleAttachmentSelect(option.label)}
               >
-                <Text style={styles.attachmentIcon}>{option.icon}</Text>
-                <Text style={[styles.attachmentLabel, { color: option.color }]}>
-                  {option.label}
-                </Text>
+                <Text style={styles.attachmentLabel}>{option.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -81,6 +82,7 @@ const ChatAttachmentScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <TouchableOpacity style={styles.cancelButton} onPress={handleCancel}>
             <Text style={styles.cancelText}>CANCEL</Text>
           </TouchableOpacity>
+        </View>
         </View>
 
         <View style={styles.helpText}>

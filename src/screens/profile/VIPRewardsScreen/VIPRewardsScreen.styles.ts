@@ -1,4 +1,3 @@
-// src/screens/profile/VIPRewardsScreen/VIPRewardsScreen.styles.ts
 import { StyleSheet, Dimensions } from 'react-native';
 
 const { width } = Dimensions.get('window');
@@ -6,13 +5,17 @@ const { width } = Dimensions.get('window');
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#FFFFFF',
   },
   header: {
     backgroundColor: '#D2042D',
+    paddingHorizontal: 16,
     paddingTop: 10,
-    paddingBottom: 15,
-    paddingHorizontal: 15,
+    paddingBottom: 14,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    height: 90,
   },
   backButton: {
     flexDirection: 'row',
@@ -26,149 +29,228 @@ export const styles = StyleSheet.create({
   },
   backText: {
     color: '#FFFFFF',
-    fontSize: 16,
+    fontSize: 20,
     fontWeight: 'bold',
   },
   content: {
     flex: 1,
-    padding: 20,
   },
-  pageTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#333',
-    textAlign: 'center',
-    marginBottom: 20,
-  },
-  tierCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    marginBottom: 20,
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
-    overflow: 'hidden',
-  },
-  tierHeader: {
+  heroSection: {
+    backgroundColor: '#EE5A24',
+    paddingHorizontal: 16,
+    paddingVertical: 20,
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 15,
-  },
-  tierTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
+    position: 'relative',
+    marginBottom: 16,
   },
   vipBadge: {
-    backgroundColor: '#FFD700',
+    position: 'absolute',
+    top: -2,
+    right: 20,
+    backgroundColor: '#FCD34D',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
+    zIndex: 10,
   },
-  vipText: {
+  vipBadgeText: {
+    color: '#000',
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#333',
   },
-  tierContent: {
-    padding: 20,
+  vipHeader: {
+    flex: 1,
+  },
+  vipTitle: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 4,
+  },
+  vipSubtitle: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    opacity: 0.8,
+    marginBottom: 12,
+  },
+  vipButtons: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  levelButton: {
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  levelButtonText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: '600',
+  },
+  premiumButton: {
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  premiumButtonText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: '600',
+  },
+  vipOnly: {
+    alignItems: 'center',
+    marginLeft: 16,
+  },
+  vipOnlyText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  onlyText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    opacity: 0.8,
+  },
+  exclusiveHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+    paddingHorizontal: 16,
   },
   exclusiveTitle: {
     fontSize: 16,
     fontWeight: 'bold',
     color: '#333',
-    marginBottom: 15,
-  },
-  timerContainer: {
-    alignItems: 'flex-end',
-    marginBottom: 15,
   },
   timerIcon: {
     fontSize: 20,
   },
-  rewardItem: {
+  rewardCard: {
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 12,
+    marginHorizontal: 16,
+    position: 'relative',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  vipCard: {
+    background: 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)',
+  },
+  limitedCard: {
+    background: 'linear-gradient(135deg, #F59E0B 0%, #EF4444 100%)',
+  },
+  cardBadge: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    backgroundColor: '#FCD34D',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderTopEndRadius:4,
+    borderBottomLeftRadius:8,
+    borderTopRightRadius:4,
+    zIndex: 1,
+    height:25,
+    width:80
+  },
+  cardBadgeText: {
+    color: '#000',
+    fontSize: 10,
+    fontWeight: 'bold',
+  },
+  cardContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 15,
-    backgroundColor: '#F8F8F8',
-    borderRadius: 8,
-    padding: 15,
+    justifyContent: 'space-between',
   },
-  rewardBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 6,
-    marginRight: 15,
-  },
-  rewardPercentage: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-  },
-  rewardDetails: {
+  cardLeft: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     flex: 1,
   },
-  rewardType: {
-    fontSize: 14,
+  cardIcon: {
+    fontSize: 24,
+    color: '#FFFFFF',
+    marginRight: 12,
+    marginTop: 4,
+  },
+  cardInfo: {
+    flex: 1,
+  },
+  cardTitle: {
+    color: '#FFFFFF',
+    fontSize: 16,
     fontWeight: 'bold',
-    color: '#333',
     marginBottom: 4,
   },
-  rewardDescription: {
+  cardSubtitle: {
+    color: '#FFFFFF',
     fontSize: 12,
-    color: '#666',
+    opacity: 0.9,
+    marginBottom: 8,
     lineHeight: 16,
   },
-  amountSection: {
+  cardTags: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 15,
-    padding: 15,
-    backgroundColor: '#F0F0F0',
-    borderRadius: 8,
+    gap: 8,
   },
-  amountLabel: {
-    fontSize: 14,
-    color: '#333',
+  cardTag: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
     fontWeight: '500',
   },
-  exploreButton: {
-    backgroundColor: '#4CAF50',
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-    borderRadius: 4,
+  cardRight: {
+    alignItems: 'center',
+    marginLeft: 16,
   },
-  exploreText: {
+  cardPercentage: {
     color: '#FFFFFF',
-    fontSize: 14,
+    fontSize: 28,
     fontWeight: 'bold',
+    marginBottom: 12,
+  },
+  cardButton: {
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 10,
+  },
+  cardButtonText: {
+    color: '#333',
+    fontSize: 12,
+    fontWeight: '600',
   },
   termsSection: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    padding: 20,
-    marginTop: 10,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    padding: 16,
+    marginTop: 16,
+    marginBottom: 20,
+    marginHorizontal: 16,
   },
   termsTitle: {
     fontSize: 16,
     fontWeight: 'bold',
     color: '#333',
-    marginBottom: 15,
+    marginBottom: 12,
   },
   termItem: {
-    fontSize: 14,
+    fontSize: 12,
     color: '#666',
-    marginBottom: 8,
-    lineHeight: 20,
+    marginBottom: 6,
+    lineHeight: 16,
   },
   modalOverlay: {
     flex: 1,
@@ -199,6 +281,10 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#333',
     marginBottom: 20,
+  },
+  thankYouSubTitle:{
+    color:'#62F262',
+    marginBottom:10
   },
   modalActions: {
     width: '100%',

@@ -1,124 +1,75 @@
 // src/screens/support/CallingScreen/CallingScreen.tsx
-import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
-import { styles } from './CallingScreen.styles';
-import { NavigationProps } from '../../../types';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useEffect, useState } from 'react'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { styles } from './CallingScreen.styles'
+import { NavigationProps } from '../../../types'
+import MicIcon from '../../../assets/icons/div (1).png';
+import AllIcon from '../../../assets/icons/All Icons (2).png';
+import callIcon from '../../../assets/icons/call (1).png';
 
 interface CallingScreenProps extends NavigationProps {
   route?: {
     params?: {
-      phoneNumber: string;
-      language: string;
-      callType: string;
-    };
-  };
+      phoneNumber: string
+      language: string
+      callType: string
+    }
+  }
 }
 
-const CallingScreen: React.FC<CallingScreenProps> = ({ navigation, route }) => {
-  const [callStatus, setCallStatus] = useState<'calling' | 'connected' | 'ended'>('calling');
-  const [isMuted, setIsMuted] = useState(false);
-  const [isSpeakerOn, setIsSpeakerOn] = useState(false);
-  const phoneNumber = route?.params?.phoneNumber || '+91 9876543210';
+const CallingScreen: React.FC<CallingScreenProps> = ({ navigation }) => {
+  const [status, setStatus] = useState<'ringing' | 'connected' | 'ended'>('ringing')
+  const [muted, setMuted] = useState(false)
+  const [speaker, setSpeaker] = useState(false)
 
   useEffect(() => {
-    // Simulate call connecting after 3 seconds
-    const timer = setTimeout(() => {
-      setCallStatus('connected');
-    }, 3000);
+    const t = setTimeout(() => setStatus('connected'), 3000)
+    return () => clearTimeout(t)
+  }, [])
 
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleEndCall = () => {
-    setCallStatus('ended');
-    // Show end call message and navigate back
-    setTimeout(() => {
-      navigation.goBack();
-    }, 1500);
-  };
-
-  const handleMute = () => {
-    setIsMuted(!isMuted);
-  };
-
-  const handleSpeaker = () => {
-    setIsSpeakerOn(!isSpeakerOn);
-  };
-
-  const handleGoBack = () => {
-    navigation.goBack();
-  };
+  const endCall = () => {
+    setStatus('ended')
+    setTimeout(() => navigation.goBack(), 1200)
+  }
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={handleGoBack}>
+        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <Text style={styles.backIcon}>←</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>CALLING</Text>
+        <View style={styles.headerTitleWrap}>
+          <Text style={styles.headerName}>Karan</Text>
+          <Text style={styles.headerStatus}>{status === 'ringing' ? 'Ringing ...' : status === 'connected' ? 'Connected' : 'Ended'}</Text>
+        </View>
       </View>
 
       <View style={styles.content}>
-        {/* Call Info */}
-        <View style={styles.callInfo}>
-          <Text style={styles.callerName}>Karan</Text>
-          <Text style={styles.callStatus}>
-            {callStatus === 'calling' ? 'Ringing...' :
-             callStatus === 'connected' ? 'Connected' :
-             'Call Ended'}
-          </Text>
-        </View>
-
-        {/* SANA777 Logo Container */}
+        <View style={styles.topSpacer} />
         <View style={styles.logoContainer}>
-          <View style={styles.logoCircle}>
-            {/* Replace this with actual logo image */}
-            {/* <Text style={styles.logoText}>SANA777</Text> */}
-            {/* Uncomment and use actual logo when available */}
+          <View style={styles.logoRing}>
             <Image source={require('../../../assets/images/Logo.png')} style={styles.logo} />
           </View>
         </View>
-
-        {/* Controls */}
-        <View style={styles.controlsContainer}>
-          <TouchableOpacity 
-            style={[styles.controlButton, isSpeakerOn && styles.controlButtonActive]} 
-            onPress={handleSpeaker}
-          >
-            <Text style={styles.speakerIcon}>🔊</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity 
-            style={[styles.controlButton, isMuted && styles.controlButtonActive]} 
-            onPress={handleMute}
-          >
-            <Text style={styles.muteIcon}>🎤</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.endCallButton} onPress={handleEndCall}>
-            <Text style={styles.endCallIcon}>📞</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* End Call Message */}
-        {callStatus === 'ended' && (
-          <View style={styles.endCallMessage}>
-            <Text style={styles.endCallText}>Your call has ended.</Text>
-            <Text style={styles.endCallSubtext}>
-              You may request another call if you have another question or different issue.
-            </Text>
+        <View style={styles.bottomBarWrap}>
+          <View style={styles.bottomBar}>
+            <TouchableOpacity style={[styles.ctl, speaker && { opacity: 0.85 }]} onPress={() => setSpeaker(v => !v)}>
+              <Image source={AllIcon} style={styles.ctlIcon}/>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.micCtl, muted && { opacity: 0.85 }]} onPress={() => setMuted(v => !v)}>
+              <Image source={MicIcon} style={styles.micIcon}/>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.endCtl} onPress={endCall}>
+              <View style={styles.endIconWrap}>
+                <Image source={callIcon} style={styles.endIcon}/>
+              </View>
+            </TouchableOpacity>
           </View>
-        )}
+        </View>
       </View>
     </SafeAreaView>
-  );
-};
+  )
+}
 
-export default CallingScreen;
+export default CallingScreen
