@@ -67,7 +67,7 @@ const JodiDigitScreen = () => {
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{time} - JODI DIGIT</Text>
         <View style={styles.walletBox}>
-          <Text style={styles.walletText}>₹. 100</Text>
+          <Text style={styles.walletText}>₹ 100</Text>
         </View>
       </View>
 

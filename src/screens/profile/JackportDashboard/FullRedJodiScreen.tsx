@@ -8,8 +8,12 @@ import {
 } from 'react-native';
 import { styles } from './FullRedJodiScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation, useRoute } from '@react-navigation/native';
 
 const FullRedJodiScreen: React.FC = () => {
+  const navigation = useNavigation<any>();
+  const route = useRoute<any>();
+  const { time } = route.params;
   const [selectedNumbers, setSelectedNumbers] = useState<number[]>([]);
   const [points, setPoints] = useState<string>('');
   const [bidOnAllBrackets, setBidOnAllBrackets] = useState<boolean>(false);
@@ -35,13 +39,13 @@ const FullRedJodiScreen: React.FC = () => {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor="#DC143C" barStyle="light-content" />
-      
+
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton}>
+        <TouchableOpacity style={styles.backButton}onPress={() => navigation.goBack()}>
           <Text style={styles.backArrow}>←</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>11:30 AM - FULL RED JODI</Text>
+        <Text style={styles.headerTitle}>{time} - FULL RED JODI</Text>
         <View style={styles.timerContainer}>
           <Text style={styles.timerIcon}>₹</Text>
           <Text style={styles.timerText}>100</Text>
@@ -66,7 +70,12 @@ const FullRedJodiScreen: React.FC = () => {
               style={styles.checkboxContainer}
               onPress={() => setBidOnAllBrackets(!bidOnAllBrackets)}
             >
-              <View style={[styles.checkbox, bidOnAllBrackets && styles.checkboxChecked]}>
+              <View
+                style={[
+                  styles.checkbox,
+                  bidOnAllBrackets && styles.checkboxChecked,
+                ]}
+              >
                 {bidOnAllBrackets && <Text style={styles.checkboxTick}>✓</Text>}
               </View>
               <Text style={styles.checkboxLabel}>Bid on All Brackets</Text>
@@ -82,14 +91,16 @@ const FullRedJodiScreen: React.FC = () => {
               style={[
                 styles.numberButton,
                 selectedNumbers.includes(number) && styles.numberButtonSelected,
-                index === numbers.length - 1 && styles.lastNumberButton
+                index === numbers.length - 1 && styles.lastNumberButton,
               ]}
               onPress={() => handleNumberPress(number)}
             >
-              <Text style={[
-                styles.numberText,
-                selectedNumbers.includes(number) && styles.numberTextSelected
-              ]}>
+              <Text
+                style={[
+                  styles.numberText,
+                  selectedNumbers.includes(number) && styles.numberTextSelected,
+                ]}
+              >
                 {number < 10 ? `0${number}` : number}
               </Text>
             </TouchableOpacity>
@@ -107,7 +118,7 @@ const FullRedJodiScreen: React.FC = () => {
             <Text style={styles.tabText}>Points</Text>
           </TouchableOpacity>
         </View>
-        
+
         <TouchableOpacity style={styles.submitButton} onPress={handleSubmit}>
           <Text style={styles.submitButtonText}>SUBMIT</Text>
         </TouchableOpacity>
