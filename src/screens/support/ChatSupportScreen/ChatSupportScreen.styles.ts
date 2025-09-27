@@ -118,7 +118,7 @@ callIcon: {
   },
   supportMessage: {
     alignSelf: 'flex-start',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#5CA3E21A',
     borderBottomLeftRadius: 4,
     elevation: 1,
     shadowColor: '#000',

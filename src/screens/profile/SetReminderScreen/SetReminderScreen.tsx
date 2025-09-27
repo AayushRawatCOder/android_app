@@ -110,7 +110,7 @@ const SetReminderScreen: React.FC<NavigationProps> = ({ navigation }) => {
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.section}>
           <TouchableOpacity style={styles.sectionHeader} onPress={toggleMorningGames}>
-            <Image source={moonIcon} style={styles.sectionIcon}/>
+            <Image source={sunriseIcon} style={styles.sectionIcon}/>
             <Text style={styles.sectionTitle}>MORNING GAMES</Text>
             {renderToggle(morningGamesEnabled)}
           </TouchableOpacity>
@@ -143,7 +143,7 @@ const SetReminderScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
         <View style={styles.section}>
           <TouchableOpacity style={styles.sectionHeader} onPress={toggleNightGames}>
-            <Image source={sunriseIcon} style={styles.sectionIcon}/>
+            <Image source={moonIcon} style={styles.sectionIcon}/>
             <Text style={styles.sectionTitle}>NIGHT GAMES</Text>
             {renderToggle(nightGamesEnabled)}
           </TouchableOpacity>
