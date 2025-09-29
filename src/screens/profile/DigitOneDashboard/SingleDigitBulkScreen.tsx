@@ -1,5 +1,5 @@
 // src/screens/profile/SingleDigitBulkScreen/SingleDigitBulkScreen.tsx
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { styles } from './SingleDigitBulkScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
-import backarrow from '../../../assets/icons/backarrow.png'
+import backarrow from '../../../assets/icons/backarrow.png';
 
 interface RouteParams {
   time: string;
@@ -25,58 +25,68 @@ const SingleDigitBulkScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const [points, setPoints] = useState('');
   const [selectedNumbers, setSelectedNumbers] = useState<number[]>([]);
-  const [activeTab, setActiveTab] = useState('Points');
+  const [activeTab, setActiveTab] = useState<'Bids' | 'Points'>('Points');
 
-  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]; // Arranged as shown in design
+  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 
   const toggleNumber = (number: number) => {
     setSelectedNumbers(prev =>
-      prev.includes(number)
-        ? prev.filter(n => n !== number)
-        : [...prev, number],
+      prev.includes(number) ? prev.filter(n => n !== number) : [...prev, number]
     );
   };
 
+  const totalAmount = useMemo(() => {
+    const p = parseInt(points || '0', 10) || 0;
+    return p * selectedNumbers.length;
+  }, [points, selectedNumbers]);
+
   const handleSubmit = () => {
-    // Handle submit logic
     console.log('Submitting bulk:', {
       time,
       points,
       selectedNumbers,
-      totalAmount: parseInt(points) * selectedNumbers.length,
+      totalAmount,
     });
+  };
+
+   const handleBack = () => {
+    navigation.goBack();
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Image source={backarrow} style={styles.backIcon}/>
+        <TouchableOpacity onPress={handleBack}>
+          <Image source={backarrow} style={styles.backIcon} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{time} - SINGLE DIGIT BULK</Text>
         <Text style={styles.balance}>₹ 100</Text>
       </View>
 
-      {/* Main Content */}
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Points Input Section */}
         <View style={styles.pointsSection}>
           <TextInput
             style={styles.pointsInput}
             placeholder="Enter Points"
             placeholderTextColor="#999"
             value={points}
-            onChangeText={text => setPoints(text.replace(/[^0-9]/g, ''))}
+            onChangeText={text => setPoints(text.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, ''))}
             keyboardType="numeric"
           />
+          <View style={styles.totalRow}>
+            <Text style={styles.totalLabel}>Selected</Text>
+            <Text style={styles.totalValue}>{selectedNumbers.length}</Text>
+          </View>
+          <View style={styles.totalRow}>
+            <Text style={styles.totalLabel}>Total</Text>
+            <Text style={styles.totalValue}>{totalAmount}</Text>
+          </View>
         </View>
 
-        {/* Number Grid */}
         <View style={styles.numberGrid}>
-          {numbers.map((number, index) => (
+          {numbers.map(number => (
             <TouchableOpacity
-              key={number}
+              key={`pad-${number}`}
               style={[
                 styles.numberButton,
                 selectedNumbers.includes(number) && styles.selectedNumber,
@@ -94,22 +104,23 @@ const SingleDigitBulkScreen: React.FC<NavigationProps> = ({ navigation }) => {
             </TouchableOpacity>
           ))}
         </View>
+
+        <TextInput
+          style={styles.pointsInput}
+          placeholder="Selected digits"
+          placeholderTextColor="#999"
+          value={[...selectedNumbers].sort((a, b) => a - b).join(',')}
+          editable={false}
+        />
       </ScrollView>
 
-      {/* Bottom Section */}
       <View style={styles.bottomSection}>
-        {/* Tabs */}
         <View style={styles.tabs}>
           <TouchableOpacity
             style={[styles.tab, activeTab === 'Bids' && styles.activeTab]}
             onPress={() => setActiveTab('Bids')}
           >
-            <Text
-              style={[
-                styles.tabText,
-                activeTab === 'Bids' && styles.activeTabText,
-              ]}
-            >
+            <Text style={[styles.tabText, activeTab === 'Bids' && styles.activeTabText]}>
               Bids
             </Text>
           </TouchableOpacity>
@@ -117,18 +128,12 @@ const SingleDigitBulkScreen: React.FC<NavigationProps> = ({ navigation }) => {
             style={[styles.tab, activeTab === 'Points' && styles.activeTab]}
             onPress={() => setActiveTab('Points')}
           >
-            <Text
-              style={[
-                styles.tabText,
-                activeTab === 'Points' && styles.activeTabText,
-              ]}
-            >
+            <Text style={[styles.tabText, activeTab === 'Points' && styles.activeTabText]}>
               Points
             </Text>
           </TouchableOpacity>
         </View>
 
-        {/* Submit Button */}
         <TouchableOpacity style={styles.submitButton} onPress={handleSubmit}>
           <Text style={styles.submitText}>SUBMIT</Text>
         </TouchableOpacity>

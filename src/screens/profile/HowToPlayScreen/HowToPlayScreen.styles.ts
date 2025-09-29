@@ -7,14 +7,17 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   header: {
+    backgroundColor: '#DC143C',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: dimensions.padding.container,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-    height:80,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
   },
   backButton: {
     padding: 8,
@@ -26,7 +29,7 @@ export const styles = StyleSheet.create({
   title: {
     fontSize: fonts.sizes.lg,
     fontWeight: fonts.weights.bold,
-    color: colors.text,
+    color: '#FFFFFF',
     textTransform: 'uppercase',
   },
   languageSelector: {

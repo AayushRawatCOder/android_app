@@ -66,7 +66,9 @@ const VIPRewardsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   };
 
   const handleDepositNow = () => {
-    setShowThankYouModal(true);
+    navigation.navigate('MainTabs', { 
+      screen: 'Passbook',
+    } as never); 
   };
 
   return (

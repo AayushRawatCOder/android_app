@@ -1,83 +1,83 @@
-// DigitOneDashboard.tsx
-import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { styles } from './DigitOneDashboard.styles';
-import { NavigationProps } from '../../../types';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import backarrow from '../../../assets/icons/backarrow.png'
+import React, { useState } from "react";
+import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { styles } from "./DigitOneDashboard.styles";
+import { NavigationProps } from "../../../types";
+import { SafeAreaView } from "react-native-safe-area-context";
+import backarrow from "../../../assets/icons/backarrow.png";
 
-const timeSlots = ['All', '10-11 AM', '11-12 PM', '12-01 PM', '01-02 PM'];
+const timeSlots = ["All", "10-11 AM", "11-12 PM", "12-01 PM", "01-02 PM"];
 
 const gamesData = [
   {
-    time: '10:10 AM',
-    status: 'Close For Today',
-    bidTime: '10:05 AM',
-    number: '8',
-    slot: '10-11 AM',
+    time: "10:10 AM",
+    status: "Close For Today",
+    bidTime: "10:05 AM",
+    number: "8",
+    slot: "10-11 AM",
   },
   {
-    time: '10:20 AM',
-    status: 'Running For Open',
-    bidTime: '10:15 AM',
-    number: '-',
-    slot: '10-11 AM',
+    time: "10:20 AM",
+    status: "Running For Open",
+    bidTime: "10:15 AM",
+    number: "-",
+    slot: "10-11 AM",
   },
   {
-    time: '10:30 AM',
-    status: 'Running For Open',
-    bidTime: '10:25 AM',
-    number: '-',
-    slot: '10-11 AM',
+    time: "10:30 AM",
+    status: "Running For Open",
+    bidTime: "10:25 AM",
+    number: "-",
+    slot: "10-11 AM",
   },
   {
-    time: '10:40 AM',
-    status: 'Running For Open',
-    bidTime: '10:35 AM',
-    number: '-',
-    slot: '10-11 AM',
+    time: "10:40 AM",
+    status: "Running For Open",
+    bidTime: "10:35 AM",
+    number: "-",
+    slot: "10-11 AM",
   },
   {
-    time: '10:50 AM',
-    status: 'Running For Open',
-    bidTime: '10:45 PM',
-    number: '-',
-    slot: '10-11 AM',
+    time: "10:50 AM",
+    status: "Running For Open",
+    bidTime: "10:45 PM",
+    number: "-",
+    slot: "10-11 AM",
   },
   {
-    time: '11:00 PM',
-    status: 'Running For Open',
-    bidTime: '10:55 PM',
-    number: '-',
-    slot: '11-12 PM',
+    time: "11:00 PM",
+    status: "Running For Open",
+    bidTime: "10:55 PM",
+    number: "-",
+    slot: "11-12 PM",
   },
 ];
 
 const DigitOneDashboard: React.FC<NavigationProps> = ({ navigation }) => {
-  const [activeSlot, setActiveSlot] = useState('All');
+  const [activeSlot, setActiveSlot] = useState("All");
 
   const filteredGames =
-    activeSlot === 'All'
+    activeSlot === "All"
       ? gamesData
-      : gamesData.filter(game => game.slot === activeSlot);
+      : gamesData.filter((game) => game.slot === activeSlot);
 
   const handleGamePress = (game: any) => {
-    navigation.navigate('TimeSlotDashboard', { time: game.time, game });
+    navigation.navigate("TimeSlotDashboard", { time: game.time, game });
   };
 
   const handlePlayPress = (game: any) => {
-    // Handle play button specific logic here
-    console.log('Play pressed for:', game.time);
-    // You can navigate to a different screen or open a modal
+    console.log("Play pressed for:", game.time);
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* HEADER */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Image source={backarrow} style={styles.backIcon}/>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
+          activeOpacity={0.7}
+        >
+          <Image source={backarrow} style={styles.backIcon} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>DIGIT ONE DASHBOARD</Text>
         <View style={styles.balanceContainer}>
@@ -85,18 +85,12 @@ const DigitOneDashboard: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
       </View>
 
-      {/* Trusted Platform Banner */}
       <View style={styles.bannerContainer}>
         <Text style={styles.bannerText}>
           Saat777 ™ India's Trusted Matka Platform Trusted by Mil
         </Text>
       </View>
 
-      {/* Single Digit Header */}
-      {/* <View style={styles.singleDigitContainer}>
-        <Text style={styles.singleDigitText}>Single Digit</Text>
-        <Text style={styles.digitNumber}>10</Text>
-      </View> */}
       <View style={styles.card}>
         <View style={styles.cardHeader}>
           <Text style={styles.headerText}>Single Digit</Text>
@@ -106,9 +100,8 @@ const DigitOneDashboard: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
       </View>
 
-      {/* Time Slot Tabs */}
       <View style={styles.tabs}>
-        {timeSlots.map(slot => (
+        {timeSlots.map((slot) => (
           <TouchableOpacity
             key={slot}
             style={[styles.tab, activeSlot === slot && styles.activeTab]}
@@ -126,7 +119,6 @@ const DigitOneDashboard: React.FC<NavigationProps> = ({ navigation }) => {
         ))}
       </View>
 
-      {/* Games List */}
       <ScrollView style={styles.content}>
         {filteredGames.map((game, index) => (
           <View key={index} style={styles.gameCard}>
@@ -147,7 +139,6 @@ const DigitOneDashboard: React.FC<NavigationProps> = ({ navigation }) => {
               <View style={styles.playSection}>
                 <TouchableOpacity
                   style={styles.playBtn}
-                  // onPress={() => handlePlayPress(game)}
                   onPress={() => handleGamePress(game)}
                 >
                   <Text style={styles.playText}>▶ Play</Text>
@@ -159,7 +150,7 @@ const DigitOneDashboard: React.FC<NavigationProps> = ({ navigation }) => {
               <Text
                 style={[
                   styles.statusText,
-                  game.status.includes('Close')
+                  game.status.includes("Close")
                     ? styles.closedStatus
                     : styles.runningStatus,
                 ]}

@@ -25,19 +25,19 @@ const TimeSlotDashboard = () => {
     { 
         id: 1, 
         title: 'Single Digit', 
-        icon: require('../../../assets/icons/smallcircle.filled.png'), 
+        icon: require('../../../assets/icons/smallcircle.filled.circle.png'), 
         screen: 'SingleDigitScreen' 
     },
     {
         id: 2,
         title: 'Single Digit Bulk',
-        icon: require('../../../assets/icons/smallcircle.filled.red.png'),
+        icon: require('../../../assets/icons/smallcircle.filled.circle.fill.png'),
         screen: 'SingleDigitBulkScreen',
     },
     { 
         id: 3, 
         title: 'Odd Even', 
-        icon: require('../../../assets/icons/soccerball.inverse.png'), 
+        icon: require('../../../assets/icons/Group.png'), 
         screen: 'OddEvenScreen' 
     },
 ];
@@ -62,7 +62,9 @@ const TimeSlotDashboard = () => {
               onPress={() => navigation.navigate(opt.screen, { time })}
             >
               {/* <Text style={styles.icon}>{opt.icon}</Text> */}
-              <Image source={opt.icon} style={{ width: 40, height: 30,padding:25,backgroundColor:'#D2042D',borderRadius:50 }} />
+             <View style={styles.iconBackground}>
+        <Image source={opt.icon} style={styles.optionIcon} />
+      </View>
               <Text style={styles.cardText}>{opt.title}</Text>
             </TouchableOpacity>
           ))}

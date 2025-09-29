@@ -4,7 +4,7 @@ import { StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#E8F5E9",
+    backgroundColor: "#fff",
     padding: 10,
   },
   header: {
@@ -53,6 +53,21 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "600",
     color: "#333",
+  },
+
+  iconBackground: {
+    width: 70,
+    height: 70,
+    borderRadius: 35,
+    backgroundColor: '#D2042D',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 5,
+  },
+  optionIcon: {
+    width: 60,
+    height: 40,
+    resizeMode: 'contain',
   },
 });
 

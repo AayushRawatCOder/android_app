@@ -3,12 +3,12 @@ import React from 'react';
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
 import { styles } from './GamesScreen.styles';
 import { NavigationProps } from '../../../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const GamesScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const gameTypes = [

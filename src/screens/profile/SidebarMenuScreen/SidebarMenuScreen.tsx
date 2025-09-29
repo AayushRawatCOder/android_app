@@ -110,7 +110,7 @@ const SidebarMenuScreen: React.FC<SidebarMenuScreenProps> = ({
   { id: 4, title: 'Game Rate', icon: groupIcon, screen: 'GameRateScreen' }, // Matches 'Game Rate'
 
   // Help & Information (Based on first list)
-  { id: 5, title: 'How to Play', icon: interrogationIcon, screen: 'HowToPlayScreen' }, // Matches 'How to play'
+  { id: 5, title: 'How to Play', icon: interrogationIcon, screen: 'HowToPlay' }, // Matches 'How to play'
   { id: 3, title: 'Feedback', icon: likeIcon, screen: 'FeedbackScreen' }, // Matches 'Feedback'
   { id: 1, title: 'About', icon: PersonIcon, screen: 'AboutScreen' }, // Prioritizing 'About Screen' from the first list over 'About'
 

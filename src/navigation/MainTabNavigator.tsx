@@ -14,7 +14,7 @@ import BidsIcon from '../assets/icons/gavel.png';
 import PassbookIcon from '../assets/icons/Passbook.png';
 import HomeIcon from '../assets/icons/Home.png';
 import FundsIcon from '../assets/icons/empty-wallet.png';
-import SupportIcon from '../assets/icons/support.png';
+import SupportIcon from '../assets/icons/bubble.left.and.text.bubble.right.fill (1).png';
 
 // Import the new AppHeader
 import AppHeader from '../components/common/AppHeader';

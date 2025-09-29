@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#D70F2F',
+    backgroundColor: colors.primary,
     paddingHorizontal: dimensions.padding.md,
     paddingVertical: dimensions.padding.sm,
     height: 64,
@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
   headerTitle: {
     fontSize: fonts.sizes.lg,
     fontWeight: fonts.weights.bold,
-    color: '#FFFFFF',
+    color: colors.white,
   },
   content: {
     flex: 1,
@@ -127,22 +127,26 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
+    gap: dimensions.margin.sm,
   },
   modalButton: {
     flex: 1,
     alignItems: 'center',
     padding: dimensions.padding.md,
+    borderRadius: dimensions.borderRadius.sm,
+    borderWidth: 1,
+    borderColor: colors.primary,
   },
   modalConfirmButton: {
-    backgroundColor: '#D70F2F',
-    borderRadius: dimensions.borderRadius.sm,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   modalButtonText: {
     fontSize: fonts.sizes.md,
-    color: '#D70F2F',
+    color: colors.primary,
     fontWeight: fonts.weights.bold,
   },
   modalConfirmText: {
-    color: '#FFFFFF',
+    color: colors.white,
   },
 });
