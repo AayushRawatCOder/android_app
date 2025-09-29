@@ -8,16 +8,15 @@ import {
   Alert,
   Modal,
   TextInput,
-  Image,
+  Platform,
+  Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { styles } from './SettingsScreen.styles';
-import { NavigationProps } from '../../../types';
 import { colors } from '../../../constants';
-import backarrow from '../../../assets/icons/backarrow.png'
 
-const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
+const SettingsScreen = ({ navigation }) => {
   const [pushNotifications, setPushNotifications] = useState(true);
   const [emailNotifications, setEmailNotifications] = useState(false);
   const [dailyLimit, setDailyLimit] = useState(0);
@@ -27,34 +26,88 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [showLimitModal, setShowLimitModal] = useState('');
   const [tempLimit, setTempLimit] = useState('');
 
-  const handleSpendingLimits = () => {
-    Alert.alert(
-      'Spending Limits',
-      'Set daily, weekly, or monthly spending limits to control gaming expenses.',
-      [
-        { text: 'Set Daily Limit', onPress: () => setShowLimitModal('daily') },
-        { text: 'Set Weekly Limit', onPress: () => setShowLimitModal('weekly') },
-        { text: 'Set Monthly Limit', onPress: () => setShowLimitModal('monthly') },
-        { text: 'Cancel', style: 'cancel' },
-      ]
-    );
-  };
-
   const handleSelfExclusion = () => {
     Alert.alert(
       'Self-Exclusion',
       'Temporarily or permanently exclude yourself from gaming activities.',
       [
-        { text: 'Temporary (24 hours)', style: 'destructive' },
-        { text: 'Temporary (7 days)', style: 'destructive' },
-        { text: 'Permanent', style: 'destructive' },
+        {
+          text: 'Temporary (24 hours)',
+          style: 'destructive',
+          onPress: () => Alert.alert('Success', '24-hour self-exclusion activated.'),
+        },
+        {
+          text: 'Temporary (7 days)',
+          style: 'destructive',
+          onPress: () => Alert.alert('Success', '7-day self-exclusion activated.'),
+        },
+        {
+          text: 'Permanent',
+          style: 'destructive',
+          onPress: () => Alert.alert('Success', 'Permanent self-exclusion activated.'),
+        },
         { text: 'Cancel', style: 'cancel' },
-      ]
+      ],
+      { cancelable: true }
     );
   };
 
   const handleDataExport = () => {
-    Alert.alert('Data Export', 'Your gaming and transaction data will be prepared for download.');
+    Alert.alert(
+      'Data Export',
+      'Your gaming and transaction data will be prepared for download.',
+      [
+        { text: 'OK', onPress: () => Alert.alert('Success', 'Data export request submitted.') },
+        { text: 'Cancel', style: 'cancel' },
+      ],
+      { cancelable: true }
+    );
+  };
+
+  const handleChangePassword = () => {
+    Alert.alert(
+      'Change Password',
+      'Redirecting to password change page.',
+      [
+        { text: 'OK', onPress: () => Linking.openURL('https://example.com/change-password') },
+        { text: 'Cancel', style: 'cancel' },
+      ],
+      { cancelable: true }
+    );
+  };
+
+  const handleTwoFactorAuth = () => {
+    Alert.alert(
+      '2FA',
+      'Redirecting to two-factor authentication setup.',
+      [
+        { text: 'OK', onPress: () => Linking.openURL('https://example.com/setup-2fa') },
+        { text: 'Cancel', style: 'cancel' },
+      ],
+      { cancelable: true }
+    );
+  };
+
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      'Delete Account',
+      'This action cannot be undone. All your data will be permanently deleted.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () => Alert.alert('Success', 'Account deletion request submitted.'),
+        },
+      ],
+      { cancelable: true }
+    );
+  };
+
+  const setLimit = (type, amount) => {
+    if (type === 'daily') setDailyLimit(amount);
+    else if (type === 'weekly') setWeeklyLimit(amount);
+    else if (type === 'monthly') setMonthlyLimit(amount);
   };
 
   const settingSections = [
@@ -83,53 +136,25 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
       title: 'Responsible Gaming',
       items: [
         {
-          title: 'Spending Limits',
-          subtitle: 'Set daily, weekly, or monthly limits',
-          type: 'action',
-          onPress: handleSpendingLimits,
-          accessibilityLabel: 'Set spending limits',
-        },
-        {
           title: 'Daily Limit',
-          subtitle: dailyLimit > 0 ? `Daily limit: ₹${dailyLimit}` : 'No daily limit set',
-          type: 'switch',
-          value: dailyLimit > 0,
-          onToggle: (newValue: boolean) => {
-            if (newValue) {
-              setShowLimitModal('daily');
-            } else {
-              setDailyLimit(0);
-            }
-          },
-          accessibilityLabel: 'Toggle daily spending limit',
+          subtitle: dailyLimit > 0 ? `Current limit: ₹${dailyLimit}` : 'Tap to set daily limit',
+          type: 'action',
+          onPress: () => setShowLimitModal('daily'),
+          accessibilityLabel: 'Set daily spending limit',
         },
         {
           title: 'Weekly Limit',
-          subtitle: weeklyLimit > 0 ? `Weekly limit: ₹${weeklyLimit}` : 'No weekly limit set',
-          type: 'switch',
-          value: weeklyLimit > 0,
-          onToggle: (newValue: boolean) => {
-            if (newValue) {
-              setShowLimitModal('weekly');
-            } else {
-              setWeeklyLimit(0);
-            }
-          },
-          accessibilityLabel: 'Toggle weekly spending limit',
+          subtitle: weeklyLimit > 0 ? `Current limit: ₹${weeklyLimit}` : 'Tap to set weekly limit',
+          type: 'action',
+          onPress: () => setShowLimitModal('weekly'),
+          accessibilityLabel: 'Set weekly spending limit',
         },
         {
           title: 'Monthly Limit',
-          subtitle: monthlyLimit > 0 ? `Monthly limit: ₹${monthlyLimit}` : 'No monthly limit set',
-          type: 'switch',
-          value: monthlyLimit > 0,
-          onToggle: (newValue: boolean) => {
-            if (newValue) {
-              setShowLimitModal('monthly');
-            } else {
-              setMonthlyLimit(0);
-            }
-          },
-          accessibilityLabel: 'Toggle monthly spending limit',
+          subtitle: monthlyLimit > 0 ? `Current limit: ₹${monthlyLimit}` : 'Tap to set monthly limit',
+          type: 'action',
+          onPress: () => setShowLimitModal('monthly'),
+          accessibilityLabel: 'Set monthly spending limit',
         },
         {
           title: 'Self-Exclusion',
@@ -146,7 +171,15 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
           onPress: () =>
             Alert.alert(
               'Help Resources',
-              'National Gambling Helpline: 1800-XXX-XXXX\nOnline Support: www.gamblingaddiction.org'
+              'National Gambling Helpline: 1800-XXX-XXXX\nOnline Support: www.gamblingaddiction.org',
+              [
+                {
+                  text: 'Visit Website',
+                  onPress: () => Linking.openURL('https://www.gamblingaddiction.org'),
+                },
+                { text: 'OK', style: 'cancel' },
+              ],
+              { cancelable: true }
             ),
           accessibilityLabel: 'Gaming addiction help',
         },
@@ -167,14 +200,14 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
           title: 'Change Password',
           subtitle: 'Update your account password',
           type: 'action',
-          onPress: () => Alert.alert('Change Password', 'Password change feature coming soon'),
+          onPress: handleChangePassword,
           accessibilityLabel: 'Change password',
         },
         {
           title: 'Two-Factor Authentication',
           subtitle: 'Add extra security to your account',
           type: 'action',
-          onPress: () => Alert.alert('2FA', 'Two-factor authentication setup coming soon'),
+          onPress: handleTwoFactorAuth,
           accessibilityLabel: 'Set up two-factor authentication',
         },
       ],
@@ -194,58 +227,49 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
           subtitle: 'Permanently delete your account',
           type: 'action',
           destructive: true,
-          onPress: () =>
-            Alert.alert(
-              'Delete Account',
-              'This action cannot be undone. All your data will be permanently deleted.',
-              [
-                { text: 'Cancel', style: 'cancel' },
-                { text: 'Delete', style: 'destructive' },
-              ]
-            ),
+          onPress: handleDeleteAccount,
           accessibilityLabel: 'Delete account',
         },
       ],
     },
   ];
 
-  const renderSettingItem = (item: any, index: number, isLast: boolean) => {
-    return (
-      <TouchableOpacity
-        key={index}
-        style={[styles.settingItem, isLast && styles.lastSettingItem]}
-        onPress={item.onPress}
-        disabled={item.type === 'switch'}
-        accessible={true}
-        accessibilityLabel={item.accessibilityLabel}
-      >
-        <View style={styles.settingItemContent}>
-          <View style={styles.settingTextContainer}>
-            <Text
-              style={[styles.settingTitle, item.destructive && styles.destructiveText]}
-              numberOfLines={1}
-            >
-              {item.title}
-            </Text>
-            <Text style={styles.settingSubtitle} numberOfLines={2}>
-              {item.subtitle}
-            </Text>
-          </View>
-          {item.type === 'switch' ? (
-            <Switch
-              value={item.value}
-              onValueChange={item.onToggle}
-              trackColor={{ false: '#767577', true: '#D70F2F' }}
-              thumbColor={item.value ? '#fff' : '#f4f3f4'}
-              accessibilityLabel={item.accessibilityLabel}
-            />
-          ) : (
-            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
-          )}
+  const renderSettingItem = (item, index, isLast) => (
+    <TouchableOpacity
+      key={index}
+      style={[styles.settingItem, isLast && styles.lastSettingItem]}
+      onPress={item.onPress}
+      disabled={item.type === 'switch'}
+      accessible={true}
+      accessibilityLabel={item.accessibilityLabel}
+      activeOpacity={0.7}
+    >
+      <View style={styles.settingItemContent}>
+        <View style={styles.settingTextContainer}>
+          <Text
+            style={[styles.settingTitle, item.destructive && styles.destructiveText]}
+            numberOfLines={1}
+          >
+            {item.title}
+          </Text>
+          <Text style={styles.settingSubtitle} numberOfLines={2}>
+            {item.subtitle}
+          </Text>
         </View>
-      </TouchableOpacity>
-    );
-  };
+        {item.type === 'switch' ? (
+          <Switch
+            value={item.value}
+            onValueChange={item.onToggle}
+            trackColor={{ false: colors.gray, true: colors.primary }}
+            thumbColor={item.value ? colors.white : colors.lightGray}
+            accessibilityLabel={item.accessibilityLabel}
+          />
+        ) : (
+          <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+        )}
+      </View>
+    </TouchableOpacity>
+  );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -255,8 +279,9 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
           onPress={() => navigation.goBack()}
           accessible={true}
           accessibilityLabel="Go back"
+          activeOpacity={0.7}
         >
-           <Image source={backarrow}/>
+          <Ionicons name="arrow-back" size={24} color={colors.white} />
         </TouchableOpacity>
         <View style={styles.headerTitleContainer}>
           <Text style={styles.headerTitle}>Settings</Text>
@@ -280,7 +305,12 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
       </ScrollView>
 
-      <Modal visible={!!showLimitModal} transparent={true} animationType="fade">
+      <Modal
+        visible={!!showLimitModal}
+        transparent={true}
+        animationType="fade"
+        hardwareAccelerated={Platform.OS === 'android'}
+      >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>
@@ -296,6 +326,7 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
               }}
               accessible={true}
               accessibilityLabel={`Enter ${showLimitModal} spending limit`}
+              autoFocus={true}
             />
             <View style={styles.modalButtons}>
               <TouchableOpacity
@@ -306,6 +337,7 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 }}
                 accessible={true}
                 accessibilityLabel="Cancel"
+                activeOpacity={0.7}
               >
                 <Text style={styles.modalButtonText}>Cancel</Text>
               </TouchableOpacity>
@@ -314,21 +346,16 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 onPress={() => {
                   const amount = parseInt(tempLimit) || 0;
                   if (amount < 0) {
-                    Alert.alert('Invalid Amount', 'Please enter a valid amount.');
+                    Alert.alert('Invalid Amount', 'Please enter a valid amount (0 to remove limit).');
                     return;
                   }
-                  if (showLimitModal === 'daily') {
-                    setDailyLimit(amount);
-                  } else if (showLimitModal === 'weekly') {
-                    setWeeklyLimit(amount);
-                  } else if (showLimitModal === 'monthly') {
-                    setMonthlyLimit(amount);
-                  }
+                  setLimit(showLimitModal, amount);
                   setShowLimitModal('');
                   setTempLimit('');
                 }}
                 accessible={true}
                 accessibilityLabel="Confirm spending limit"
+                activeOpacity={0.7}
               >
                 <Text style={[styles.modalButtonText, styles.modalConfirmText]}>Set</Text>
               </TouchableOpacity>

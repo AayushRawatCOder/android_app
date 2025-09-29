@@ -1,53 +1,52 @@
-// src/screens/auth/ChangeMPINScreen/ChangeMPINScreen.tsx
 import React, { useState } from 'react';
-import { View, Text, TextInput, Alert, TouchableOpacity, Image } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { View, Text, TextInput, Alert, TouchableOpacity, ActivityIndicator, Modal, Image } from 'react-native';
 import { styles } from './ChangeMPINScreen.styles';
-import { NavigationProps } from '../../../types';
-import Button from '../../../components/common/Button';
-import blackLockicon from '../../../assets/icons/lock.fill(1).png'
+import { SafeAreaView } from 'react-native-safe-area-context';
+import SuccessScreen from '../SuccessScreen';
+import Lockicon from '../../../assets/icons/lock.fill.png';
+import blackLockicon from '../../../assets/icons/lock.fill(1).png';
+import backarrow from '../../../assets/icons/backarrow.png';
 
-const ChangeMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
-  const [currentMpin, setCurrentMpin] = useState('');
-  const [newMpin, setNewMpin] = useState('');
+type Nav = { navigate: (screen: string, params?: any) => void; goBack: () => void };
+type Props = { navigation: Nav };
+
+const ChangeMPINScreen: React.FC<Props> = ({ navigation }) => {
+  const [mpin, setMpin] = useState('');
   const [confirmMpin, setConfirmMpin] = useState('');
-  const [showCurrent, setShowCurrent] = useState(false);
-  const [showNew, setShowNew] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
+  const [showMpin, setShowMpin] = useState(false);
+  const [showConfirmMpin, setShowConfirmMpin] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [successType, setSuccessType] = useState<'signup' | 'offline' | 'error'>('signup');
+  const [successMessage, setSuccessMessage] = useState('');
 
-  const [focus, setFocus] = useState<{ current: boolean; next: boolean; confirm: boolean }>({
-    current: false,
-    next: false,
-    confirm: false,
-  });
-
-  const handleChangeMPIN = async () => {
-    if (!currentMpin || !newMpin || !confirmMpin) {
-      Alert.alert('Error', 'Please fill all MPIN fields');
+  const handleSetMPIN = async () => {
+    if (!mpin || !confirmMpin) {
+      Alert.alert('Error', 'Please enter MPIN in both fields');
       return;
     }
-    if (currentMpin.length !== 4 || newMpin.length !== 4 || confirmMpin.length !== 4) {
-      Alert.alert('Error', 'All MPINs must be exactly 4 digits');
+    if (mpin.length !== 4) {
+      Alert.alert('Error', 'MPIN must be exactly 4 digits');
       return;
     }
-    if (newMpin !== confirmMpin) {
-      Alert.alert('Error', 'New MPIN does not match');
+    if (mpin !== confirmMpin) {
+      Alert.alert('Error', 'MPIN does not match');
       return;
     }
-    if (currentMpin === newMpin) {
-      Alert.alert('Error', 'New MPIN must be different from current MPIN');
-      return;
-    }
-
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      Alert.alert('Success', 'MPIN changed successfully!', [
-        { text: 'OK', onPress: () => navigation.navigate('LoginWithMPIN') },
-      ]);
-    }, 1200);
+      setSuccessType('signup');
+      setSuccessMessage('MPIN changed successfully!');
+      setShowSuccess(true);
+    }, 2000);
+  };
+
+  const handleModalClose = () => {
+    setShowSuccess(false);
+    if (successType === 'signup') {
+      navigation.navigate('LoginWithMPINScreen');
+    }
   };
 
   return (
@@ -55,132 +54,81 @@ const ChangeMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
       <View style={styles.content}>
         <View style={styles.header}>
           <View style={styles.titleRow}>
-            <View style={styles.headerIconWrap}>
-              <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-                        <Text style={styles.backIcon}>←</Text>
-                      </TouchableOpacity>
-            </View>
+            <TouchableOpacity onPress={() => navigation.goBack()}>
+              <Image source={backarrow} style={styles.backIcon} />
+            </TouchableOpacity>
             <Text style={styles.title}>CHANGE MPIN</Text>
           </View>
         </View>
-          <Text style={styles.subtitle}>Enter your old MPIN and create a new one</Text>
+        <Text style={styles.subtitle}>India's best satta matka app welcomes you</Text>
 
         <View style={styles.formContainer}>
           <View style={styles.fieldContainer}>
-            <Text style={styles.fieldLabel}>Current MPIN</Text>
-            <View
-              style={[
-                styles.inputContainer,
-                focus.current ? styles.inputContainerFocused : undefined,
-              ]}
-            >
-              <View style={styles.inputIcon}>
-               <Image source={blackLockicon} style={styles.inputIconImg} />
-              </View>
-              <TextInput
-                style={styles.input}
-                placeholder="Enter Current MPIN"
-                value={currentMpin}
-                onChangeText={setCurrentMpin}
-                keyboardType="number-pad"
-                maxLength={4}
-                secureTextEntry={!showCurrent}
-                placeholderTextColor="#9A9AA3"
-                onFocus={() => setFocus((s) => ({ ...s, current: true }))}
-                onBlur={() => setFocus((s) => ({ ...s, current: false }))}
-              />
-              <TouchableOpacity
-                style={styles.eyeIcon}
-                onPress={() => setShowCurrent((v) => !v)}
-                hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
-              >
-                <Icon name={showCurrent ? 'eye-off-outline' : 'eye-outline'} size={20} color="#6C6C74" />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <View style={styles.fieldContainer}>
             <Text style={styles.fieldLabel}>New MPIN</Text>
-            <View
-              style={[
-                styles.inputContainer,
-                focus.next ? styles.inputContainerFocused : undefined,
-              ]}
-            >
+            <View style={styles.inputContainer}>
               <View style={styles.inputIcon}>
                 <Image source={blackLockicon} style={styles.inputIconImg} />
               </View>
               <TextInput
                 style={styles.input}
                 placeholder="Enter New MPIN"
-                value={newMpin}
-                onChangeText={setNewMpin}
+                placeholderTextColor="#9A9AA2"
+                value={mpin}
+                onChangeText={t => setMpin(t.replace(/[^0-9]/g, '').slice(0, 4))}
                 keyboardType="number-pad"
                 maxLength={4}
-                secureTextEntry={!showNew}
-                placeholderTextColor="#9A9AA3"
-                onFocus={() => setFocus((s) => ({ ...s, next: true }))}
-                onBlur={() => setFocus((s) => ({ ...s, next: false }))}
+                secureTextEntry={!showMpin}
               />
-              <TouchableOpacity
-                style={styles.eyeIcon}
-                onPress={() => setShowNew((v) => !v)}
-                hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
-              >
-                <Icon name={showNew ? 'eye-off-outline' : 'eye-outline'} size={20} color="#6C6C74" />
+              <TouchableOpacity style={styles.eyeIcon} onPress={() => setShowMpin(!showMpin)}>
+                <Text style={styles.eyeIconText}>{showMpin ? '👁' : '👁‍🗨'}</Text>
               </TouchableOpacity>
             </View>
           </View>
 
           <View style={styles.fieldContainer}>
             <Text style={styles.fieldLabel}>Confirm New MPIN</Text>
-            <View
-              style={[
-                styles.inputContainer,
-                focus.confirm ? styles.inputContainerFocused : undefined,
-              ]}
-            >
+            <View style={styles.inputContainer}>
               <View style={styles.inputIcon}>
-                <Icon name="lock-reset" size={20} color="#6C6C74" />
+                <Image source={blackLockicon} style={styles.inputIconImg} />
               </View>
               <TextInput
                 style={styles.input}
                 placeholder="Confirm New MPIN"
+                placeholderTextColor="#9A9AA2"
                 value={confirmMpin}
-                onChangeText={setConfirmMpin}
+                onChangeText={t => setConfirmMpin(t.replace(/[^0-9]/g, '').slice(0, 4))}
                 keyboardType="number-pad"
                 maxLength={4}
-                secureTextEntry={!showConfirm}
-                placeholderTextColor="#9A9AA3"
-                onFocus={() => setFocus((s) => ({ ...s, confirm: true }))}
-                onBlur={() => setFocus((s) => ({ ...s, confirm: false }))}
+                secureTextEntry={!showConfirmMpin}
               />
-              <TouchableOpacity
-                style={styles.eyeIcon}
-                onPress={() => setShowConfirm((v) => !v)}
-                hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
-              >
-                <Icon name={showConfirm ? 'eye-off-outline' : 'eye-outline'} size={20} color="#6C6C74" />
+              <TouchableOpacity style={styles.eyeIcon} onPress={() => setShowConfirmMpin(!showConfirmMpin)}>
+                <Text style={styles.eyeIconText}>{showConfirmMpin ? '👁' : '👁‍🗨'}</Text>
               </TouchableOpacity>
             </View>
           </View>
 
-          <View style={styles.buttonContainer}>
-            <Button
-              title="UPDATE"
-              onPress={handleChangeMPIN}
-              loading={loading}
-              variant="primary"
-              size="large"
-              containerStyle={styles.button}
-              textStyle={styles.buttonText}
-            />
+          <View style={styles.buttonWrap}>
+            <TouchableOpacity style={styles.button} onPress={handleSetMPIN} disabled={loading}>
+              {loading ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.buttonText}>UPDATE</Text>}
+            </TouchableOpacity>
           </View>
         </View>
 
         <View style={styles.footer}>
           <Text style={styles.footerText}>Keep MPIN confidential and avoid simple patterns</Text>
         </View>
+
+        <Modal
+          visible={showSuccess}
+          transparent={true}
+          animationType="fade"
+          onRequestClose={handleModalClose}
+        >
+          <SuccessScreen
+            navigation={navigation}
+            route={{ params: { type: successType, message: successMessage, onNavigate: handleModalClose } }}
+          />
+        </Modal>
       </View>
     </SafeAreaView>
   );
