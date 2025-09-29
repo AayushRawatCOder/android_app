@@ -150,6 +150,7 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     width: '90%',
     alignSelf: 'center',
+    marginBottom:40
   },
   paginationButton: {
     paddingHorizontal: 10,

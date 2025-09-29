@@ -180,7 +180,6 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
           </View>
         ))}
       </ScrollView>
-
       <View style={styles.pagination}>
         <TouchableOpacity
           style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
@@ -231,6 +230,7 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
           </Text>
         </TouchableOpacity>
       </View>
+
     </SafeAreaView>
   );
 };
