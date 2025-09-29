@@ -7,6 +7,7 @@ import { useNavigation } from '@react-navigation/native';
 import HomeScreen from '../screens/home/HomeScreen';
 import WalletScreen from '../screens/wallet/WalletScreen';
 import HelpSupportScreen from '../screens/support/HelpSupportScreen';
+import HelpSupportScreen2 from '../screens/support/HelpSupportScreen/HelpSupportScreen2';
 import BidsMainScreen from '../screens/mybids/BidsMainScreen';
 
 // Import icons
@@ -18,7 +19,7 @@ import SupportIcon from '../assets/icons/support.png';
 
 // Import the new AppHeader
 import AppHeader from '../components/common/AppHeader';
-import HelpSupportScreen2 from '../screens/support/HelpSupportScreen/HelpSupportScreen2';
+
 
 const Tab = createBottomTabNavigator();
 

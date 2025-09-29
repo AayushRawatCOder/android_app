@@ -88,7 +88,7 @@ const JackportDashboard: React.FC<NavigationProps> = ({ navigation }) => {
       {/* Trusted Platform Banner */}
       <View style={styles.bannerContainer}>
         <Text style={styles.bannerText}>
-          Saat777 ™ India's Trusted Matka Platform Trusted by Mil
+          Sana777 ™ India's Trusted Matka Platform Trusted by Mil
         </Text>
       </View>
       <View style={styles.tabs}>

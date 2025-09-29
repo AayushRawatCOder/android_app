@@ -76,6 +76,7 @@ const HelpSupportScreen2 = () => {
 };
 
 export default HelpSupportScreen2;
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,

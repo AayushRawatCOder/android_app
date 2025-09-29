@@ -37,6 +37,7 @@ const CallSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const handleCallNow = () => {
     setCallState('connecting');
+     navigation.navigate("CallingScreen");
     setTimeout(() => {
       setCallState('connected');
       setTimeout(() => {
