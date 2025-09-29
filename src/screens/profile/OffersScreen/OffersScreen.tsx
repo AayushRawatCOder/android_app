@@ -5,10 +5,14 @@ import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../../../components/common/Button';
 import LinearGradient from 'react-native-linear-gradient';
+import AnimatedSidebar from '../../profile/SidebarMenuScreen/AnimatedSidebar';
+import SidebarMenuScreen from '../../profile/SidebarMenuScreen';
 import historyIcon from '../../../assets/icons/clock.arrow.circlepath.png';
 import bellIcon from '../../../assets/icons/icon _bell_ (1).png';
+import appsIcon from '../../../assets/icons/fi-rr-apps.png';
 
 const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [selectedTab, setSelectedTab] = useState('All Offers');
   const [selectedOffer, setSelectedOffer] = useState(null);
   const [offersState, setOffersState] = useState([
@@ -17,8 +21,8 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       type: 'First Deposit Bonus',
       percentage: '100%',
       description: 'Get 100% match bonus',
-      minAmount: 'Min ₹1',
-      maxAmount: 'Max ₹5,000',
+      minAmount: 'Min: ₹1',
+      maxAmount: 'Max: ₹5,000',
       color: '#16A34A',
       bgColor: ['#16A34A', '#4ADE80'],
       status: 'NEW',
@@ -30,8 +34,8 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       type: 'Welcome Bonus',
       percentage: '100%',
       description: 'Get 100% bonus on first deposit',
-      minAmount: 'Min ₹1',
-      maxAmount: 'Max ₹5000',
+      minAmount: 'Min: ₹1',
+      maxAmount: 'Max: ₹5,000',
       color: '#EE5A24',
       bgColor: ['#EE5A24', '#FF6B6B'],
       status: 'HOT',
@@ -43,8 +47,8 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       type: 'Refer & Earn',
       percentage: '10%',
       description: 'Earn 10% for first Deposit every person.',
-      minAmount: 'Min ₹100',
-      maxAmount: 'Max ₹5000',
+      minAmount: 'Per Friend',
+      maxAmount: 'No Limit',
       color: '#0ABDE3',
       bgColor: ['#0ABDE3', '#48DBFB'],
       status: 'NEW',
@@ -60,16 +64,42 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       percentage: '100%',
       amount: '₹100.0',
       description: 'Get 100% match bonus',
-      date: '19/06/2026',
-      transactionType: 'Referral Type: Bonus Credit',
-      status: 'Claimed'
+      date: '19/06/2025',
+      transactionType: 'Transaction Type: Bonus Credit',
+      status: 'EXPIRED',
+      statusColor: 'rgba(255, 255, 255, 0.25)',
+      bgColor: ['#22C55E', '#4ADE80'],
+      minAmount: 'Min: ₹1',
+      maxAmount: 'Max: ₹5,000',
+      buttonText: 'Claimed',
+      buttonBg: 'rgba(255, 255, 255, 0.3)'
+    },
+    {
+      id: '5',
+      type: 'Welcome Bonus',
+      percentage: '100%',
+      amount: '',
+      description: 'Get 100% bonus on first deposit',
+      date: '19/06/2025',
+      transactionType: 'Transaction Type: Bonus Expired',
+      status: 'EXPIRED',
+      statusColor: '#FCD34D',
+      bgColor: ['#EF4444', '#F87171'],
+      minAmount: 'Min: ₹1',
+      maxAmount: 'Max: ₹5,000',
+      buttonText: 'Expired',
+      buttonBg: 'rgba(255, 255, 255, 0.3)'
     }
   ]);
 
   const tabs = ['All Offers', 'Bonus', 'Cashback'];
 
-  const handleBack = () => {
-    navigation.goBack();
+  const handleSidebarClose = () => {
+    setIsSidebarOpen(false);
+  };
+
+  const handleMenuToggle = () => {
+    setIsSidebarOpen(!isSidebarOpen);
   };
 
   const handleClaimOffer = (offer: any) => {
@@ -86,8 +116,14 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
         amount: '₹100.0',
         description: selectedOffer.description,
         date: '27/09/2025',
-        transactionType: selectedOffer.type.includes('Refer') ? 'Referral Type: Bonus Credit' : 'Bonus Credit',
-        status: 'Claimed'
+        transactionType: selectedOffer.type.includes('Refer') ? 'Transaction Type: Bonus Credit' : 'Transaction Type: Bonus Credit',
+        status: 'EXPIRED',
+        statusColor: 'rgba(255, 255, 255, 0.25)',
+        bgColor: selectedOffer.bgColor,
+        minAmount: selectedOffer.minAmount,
+        maxAmount: selectedOffer.maxAmount,
+        buttonText: 'Claimed',
+        buttonBg: 'rgba(255, 255, 255, 0.3)'
       }]);
     }
     setSelectedOffer(null);
@@ -103,50 +139,38 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       >
         <View style={styles.offerHeader}>
           <View style={styles.offerHeaderLeft}>
-            <Text style={[styles.offerType]}>{offer.type}</Text>
+            <Text style={styles.offerType}>{offer.type}</Text>
             <View style={[styles.statusBadge, { backgroundColor: offer.color }]}>
               <Text style={styles.statusText}>{offer.status}</Text>
             </View>
           </View>
           <View style={styles.percentageContainer}>
-            <Text style={[styles.offerPercentage, { color: offer.color }]}>{offer.percentage}</Text>
+            <Text style={styles.offerPercentage}>{offer.percentage}</Text>
           </View>
         </View>
         <View style={styles.offerContent}>
           <Text style={styles.offerDescription}>{offer.description}</Text>
           <View style={styles.offerDetails}>
-            <Text style={styles.offerAmount}>{offer.minAmount}</Text>
-            <Text style={styles.offerAmount}>{offer.maxAmount}</Text>
-          </View>
-          <View style={styles.offerActions}>
+            <TouchableOpacity style={[styles.amountButton, { backgroundColor: 'rgba(255, 255, 255, 0.2)' }]}>
+              <Text style={styles.amountText}>{offer.minAmount}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.amountButton, { backgroundColor: 'rgba(255, 255, 255, 0.2)' }]}>
+              <Text style={styles.amountText}>{offer.maxAmount}</Text>
+            </TouchableOpacity>
+            <View style={styles.offerActions}>
             <TouchableOpacity
-              style={[styles.claimButton, { backgroundColor: offer.color }]}
+              style={[styles.claimButton, { backgroundColor: offer.color === '#16A34A' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.2)' }]}
               onPress={() => handleClaimOffer(offer)}
               disabled={offer.claimed}
             >
-              <Text style={styles.claimButtonText}>{offer.claimed ? 'Claimed' : 'Claim Now'}</Text>
+              <Text style={[styles.claimButtonText, { color: offer.color === '#16A34A' ? offer.color : '#FFFFFF' }]}>
+                {offer.type === 'Refer & Earn' ? 'Refer Now' : 'Claim Now'}
+              </Text>
             </TouchableOpacity>
+          </View>
           </View>
         </View>
       </LinearGradient>
-    </View>
-  );
-
-  const renderClaimedOfferCard = (offer: any) => (
-    <View key={offer.id} style={styles.claimedOfferCard}>
-      <View style={styles.claimedHeader}>
-        <Text style={styles.claimedDate}>{offer.date}</Text>
-        <View style={styles.claimedBadge}>
-          <Text style={styles.claimedText}>{offer.status}</Text>
-        </View>
-      </View>
-      <Text style={styles.claimedAmount}>{offer.amount}</Text>
-      <Text style={styles.claimedTransaction}>{offer.transactionType}</Text>
-      <View style={styles.claimedActions}>
-        <TouchableOpacity style={styles.expiredButton}>
-          <Text style={styles.expiredText}>Expired</Text>
-        </TouchableOpacity>
-      </View>
     </View>
   );
 
@@ -154,10 +178,10 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.headerContainer}>
         <View style={styles.header}>
-          <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+          <TouchableOpacity style={styles.backButton} onPress={handleMenuToggle}>
             <View style={styles.headerLeft}>
               <View style={styles.iconContainer}>
-                <Text style={styles.backIcon}>←</Text>
+                <Image source={appsIcon} style={styles.backIcon}/>
               </View>
               <Text style={styles.headerTitle}>OFFERS</Text>
             </View>
@@ -167,7 +191,6 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </TouchableOpacity>
         </View>
       </View>
-
       <View>
         <Image
           source={require('../../../assets/images/offer.png')}
@@ -175,7 +198,6 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
           resizeMode="cover"
         />
       </View>
-
       <View style={styles.tabsContainer}>
         <View style={styles.tabsWrapper}>
           {tabs.map((tab) => (
@@ -194,11 +216,9 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Image source={historyIcon} style={styles.timerText} />
         </TouchableOpacity>
       </View>
-
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.sectionTitle}>Offers</Text>
         <View style={styles.offersContainer}>{offersState.map(renderOfferCard)}</View>
-
         <Text style={styles.sectionTitle}>More Offers</Text>
         <View style={styles.moreOffersSection}>
           <View style={styles.vipSection}>
@@ -211,7 +231,6 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
               <Text style={styles.viewButtonText}>View</Text>
             </TouchableOpacity>
           </View>
-
           <TouchableOpacity style={styles.audioSection}>
             <View style={styles.playButton}>
               <Text style={styles.playIcon}>▶️</Text>
@@ -219,7 +238,6 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
             <Text style={styles.audioText}>Click here to Listen</Text>
           </TouchableOpacity>
         </View>
-
         <Text style={styles.sectionTitle}>Terms & Conditions</Text>
         <View style={styles.termsSection}>
           <Text style={styles.termItem}>• All offers are subject to terms and conditions</Text>
@@ -227,12 +245,8 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Text style={styles.termItem}>• Offers valid for limited time only</Text>
           <Text style={styles.termItem}>• Management reserves the right to modify offers</Text>
         </View>
-
-        <Text style={styles.sectionTitle}>Your Claimed Offers</Text>
-        {claimedOffersState.map(renderClaimedOfferCard)}
         <View style={styles.bottomSpacing} />
       </ScrollView>
-
       <Modal
         visible={!!selectedOffer}
         transparent={true}
@@ -253,6 +267,19 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </View>
         </View>
       </Modal>
+      {isSidebarOpen && (
+        <SidebarMenuScreen
+          navigation={navigation}
+          onClose={handleSidebarClose}
+        />
+      )}
+      <AnimatedSidebar
+        visible={isSidebarOpen}
+        onClose={handleSidebarClose}
+        navigation={navigation}
+        widthPct={0.84}
+        backdropOpacity={0.45}
+      />
     </SafeAreaView>
   );
 };

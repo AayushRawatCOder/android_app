@@ -8,12 +8,14 @@ import {
   Alert,
   Modal,
   TextInput,
+  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { styles } from './SettingsScreen.styles';
 import { NavigationProps } from '../../../types';
 import { colors } from '../../../constants';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [pushNotifications, setPushNotifications] = useState(true);
@@ -254,7 +256,7 @@ const SettingsScreen: React.FC<NavigationProps> = ({ navigation }) => {
           accessible={true}
           accessibilityLabel="Go back"
         >
-          <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+           <Image source={backarrow}/>
         </TouchableOpacity>
         <View style={styles.headerTitleContainer}>
           <Text style={styles.headerTitle}>Settings</Text>

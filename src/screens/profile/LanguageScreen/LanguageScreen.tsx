@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, FlatList } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, Image } from "react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from "../../../types";
+import backarrow from '../../../assets/icons/backarrow.png'
 
 
 const languages = [
@@ -22,7 +23,7 @@ const LanguageScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>LANGUAGE</Text>
         <View style={styles.placeholder} />

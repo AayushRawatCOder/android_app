@@ -6,11 +6,13 @@ import {
   TouchableOpacity,
   TextInput,
   ScrollView,
+  Image,
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { styles } from './SingleDigitBulkScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 interface RouteParams {
   time: string;
@@ -50,7 +52,7 @@ const SingleDigitBulkScreen: React.FC<NavigationProps> = ({ navigation }) => {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{time} - SINGLE DIGIT BULK</Text>
         <Text style={styles.balance}>₹ 100</Text>

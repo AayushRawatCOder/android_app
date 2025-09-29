@@ -10,6 +10,7 @@ import { Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './HowToPlayScreen.styles.ts';
 import { NavigationProps } from '../../../types';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const HowToPlayScreen: React.FC<NavigationProps> = ({ navigation }) => {
   // Mock data for tutorial videos
@@ -58,7 +59,7 @@ const HowToPlayScreen: React.FC<NavigationProps> = ({ navigation }) => {
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.title}>HOW TO PLAY</Text>
         <View style={styles.languageSelector}>

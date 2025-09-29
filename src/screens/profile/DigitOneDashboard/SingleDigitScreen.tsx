@@ -6,11 +6,13 @@ import {
   TouchableOpacity,
   TextInput,
   ScrollView,
+  Image,
 } from "react-native";
 import { useRoute } from "@react-navigation/native";
 import { styles } from "./SingleDigitScreen.styles.ts";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { NavigationProps } from "../../../types";
+import backarrow from '../../../assets/icons/backarrow.png'
 
 interface PointEntry {
   id: number;
@@ -60,7 +62,7 @@ const SingleDigitScreen: React.FC<NavigationProps> = ({ navigation }) => {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{time} - SINGLE DIGIT</Text>
         <Text style={styles.balance}>₹ 100</Text>

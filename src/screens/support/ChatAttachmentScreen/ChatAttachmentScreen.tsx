@@ -10,6 +10,7 @@ import { styles } from './ChatAttachmentScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CallIcon from '../../../assets/icons/call.png';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const ChatAttachmentScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const attachmentOptions = [
@@ -36,7 +37,7 @@ const ChatAttachmentScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
              <View style={styles.header}>
           <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-            <Text style={styles.backIcon}>←</Text>
+             <Image source={backarrow} style={styles.backIcon}/>
             <View>
               <Text style={styles.chatSupportText}>CHAT SUPPORT</Text>
               <View style={styles.supportInfo}>

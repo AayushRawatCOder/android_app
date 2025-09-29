@@ -5,10 +5,12 @@ import {
   TouchableOpacity,
   TextInput,
   StatusBar,
+  Image,
 } from 'react-native';
 import { styles } from './HalfRedJodiScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const HalfRedJodiScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -43,7 +45,7 @@ const HalfRedJodiScreen: React.FC = () => {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton}onPress={() => navigation.goBack()}>
-          <Text style={styles.backArrow}>←</Text>
+          <Image source={backarrow} style={styles.backArrow}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{time} - HALF RED JODI</Text>
         <View style={styles.timerContainer}>

@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  backButtonText: {
+  backIcon: {
     fontSize: 20,
     color: '#666',
     fontWeight: 'bold',

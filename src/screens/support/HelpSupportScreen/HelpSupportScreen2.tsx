@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import {
   View,
   Text,
@@ -13,11 +13,10 @@ const HelpSupportScreen2 = () => {
   const [modalVisible, setModalVisible] = useState(false);
 
   // 👇 Show popup every time screen is focused
-  useFocusEffect(
-    useCallback(() => {
-      setModalVisible(true);
-    }, [])
-  );
+    useEffect(() => {
+  setModalVisible(true);
+}, []);
+  
 
   const handleOptionPress = (option: string) => {
     setModalVisible(false);

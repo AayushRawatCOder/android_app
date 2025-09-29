@@ -1,4 +1,3 @@
-// src/screens/auth/LoginWithMPINScreen/LoginWithMPINScreen.styles.ts
 import { StyleSheet } from 'react-native';
 
 const RED = '#D81B3A';
@@ -17,38 +16,37 @@ export const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingHorizontal: 18,
-    paddingTop: 22,
-    paddingBottom: 16,
+    paddingHorizontal: 20,
+    paddingTop: 30,
+    paddingBottom: 20,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
   },
   iconContainer: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
   icon: {
-    width:40,
-    height:40
+    width: 32,
+    height: 32,
   },
   title: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: 'bold',
     color: RED,
-    letterSpacing: 0.4,
-    marginLeft:15
+    letterSpacing: 0.5,
+    marginLeft: 12,
   },
-
   welcomeBanner: {
-    marginTop: 25,
-    paddingVertical: 22,
-    paddingHorizontal: 16,
+    marginTop: 30,
+    paddingVertical: 24,
+    paddingHorizontal: 20,
     alignItems: 'center',
   },
   bannerContent: {
@@ -56,41 +54,32 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   bannericon: {
-    height:250,
-    width:250
+    height: 200,
+    width: 200,
   },
-  characterContainer: {
-    width: '100%',
-    alignItems: 'center',
-    marginTop: 16,
-  },
-  character: {
-    fontSize: 70,
-  },
-
   formContainer: {
-    marginTop: 8,
+    marginTop: 12,
     alignItems: 'center',
   },
   mpinLabel: {
     width: '100%',
-    paddingHorizontal: 6,
-    fontSize: 14,
+    paddingHorizontal: 8,
+    fontSize: 15,
     fontWeight: '700',
     color: TEXT_MID,
-    marginBottom: 14,
+    marginBottom: 16,
   },
   mpinContainer: {
     width: '100%',
-    paddingHorizontal: 6,
+    paddingHorizontal: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 26,
+    marginBottom: 30,
   },
   mpinBox: {
-    width: 56,
-    height: 56,
-    borderRadius: 10,
+    width: 60,
+    height: 60,
+    borderRadius: 12,
     backgroundColor: BOX_BG,
     borderWidth: 1,
     borderColor: BOX_BORDER,
@@ -98,85 +87,78 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
+    elevation: 4,
   },
   mpinBoxText: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: '800',
     color: TEXT_DARK,
   },
   hiddenInput: {
-    position: 'absolute',
+    height: 0,
+    width: 0,
     opacity: 0,
-    width: 1,
-    height: 1,
   },
-
   buttonContainer: {
     width: '100%',
-    paddingHorizontal: 6,
-    marginTop: 4,
-    marginBottom: 14,
+    paddingHorizontal: 8,
+    marginTop: 8,
+    marginBottom: 16,
   },
-
   primaryButtonWrap: {
     borderRadius: 28,
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.18,
-    shadowRadius: 8,
-    elevation: 6,
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    elevation: 8,
   },
   primaryButton: {
     backgroundColor: RED,
-    height: 54,
+    height: 56,
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 20,
   },
   primaryButtonText: {
     color: '#FFFFFF',
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '800',
     letterSpacing: 0.8,
   },
-
   forgotContainer: {
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 24,
   },
   forgotText: {
-    fontSize: 13,
+    fontSize: 14,
     color: RED,
     fontWeight: '600',
+    padding: 10,
   },
-
   fingerprintContainer: {
     alignItems: 'center',
-    marginTop: 6,
-    marginBottom: 14,
+    marginTop: 8,
+    marginBottom: 16,
   },
   fingerprintButton: {
-    width: 58,
-    height: 58,
-    borderRadius: 29,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     backgroundColor: CARD,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  fingerprintIcon: {
-    fontSize: 34,
-    color: TEXT_DARK,
-  },
-
   footerContainer: {
     alignItems: 'center',
+    paddingBottom: 16,
   },
   footerText: {
-    fontSize: 10.5,
+    fontSize: 11,
     color: '#9A9A9A',
     textAlign: 'center',
   },

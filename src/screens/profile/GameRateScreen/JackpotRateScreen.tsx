@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { styles } from './RateDetail.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const JackpotRateScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const jackpotRates = [{ name: 'Jodi Digits', value: '9.5' }];
@@ -11,7 +12,7 @@ const JackpotRateScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>JACKPOT RATE</Text>
         <View style={styles.placeholder} />

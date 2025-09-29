@@ -7,10 +7,12 @@ import {
   TextInput,
   ScrollView,
   Alert,
+  Image,
 } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './JodiDigitScreen.styles';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 interface Bid {
   id: number;
@@ -63,7 +65,7 @@ const GroupJodiScreen = () => {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backArrow}>←</Text>
+          <Image source={backarrow} style={styles.backArrow}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{time} - GROUP JODI</Text>
         <View style={styles.walletBox}>

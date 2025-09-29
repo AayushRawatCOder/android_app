@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import WalletIcon from '../../../assets/icons/icon _wallet_.png';
 import historyIcon from '../../../assets/icons/history.png';
 import PersonIcon from '../../../assets/icons/person.fill (1).png';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const AddFundsScreen: React.FC<NavigationProps> = ({ navigation,}) => {
   const [selectedAmount, setSelectedAmount] = useState<string>('');
@@ -89,7 +90,7 @@ const AddFundsScreen: React.FC<NavigationProps> = ({ navigation,}) => {
 
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backButtonText}>←</Text>
+           <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.headerTitle}>ADD FUND</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.historyButton} onPress={handleHistory}>

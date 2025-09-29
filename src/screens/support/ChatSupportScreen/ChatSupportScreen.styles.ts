@@ -20,10 +20,10 @@ backButton: {
   flex: 1,
 },
 backIcon: {
-  color: '#FFFFFF',
-  fontSize: 24,
+  width: 24,
+  height: 24,
+  tintColor: '#FFFFFF',
   marginRight: 10,
-  fontWeight: 'bold', 
 },
 chatSupportText: {
   color: '#FFFFFF',
@@ -39,7 +39,7 @@ onlineIndicator: {
   width: 8,
   height: 8,
   borderRadius: 4,
-  backgroundColor: '#39ff14', // Bright green color
+  backgroundColor: '#39ff14',
   marginRight: 5,
 },
 supportName: {
@@ -49,39 +49,6 @@ supportName: {
 callButton: {
   padding: 8,
 },
-callIcon: {
-  fontSize: 24,
-  color: '#FFFFFF',
-  fontWeight: 'bold',
-  // Using a phone emoji as a placeholder for the icon
-},
-  // callButton: {
-  //   padding: 8,
-  // },
-  // callIcon: {
-  //   fontSize: 20,
-  //   color: '#FFFFFF',
-  // },
-  statusBar: {
-    backgroundColor: '#D70F2F',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    paddingBottom: 12,
-    paddingLeft:25
-  },
-  onlineIndicator: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#4CAF50',
-    marginRight: 8,
-  },
-  supportName: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '500',
-  },
   dateHeader: {
     alignItems: 'center',
     paddingVertical: 12,
@@ -219,7 +186,8 @@ callIcon: {
     padding: 8,
   },
   emojiIcon: {
-    fontSize: 20,
+    width: 24,
+    height: 24,
   },
   messageInput: {
     flex: 1,
@@ -240,13 +208,13 @@ callIcon: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#D70F2F',
+    backgroundColor: '#fff',
     justifyContent: 'center',
     alignItems: 'center',
   },
   attachmentIcon: {
-    fontSize: 16,
-    color: '#FFFFFF',
+    width: 40,
+    height: 40,
   },
   micButton: {
     width: 40,
@@ -260,7 +228,12 @@ callIcon: {
     backgroundColor: '#EF4444',
   },
   micIcon: {
-    fontSize: 16,
+    width: 20,
+    height: 20,
+    tintColor: '#FFFFFF',
+  },
+  sendIcon: {
+    fontSize: 20,
     color: '#FFFFFF',
   },
 });

@@ -179,7 +179,7 @@ const MainTabNavigator = () => {
         }}
       >
         {(props) => (
-          <HelpSupportScreen2 {...props} />
+          <HelpSupportScreen {...props} />
         )}
       </Tab.Screen>
     </Tab.Navigator>

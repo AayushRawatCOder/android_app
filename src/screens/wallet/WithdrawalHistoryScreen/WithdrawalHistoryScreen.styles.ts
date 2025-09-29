@@ -162,8 +162,9 @@ export const styles = StyleSheet.create({
     borderRadius: 30,
     paddingHorizontal: 20,
     paddingVertical: 12,
-    margin: 20,
-    marginBottom: 30,
+    marginHorizontal: 20,
+    marginTop: 10,
+    marginBottom: 40,
   },
   paginationButton: {
     flexDirection: 'row',

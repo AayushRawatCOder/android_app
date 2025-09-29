@@ -7,11 +7,13 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
+  Image,
 } from 'react-native';
 import { styles } from './WithdrawScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const WithdrawScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [amount, setAmount] = useState('');
@@ -62,7 +64,8 @@ const WithdrawScreen: React.FC<NavigationProps> = ({ navigation }) => {
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.backButtonText}>← Withdraw</Text>
+           <Image source={backarrow} style={styles.backIcon}/>
+          <Text style={styles.backButtonText}>Withdraw</Text>
         </TouchableOpacity>
       </View>
 

@@ -11,6 +11,7 @@ import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import GlobelIcon from '../../../assets/icons/fi-rr-world.png';
 import CallIcon from '../../../assets/icons/fi-rr-phone-call.png';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 type CallState = 'initial' | 'connecting' | 'connected' | 'ended';
 
@@ -141,7 +142,7 @@ const CallSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+           <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.backText}>CALL US</Text>
         </TouchableOpacity>
       </View>

@@ -6,11 +6,13 @@ import {
   TextInput,
   TouchableOpacity,
   Alert,
+  Image,
 } from 'react-native';
 import { styles } from './FeedbackScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const FeedbackScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [feedback, setFeedback] = useState('');
@@ -44,7 +46,7 @@ const FeedbackScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.backText}>FEEDBACK</Text>
       </View>

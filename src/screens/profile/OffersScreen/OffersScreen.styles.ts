@@ -1,4 +1,4 @@
-import { StyleSheet,Dimensions } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
 const screenWidth = Dimensions.get('window').width;
 
 export const styles = StyleSheet.create({
@@ -6,29 +6,25 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f5f5f5',
   },
-    headerImage: {
-    width: screenWidth, // Full width
-    // height: 150,        // Adjust as needed
-    // borderRadius: 10,   // Optional, adds rounded corners
+  headerImage: {
+    width: screenWidth,
   },
-  
-  // Header Styles
   headerContainer: {
     paddingBottom: 10,
   },
   header: {
-  backgroundColor: '#D70F2F',
-  paddingHorizontal: 16,
-  paddingVertical: 12,
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'flex-end',
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.1,
-  shadowRadius: 4,
-  elevation: 3,
-  height: 80,
+    backgroundColor: '#D70F2F',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    height: 80,
   },
   backButton: {
     flex: 1,
@@ -59,71 +55,9 @@ export const styles = StyleSheet.create({
     padding: 8,
   },
   bellIcon: {
-    width:20,
-    height:20
+    width: 20,
+    height: 20
   },
-
-  // Banner Styles
-  bannerContainer: {
-    backgroundColor: '#E53E3E',
-    paddingHorizontal: 16,
-    paddingBottom: 15,
-  },
-  banner: {
-    backgroundColor: 'linear-gradient(135deg, #FF6B35, #F7931E)',
-    borderRadius: 12,
-    overflow: 'hidden',
-    minHeight: 100,
-  },
-  bannerImage: {
-    borderRadius: 12,
-  },
-  bannerContent: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 16,
-    backgroundColor: 'rgba(255, 107, 53, 0.9)', // Orange gradient overlay
-  },
-  bannerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  giftIcon: {
-    marginRight: 12,
-  },
-  giftEmoji: {
-    fontSize: 32,
-  },
-  bannerTextContainer: {
-    flex: 1,
-  },
-  bannerText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginBottom: 4,
-  },
-  bannerSubtext: {
-    color: '#FFE4B5',
-    fontSize: 14,
-    fontWeight: '500',
-  },
-  bannerRight: {
-    alignItems: 'center',
-  },
-  coinsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    width: 60,
-  },
-  coinEmoji: {
-    fontSize: 20,
-    margin: 2,
-  },
-
-  // Tabs Styles
   tabsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -133,7 +67,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderBottomWidth: 1,
     borderBottomColor: '#E0E0E0',
-    width:'100%'
+    width: '100%'
   },
   tabsWrapper: {
     flexDirection: 'row',
@@ -162,11 +96,9 @@ export const styles = StyleSheet.create({
     padding: 4,
   },
   timerText: {
-    width:28,
-    height:28,
+    width: 28,
+    height: 28,
   },
-
-  // Content Styles
   content: {
     flex: 1,
     paddingHorizontal: 16,
@@ -178,23 +110,16 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 12,
   },
-
-  // Offer Card Styles
   offersContainer: {
     gap: 12,
   },
-  offerCard: {
+  offerCardWrapper: {
     borderRadius: 12,
-    marginBottom: 12,
+    overflow: 'hidden',
+  },
+  offerCard: {
     padding: 16,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 3,
+    borderRadius: 12,
   },
   offerHeader: {
     flexDirection: 'row',
@@ -203,26 +128,25 @@ export const styles = StyleSheet.create({
     marginBottom: 8,
   },
   offerHeaderLeft: {
-    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    flexWrap: 'wrap',
   },
   offerType: {
     fontSize: 16,
     fontWeight: '600',
+    color: '#FFFFFF',
     marginRight: 8,
-    marginBottom: 4,
-    color:'#fff'
   },
   statusBadge: {
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 10,
-    alignSelf: 'flex-start',
+    backgroundColor: '#FFFFFF',
+    right:0,
+    left:0
   },
   statusText: {
-    color: '#fff',
+    color: '#333333',
     fontSize: 10,
     fontWeight: 'bold',
   },
@@ -232,107 +156,53 @@ export const styles = StyleSheet.create({
   offerPercentage: {
     fontSize: 32,
     fontWeight: 'bold',
-    lineHeight: 36,
+    color: '#FFFFFF',
   },
   offerContent: {
     marginTop: 8,
   },
   offerDescription: {
     fontSize: 14,
-    color: '#fff',
+    color: '#FFFFFF',
     marginBottom: 8,
-    lineHeight: 18,
   },
   offerDetails: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 12,
+    // gap:10
   },
-  offerAmount: {
-    fontSize: 12,
-    color: '#fff',
+  amountButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    width:100,
+    height:30
+  },
+  amountText: {
+    fontSize: 13,
+    color: '#FFFFFF',
     fontWeight: '500',
+    textAlign:'center'
   },
   offerActions: {
     alignItems: 'flex-end',
+    alignSelf:'flex-end'
   },
   claimButton: {
     paddingHorizontal: 16,
-    paddingVertical: 6,
-    borderRadius: 15,
-    minWidth: 80,
+    paddingVertical: 8,
+    borderRadius: 8,
     alignItems: 'center',
+    alignSelf:'flex-end',
+    width:100,
+    height:30
   },
   claimButtonText: {
-    color: '#FFFFFF',
     fontSize: 12,
     fontWeight: '600',
   },
-
-  // Claimed Offer Card Styles
-  claimedOfferCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 3,
-    borderLeftWidth: 4,
-    borderLeftColor: '#4CAF50',
-  },
-  claimedHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  claimedDate: {
-    fontSize: 12,
-    color: '#888888',
-  },
-  claimedBadge: {
-    backgroundColor: '#4CAF50',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 10,
-  },
-  claimedText: {
-    color: '#FFFFFF',
-    fontSize: 10,
-    fontWeight: 'bold',
-  },
-  claimedAmount: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#4CAF50',
-    marginBottom: 4,
-  },
-  claimedTransaction: {
-    fontSize: 14,
-    color: '#666666',
-    marginBottom: 12,
-  },
-  claimedActions: {
-    alignItems: 'flex-end',
-  },
-  expiredButton: {
-    backgroundColor: '#F5F5F5',
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
-  expiredText: {
-    color: '#888888',
-    fontSize: 12,
-  },
-
-  // More Offers Styles
   moreOffersSection: {
     marginBottom: 20,
   },
@@ -406,8 +276,6 @@ export const styles = StyleSheet.create({
     color: '#333333',
     fontWeight: '500',
   },
-
-  // Terms Styles
   termsSection: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
@@ -428,13 +296,9 @@ export const styles = StyleSheet.create({
     lineHeight: 18,
     marginBottom: 4,
   },
-
-  // Spacing
   bottomSpacing: {
     height: 20,
   },
-
-  // Modal Styles
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',

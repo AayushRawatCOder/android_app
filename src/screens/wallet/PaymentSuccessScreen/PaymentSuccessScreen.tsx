@@ -5,11 +5,13 @@ import {
   Text,
   TouchableOpacity,
   StatusBar,
+  Image,
 } from 'react-native';
 import { styles } from './PaymentSuccessScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 interface PaymentSuccessScreenProps extends NavigationProps {
   route?: {
@@ -45,7 +47,7 @@ const PaymentSuccessScreen: React.FC<PaymentSuccessScreenProps> = ({ navigation,
         {/* Header Area */}
         <View style={styles.headerArea}>
           <TouchableOpacity style={styles.backButton} onPress={handleClose}>
-            <Text style={styles.backButtonText}>←</Text>
+             <Image source={backarrow} style={styles.backIcon}/>
           </TouchableOpacity>
           <Text style={styles.headerTitle}>ADD FUND</Text>
         </View>

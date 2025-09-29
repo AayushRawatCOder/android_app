@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import personicon from '../../../assets/icons/Vector (3).png'
 import creditcardicon from '../../../assets/icons/creditcard.fill.png'
 import bankicon from '../../../assets/icons/bank.png'
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [accountHolderName, setAccountHolderName] = useState('');
@@ -57,7 +58,7 @@ const AddBankScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+           <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.backText}>ADD BANK</Text>
         </TouchableOpacity>
       </View>

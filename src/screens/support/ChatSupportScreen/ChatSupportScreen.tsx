@@ -14,6 +14,8 @@ import CallIcon from '../../../assets/icons/call.png';
 import emojiIcon from '../../../assets/icons/emoji-happy.png';
 import MicIcon from '../../../assets/icons/microphone-2.png';
 import attachmentIcon from '../../../assets/icons/div.png';
+import backarrow from '../../../assets/icons/backarrow.png'
+import sendIcon from '../../../assets/icons/send-2.png'
 
 interface Message {
   id: string;
@@ -51,6 +53,8 @@ const ChatSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [newMessage, setNewMessage] = useState('');
   const [isRecording, setIsRecording] = useState(false);
 
+  const isTyping = newMessage.trim().length > 0;
+
   const handleBack = () => {
     navigation.goBack();
   };
@@ -74,6 +78,13 @@ const ChatSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const handleAttachment = () => {
     navigation.navigate('ChatAttachment');
+  };
+
+  const handleInputChange = (text: string) => {
+    setNewMessage(text);
+    if (text.trim().length > 0 && isRecording) {
+      setIsRecording(false);
+    }
   };
 
   const renderMessage = (message: Message) => (
@@ -121,7 +132,7 @@ const ChatSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
        <View style={styles.header}>
     <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-      <Text style={styles.backIcon}>←</Text>
+       <Image source={backarrow} style={styles.backIcon}/>
       <View>
         <Text style={styles.chatSupportText}>CHAT SUPPORT</Text>
         <View style={styles.supportInfo}>
@@ -168,7 +179,7 @@ const ChatSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
           placeholder="Ask me anything"
           placeholderTextColor="#999"
           value={newMessage}
-          onChangeText={setNewMessage}
+          onChangeText={handleInputChange}
           multiline
         />
 
@@ -179,10 +190,14 @@ const ChatSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.micButton, isRecording && styles.recordingButton]}
-          onPress={handleVoiceRecording}
+          style={[styles.micButton, !isTyping && isRecording && styles.recordingButton]}
+          onPress={isTyping ? handleSendMessage : handleVoiceRecording}
         >
-          <Image source={MicIcon} style={styles.micIcon} />
+          {isTyping ? (
+            <Image source={sendIcon} style={styles.sendIcon}/>
+          ) : (
+            <Image source={MicIcon} style={styles.micIcon} />
+          )}
         </TouchableOpacity>
       </View>
     </SafeAreaView>

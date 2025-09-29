@@ -5,10 +5,12 @@ import {
   Text,
   TouchableOpacity,
   TextInput,
+  Image,
 } from "react-native";
 import { styles } from "./OddEvenScreen.styles.ts";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { NavigationProps } from "../../../types";
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const OddEvenScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [points, setPoints] = useState("");
@@ -28,7 +30,7 @@ const OddEvenScreen: React.FC<NavigationProps> = ({ navigation }) => {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>10:20 AM - ODD EVEN</Text>
         <Text style={styles.balance}>₹ 100</Text>

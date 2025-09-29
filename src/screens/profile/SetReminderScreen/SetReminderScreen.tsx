@@ -13,6 +13,7 @@ import { NavigationProps } from '../../../types';
 import moonIcon from '../../../assets/icons/moon.png'
 import sunIcon from '../../../assets/icons/sun (1).png'
 import sunriseIcon from '../../../assets/icons/sunrise-svgrepo-com 1.png'
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const SetReminderScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [morningGamesEnabled, setMorningGamesEnabled] = useState(true);
@@ -102,7 +103,7 @@ const SetReminderScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.backText}>SET REMINDER</Text>
         </TouchableOpacity>
       </View>

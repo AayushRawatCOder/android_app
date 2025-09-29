@@ -1,9 +1,10 @@
 // src/screens/profile/GameRateScreen/MarketRateScreen.tsx
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { styles } from './RateDetail.styles.ts';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const MarketRateScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const marketRates = [
@@ -23,7 +24,7 @@ const MarketRateScreen: React.FC<NavigationProps> = ({ navigation }) => {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>MARKET RATE</Text>
         <View style={styles.placeholder} />
