@@ -7,6 +7,7 @@ import { NavigationProps } from '../../../types'
 import MicIcon from '../../../assets/icons/div (1).png';
 import AllIcon from '../../../assets/icons/All Icons (2).png';
 import callIcon from '../../../assets/icons/call (1).png';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 interface CallingScreenProps extends NavigationProps {
   route?: {
@@ -37,7 +38,7 @@ const CallingScreen: React.FC<CallingScreenProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
+           <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <View style={styles.headerTitleWrap}>
           <Text style={styles.headerName}>Karan</Text>

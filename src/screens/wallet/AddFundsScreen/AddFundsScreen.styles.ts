@@ -25,7 +25,7 @@ backButton: {
   flexDirection:'row',
   alignItems:'center'
 },
-backButtonText: {
+backIcon: {
   fontSize: 22,
   color: '#FFFFFF',
   fontWeight: 'bold',

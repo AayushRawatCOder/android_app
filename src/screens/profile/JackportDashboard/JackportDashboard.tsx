@@ -1,10 +1,11 @@
 // DigitOneDashboard.tsx
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { styles } from './JackportDashboard.styles.ts';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const timeSlots = ['All', '10-11 AM', '11-12 PM', '12-01 PM', '01-02 PM'];
 
@@ -77,7 +78,7 @@ const JackportDashboard: React.FC<NavigationProps> = ({ navigation }) => {
       {/* HEADER */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>JACKPOT DASHBOARD</Text>
         <View style={styles.balanceContainer}>

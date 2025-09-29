@@ -1,4 +1,3 @@
-// src/screens/games/GameDetailsScreen/GameDetailsScreen.styles.ts
 import { StyleSheet } from 'react-native';
 import { colors, fonts, dimensions } from '../../../constants';
 
@@ -15,7 +14,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    height:80,
+    height: 80,
   },
   backButton: {
     padding: dimensions.padding.sm,
@@ -116,27 +115,32 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     alignItems: 'center',
+    justifyContent: 'center', // Center content vertically
+    minHeight: 60, // Ensure sufficient height for text
   },
   selectedBetType: {
     backgroundColor: colors.primaryOverlay,
     borderColor: colors.primary,
   },
   betTypeName: {
-    fontSize: fonts.sizes.sm,
-    fontWeight: fonts.weights.semiBold,
+    fontSize: fonts.sizes.md, // Slightly larger for better readability
+    fontWeight: fonts.weights.bold, // Bolder for emphasis
     color: colors.textPrimary,
     textAlign: 'center',
     marginBottom: dimensions.margin.xs,
   },
   selectedBetTypeName: {
     color: colors.primary,
+    fontWeight: fonts.weights.bold,
   },
   betTypeAmount: {
-    fontSize: fonts.sizes.xs,
+    fontSize: fonts.sizes.sm, // Slightly larger for clarity
     color: colors.textSecondary,
+    fontWeight: fonts.weights.medium,
   },
   selectedBetTypeAmount: {
     color: colors.primary,
+    fontWeight: fonts.weights.medium,
   },
   amountSection: {
     backgroundColor: colors.white,
@@ -191,5 +195,57 @@ export const styles = StyleSheet.create({
   placeBetSection: {
     margin: dimensions.margin.md,
     marginBottom: dimensions.margin.xl,
+  },
+  // Modal styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContainer: {
+    backgroundColor: colors.white,
+    borderRadius: dimensions.borderRadius.lg,
+    padding: dimensions.padding.lg,
+    width: '80%',
+    maxWidth: 400,
+    alignItems: 'center',
+  },
+  modalTitle: {
+    fontSize: fonts.sizes.lg,
+    fontWeight: fonts.weights.bold,
+    color: colors.textPrimary,
+    marginBottom: dimensions.margin.sm,
+  },
+  modalMessage: {
+    fontSize: fonts.sizes.md,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    marginBottom: dimensions.margin.lg,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  modalButton: {
+    flex: 1,
+    paddingVertical: dimensions.padding.sm,
+    borderRadius: dimensions.borderRadius.md,
+    alignItems: 'center',
+    marginHorizontal: dimensions.margin.xs,
+  },
+  modalCancelButton: {
+    backgroundColor: colors.gray200,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  modalConfirmButton: {
+    backgroundColor: colors.primary,
+  },
+  modalButtonText: {
+    fontSize: fonts.sizes.md,
+    fontWeight: fonts.weights.semiBold,
+    color: colors.textPrimary,
   },
 });

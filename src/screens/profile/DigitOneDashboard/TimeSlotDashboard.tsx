@@ -4,6 +4,7 @@ import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { styles } from './TimeSlotDashboard.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const TimeSlotDashboard = () => {
   const route = useRoute<any>();
@@ -47,7 +48,7 @@ const TimeSlotDashboard = () => {
         {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Text style={styles.backText}>←</Text>
+            <Image source={backarrow} style={styles.backIcon}/>
           </TouchableOpacity>
           <Text style={styles.headerTitle}>{time} - DASHBOARD</Text>
         </View>

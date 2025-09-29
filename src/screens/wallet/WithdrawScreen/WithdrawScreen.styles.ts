@@ -18,6 +18,12 @@ export const styles = StyleSheet.create({
   backButton: {
     padding: dimensions.padding.xs,
   },
+    backIcon: {
+    fontSize: 20,
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    marginLeft: 4,
+  },
   backButtonText: {
     color: colors.white,
     fontSize: fonts.sizes.lg,

@@ -1,17 +1,81 @@
-// src/screens/support/HelpSupportScreen/HelpSupportScreen.tsx
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
   ScrollView,
   TouchableOpacity,
   Image,
+  Modal,
+  BackHandler,
+  StyleSheet,
 } from 'react-native';
 import { styles } from './HelpSupportScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
+import { useFocusEffect } from '@react-navigation/native';
 
 const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
+  const [modalVisible, setModalVisible] = useState(false);
+  const [helpType, setHelpType] = useState('');
+  const [visitCount, setVisitCount] = useState(0); 
+  // State to track if the modal has been closed in the current "session"
+  const [hasClosedModal, setHasClosedModal] = useState(false);
+  
+  const modalStyles = StyleSheet.create({
+    modalBackground: {
+        flex: 1,
+        backgroundColor: "rgba(0, 0, 0, 0.6)",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    modalBox: {
+        backgroundColor: "white",
+        padding: 20,
+        borderRadius: 16,
+        width: "85%",
+        alignItems: "center",
+        shadowColor: "#000",
+        shadowOpacity: 0.25,
+        shadowRadius: 8,
+        elevation: 6,
+        position: "relative",
+    },
+    closeBtn: {
+        position: "absolute",
+        top: 10,
+        right: 10,
+        zIndex: 1,
+    },
+    closeText: {
+        fontSize: 22,
+        fontWeight: "600",
+        color: "#444",
+    },
+    title: {
+        fontSize: 16,
+        fontWeight: "600",
+        marginBottom: 20,
+        textAlign: "center",
+        color: "#222",
+    },
+    optionButton: {
+        backgroundColor: "#f9f9f9",
+        paddingVertical: 12,
+        borderRadius: 25,
+        marginVertical: 8,
+        width: "90%",
+        alignItems: "center",
+        borderWidth: 1,
+        borderColor: "#ddd",
+    },
+    optionText: {
+        fontSize: 16,
+        fontWeight: "500",
+        color: "#333",
+    },
+  });
+
   const supportOptions = [
     {
       id: 'callUs',
@@ -19,7 +83,7 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Talk directly with our support team for quick assistance',
       image: require('../../../assets/icons/call-incoming.png'),
       backgroundColor: '#D70F2F',
-      onPress: () => navigation.navigate('CallSupport'),
+      onPress: () => navigation.navigate('CallSupport', { type: helpType } as never),
     },
     {
       id: 'whatsappChat',
@@ -27,7 +91,7 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: "Send us a message on WhatsApp - we'll reply shortly",
       image: require('../../../assets/icons/whatsapp.png'),
       backgroundColor: '#D70F2F',
-      onPress: () => navigation.navigate('ChatSupport'),
+      onPress: () => navigation.navigate('ChatSupport', { type: helpType } as never),
     },
     {
       id: 'liveChat',
@@ -35,19 +99,66 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Chat in real time with a real support agent',
       image: require('../../../assets/icons/messages-2.png'),
       backgroundColor: '#D70F2F',
-      onPress: () => navigation.navigate('ChatSupport'),
+      onPress: () => navigation.navigate('ChatSupport', { type: helpType } as never),
     },
   ];
 
-  const handleBack = () => {
-    navigation.goBack();
+  const goToHomeTab = () => {
+    navigation.navigate('MainTabs', {
+      screen: 'Home',
+    });
+    return true;
   };
 
-  const renderSupportOption = (option: any) => (
+  const handleBack = () => {
+    goToHomeTab();
+  };
+
+  const closeModalAndSelect = (option) => {
+    setModalVisible(false);
+    // Set state to true so the modal does not show when returning from a child screen
+    setHasClosedModal(true);
+    setHelpType(option);
+  };
+  
+  const closeModalAndGoHome = () => {
+    setModalVisible(false);
+    // Set state to true so the modal does not show when returning from a child screen
+    setHasClosedModal(true);
+    goToHomeTab();
+  }
+
+  useFocusEffect(
+    React.useCallback(() => {
+      if (!hasClosedModal) {
+        setModalVisible(true);
+      }
+      
+      setVisitCount(currentCount => currentCount + 1);
+
+
+      const onBackPress = () => {
+        return goToHomeTab();
+      };
+
+      const backHandlerListener = BackHandler.addEventListener(
+        'hardwareBackPress',
+        onBackPress
+      );
+
+      return () => {
+        setModalVisible(false); 
+        backHandlerListener.remove(); 
+      };
+    }, []) 
+  );
+  
+  const renderSupportOption = (option) => (
     <TouchableOpacity
       key={option.id}
       style={styles.optionCard}
       onPress={option.onPress}
+      disabled={!helpType}
     >
       <View
         style={[
@@ -73,16 +184,57 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
+      <Modal
+        transparent
+        visible={modalVisible}
+        animationType="fade"
+        onRequestClose={closeModalAndGoHome}
+      >
+        <View style={modalStyles.modalBackground}> 
+          <View style={modalStyles.modalBox}>
+            <TouchableOpacity
+              style={modalStyles.closeBtn}
+              onPress={closeModalAndGoHome}
+            >
+              <Text style={modalStyles.closeText}>×</Text>
+            </TouchableOpacity>
+
+            <Text style={modalStyles.title}>
+              What Type Of Help/ Call Do You Need?
+            </Text>
+
+            <TouchableOpacity
+              style={modalStyles.optionButton}
+              onPress={() => closeModalAndSelect("Deposit")}
+            >
+              <Text style={modalStyles.optionText}>Deposit</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={modalStyles.optionButton}
+              onPress={() => closeModalAndSelect("Withdrawal")}
+            >
+              <Text style={modalStyles.optionText}>Withdrawal</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={modalStyles.optionButton}
+              onPress={() => closeModalAndSelect("General")}
+            >
+              <Text style={modalStyles.optionText}>General</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon} />
           <Text style={styles.backText}>HELP & SUPPORT</Text>
         </TouchableOpacity>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Illustration (PNG instead of SVG) */}
         <View style={styles.illustrationContainer}>
           <Image
             source={require('../../../assets/images/SupportTeamIllustration-1.png')}
@@ -96,7 +248,9 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
 
         <View style={styles.optionsContainer}>
-          {supportOptions.map(renderSupportOption)}
+          {renderSupportOption(supportOptions[0])}
+          {renderSupportOption(supportOptions[1])}
+          {renderSupportOption(supportOptions[2])}
         </View>
       </ScrollView>
     </SafeAreaView>

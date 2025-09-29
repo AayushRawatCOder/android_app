@@ -1,15 +1,10 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StatusBar,
-  Image
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StatusBar, Image } from 'react-native';
 import { styles } from './BidsMainScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AnimatedSidebar from '../../profile/SidebarMenuScreen/AnimatedSidebar';
+import SidebarMenuScreen from '../../profile/SidebarMenuScreen';
 import appsIcon from '../../../assets/icons/fi-rr-apps.png';
 import gavelIcon from '../../../assets/icons/gavel-svgrepo1.png';
 import starIcon from '../../../assets/icons/thinsmooth.png';
@@ -19,6 +14,15 @@ import WalletIcon from '../../../assets/icons/icon _wallet_.png';
 
 const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [activeTab, setActiveTab] = useState('bid');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const handleSidebarClose = () => {
+    setIsSidebarOpen(false);
+  };
+
+  const handleMenuToggle = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
 
   const bidCategories = [
     {
@@ -35,7 +39,6 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
       subtitle: 'Review your market bids with full details in one place',
       icon: starIcon,
       backgroundColor: '#D32F2F',
-      // screen: 'StarlineBidHistory',
       screen: 'StarlineResultHistory',
     },
     {
@@ -93,9 +96,8 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const handleCategoryPress = (category: any) => {
     if (!navigation) return;
-
     if (category.screen) {
-      navigation.navigate(category.screen, { 
+      navigation.navigate(category.screen, {
         id: category.id,
         title: category.title,
         subtitle: category.subtitle,
@@ -129,12 +131,11 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor="#D32F2F" barStyle="light-content" />
-
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <View style={styles.headerIcon}>
+          <TouchableOpacity style={styles.headerIcon} onPress={handleMenuToggle}>
             <Image source={appsIcon} style={styles.illusImage} />
-          </View>
+          </TouchableOpacity>
           <Text style={styles.headerTitle}>MY BID</Text>
         </View>
         <View style={styles.balanceContainer}>
@@ -143,7 +144,6 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Text style={styles.balanceText}>100.0</Text>
         </View>
       </View>
-
       <View style={styles.tabContainer}>
         <TouchableOpacity
           style={[styles.tab, activeTab === 'bid' && styles.activeTab]}
@@ -162,7 +162,6 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </Text>
         </TouchableOpacity>
       </View>
-
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.categoriesContainer}>
           {activeTab === 'bid'
@@ -170,6 +169,19 @@ const BidsMainScreen: React.FC<NavigationProps> = ({ navigation }) => {
             : resultCategories.map(renderCategoryCard)}
         </View>
       </ScrollView>
+      {isSidebarOpen && (
+        <SidebarMenuScreen
+          navigation={navigation}
+          onClose={handleSidebarClose}
+        />
+      )}
+      <AnimatedSidebar
+        visible={isSidebarOpen}
+        onClose={handleSidebarClose}
+        navigation={navigation}
+        widthPct={0.84}
+        backdropOpacity={0.45}
+      />
     </SafeAreaView>
   );
 };

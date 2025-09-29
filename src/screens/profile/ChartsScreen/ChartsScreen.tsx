@@ -11,6 +11,7 @@ import { NavigationProps } from '../../../types';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ChartIcon from '../../../assets/icons/line - chart 15.png';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const chartOptions = [
   {
@@ -47,7 +48,7 @@ const ChartsScreen: React.FC<NavigationProps> = ({ navigation }) => {
     onPress={() => navigation.goBack()}
     style={styles.backButton}
   >
-    <Text style={styles.backIcon}>←</Text>
+    <Image source={backarrow} style={styles.backIcon}/>
   </TouchableOpacity>
   <Text style={styles.headerTitle}>CHART</Text>
 </View>

@@ -4,6 +4,7 @@ import { View, Text, TouchableOpacity, Image, ScrollView } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { styles } from './JackpotTimeSlotDashboard.styles.ts';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const JackpotTimeSlotDashboard = () => {
   const route = useRoute<any>();
@@ -56,7 +57,7 @@ const JackpotTimeSlotDashboard = () => {
         {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-            <Text style={styles.backText}>←</Text>
+            <Image source={backarrow} style={styles.backText}/>
           </TouchableOpacity>
           <Text style={styles.headerTitle}>{time} - DASHBOARD</Text>
           <View style={styles.headerPlaceholder} /> {/* For balanced spacing */}

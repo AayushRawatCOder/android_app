@@ -5,10 +5,12 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { styles } from './TermsConditionsScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const TermsConditionsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const handleBack = () => {
@@ -19,7 +21,7 @@ const TermsConditionsScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+           <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.backText}>TERMS & CONDITIONS</Text>
       </View>

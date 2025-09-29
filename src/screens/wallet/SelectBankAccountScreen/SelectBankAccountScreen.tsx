@@ -5,11 +5,13 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { styles } from './SelectBankAccountScreen.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 interface BankAccount {
   id: string;
@@ -69,7 +71,7 @@ const SelectBankAccountScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+           <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.backText}>ADD BANK</Text>
         </TouchableOpacity>
       </View>

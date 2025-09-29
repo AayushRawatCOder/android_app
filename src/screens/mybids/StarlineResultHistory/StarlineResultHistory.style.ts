@@ -11,14 +11,14 @@ export const styles = StyleSheet.create({
   header: {
     backgroundColor: '#D70F2F',
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     paddingHorizontal: 16,
     paddingVertical: 12,
+    height:80
   },
   
   backButton: {
     marginRight: 12,
-    padding: 4,
   },
 
   backIcon: {

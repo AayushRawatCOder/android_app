@@ -4,6 +4,7 @@ import { styles } from './Otherchart.style';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
 import ChartIcon from '../../../assets/icons/line - chart 15.png';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const starlineData = [
   '10:00 AM', '11:00 AM', '12:00 PM', '01:00 PM',
@@ -16,7 +17,7 @@ const StarlineChart: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>STARLINE CHART</Text>
         <View style={styles.placeholder} />

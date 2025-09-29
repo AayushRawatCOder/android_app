@@ -4,10 +4,13 @@ import {
   View,
   Text,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { styles } from './EmptyBankHistoryScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
+
 const EmptyBankHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const handleBack = () => {
     navigation.goBack();
@@ -17,7 +20,7 @@ const EmptyBankHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+           <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.backText}>BANK DETAILS HISTORY</Text>
         </TouchableOpacity>
       </View>

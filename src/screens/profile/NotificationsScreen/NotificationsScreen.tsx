@@ -5,10 +5,12 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { styles } from './NotificationsScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 interface Notification {
   id: number;
@@ -76,7 +78,7 @@ const NotificationsScreen: React.FC<NavigationProps> = ({ navigation }) => {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.backText}>NOTIFICATIONS</Text>
         </TouchableOpacity>
       </View>

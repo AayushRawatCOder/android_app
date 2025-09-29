@@ -1,18 +1,10 @@
-// src/screens/wallet/WalletScreen/WalletScreen.tsx - Integrated with all wallet screens
-import React from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StatusBar,
-  Image,
-  ImageSourcePropType,
-} from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StatusBar, Image, ImageSourcePropType } from 'react-native';
 import { styles } from './WalletScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
+import AnimatedSidebar from '../../profile/SidebarMenuScreen/AnimatedSidebar';
+import SidebarMenuScreen from '../../profile/SidebarMenuScreen';
 import appsIcon from '../../../assets/icons/fi-rr-apps.png';
 import generalWalletIcon from '../../../assets/icons/icon _wallet_.png';
 import bankStreamlineIcon from '../../../assets/icons/Bank--Streamline-Plump.png';
@@ -32,6 +24,16 @@ interface WalletOption {
 }
 
 const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const handleSidebarClose = () => {
+    setIsSidebarOpen(false);
+  };
+
+  const handleMenuToggle = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
   const walletOptions: WalletOption[] = [
     {
       id: 'addFunds',
@@ -93,7 +95,6 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const handleBankHistory = () => {
     const hasBankHistory = true;
-
     if (hasBankHistory) {
       navigation.navigate('BankDetailsHistory');
     } else {
@@ -103,7 +104,6 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const handleDepositHistory = () => {
     const hasDepositHistory = true;
-
     if (hasDepositHistory) {
       navigation.navigate('DepositHistory');
     } else {
@@ -113,7 +113,6 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const handleWithdrawHistory = () => {
     const hasWithdrawalHistory = true;
-
     if (hasWithdrawalHistory) {
       navigation.navigate('WithdrawalHistory');
     } else {
@@ -143,13 +142,11 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor="#D2042D" barStyle="light-content" />
-
-      {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <View style={styles.headerIcon}>
+          <TouchableOpacity style={styles.headerIcon} onPress={handleMenuToggle}>
             <Image source={appsIcon} style={styles.illusImage} />
-          </View>
+          </TouchableOpacity>
           <Text style={styles.headerTitle}>Fund</Text>
         </View>
         <View style={styles.balanceContainer}>
@@ -158,13 +155,24 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Text style={styles.balanceText}>100.0</Text>
         </View>
       </View>
-
-      {/* Content */}
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.optionsContainer}>
           {walletOptions.map(renderWalletOption)}
         </View>
       </ScrollView>
+      {isSidebarOpen && (
+        <SidebarMenuScreen
+          navigation={navigation}
+          onClose={handleSidebarClose}
+        />
+      )}
+      <AnimatedSidebar
+        visible={isSidebarOpen}
+        onClose={handleSidebarClose}
+        navigation={navigation}
+        widthPct={0.84}
+        backdropOpacity={0.45}
+      />
     </SafeAreaView>
   );
 };

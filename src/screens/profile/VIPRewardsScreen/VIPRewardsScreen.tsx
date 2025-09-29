@@ -14,7 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import historyIcon from '../../../assets/icons/clock.arrow.circlepath.png';
 import ThankyouImage from '../../../assets/images/Work-Collaboration-3--Streamline-Brooklyn.png'
 import LinearGradient from 'react-native-linear-gradient';
-
+import backarrow from '../../../assets/icons/backarrow.png'
 const VIPRewardsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [showThankYouModal, setShowThankYouModal] = useState(false);
 
@@ -73,7 +73,7 @@ const VIPRewardsScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+           <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.backText}>VIP REWARDS</Text>
         </TouchableOpacity>
       </View>

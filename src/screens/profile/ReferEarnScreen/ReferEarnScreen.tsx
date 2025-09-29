@@ -1,25 +1,18 @@
-import React from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  Share,
-  Clipboard,
-  Alert,
-  Image,
-  StyleSheet
-} from 'react-native';
-import LinearGradient from 'react-native-linear-gradient'; 
-
+import React, { useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, Share, Clipboard, Alert, Image } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 import { styles } from './ReferEarnScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../../../components/common/Button';
+import AnimatedSidebar from '../../profile/SidebarMenuScreen/AnimatedSidebar';
+import SidebarMenuScreen from '../../profile/SidebarMenuScreen';
 import appsIcon from '../../../assets/icons/fi-rr-apps.png';
 import giftIcon from '../../../assets/icons/gift.fill.png';
+import backarrow from '../../../assets/icons/backarrow.png';
 
 const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const referralCode = 'SATTA2024';
 
   const handleBack = () => {
@@ -33,7 +26,6 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const handleShare = async (platform: string) => {
     const message = `Join SANA777 with my referral code ${referralCode} and get ₹100 bonus on first deposit! Download now and start earning.`;
-
     try {
       await Share.share({
         message: message,
@@ -42,6 +34,14 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
     } catch (error) {
       Alert.alert('Error', 'Unable to share at the moment');
     }
+  };
+
+  const handleSidebarClose = () => {
+    setIsSidebarOpen(false);
+  };
+
+  const handleMenuToggle = () => {
+    setIsSidebarOpen(!isSidebarOpen);
   };
 
   const steps = [
@@ -71,17 +71,14 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View
-        style={styles.header}
-      >
+      <View style={styles.header}>
         <View style={styles.headerContent}>
-          <View style={styles.iconContainer}>
+          <TouchableOpacity style={styles.iconContainer} onPress={handleMenuToggle}>
             <Image source={appsIcon} style={styles.illusImage} />
-          </View>
+          </TouchableOpacity>
           <Text style={styles.headerTitle}>REFER & EARN</Text>
         </View>
       </View>
-
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.heroSection}>
           <View style={styles.giftIcon}>
@@ -92,12 +89,11 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
             Share your referral code and earn rewards for every friend who joins & deposit
           </Text>
         </View>
-
         <LinearGradient
-        colors={['#D2042D', '#EA5976']}
-        start={{ x: 0, y: 0.5 }}
-        end={{ x: 1, y: 0.5 }}
-        style={styles.referralCodeSection}>
+          colors={['#D2042D', '#EA5976']}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: 1, y: 0.5 }}
+          style={styles.referralCodeSection}>
           <Text style={styles.codeLabel}>Your Referral Code</Text>
           <View style={styles.codeContainer}>
             <Text style={styles.codeText}>{referralCode}</Text>
@@ -107,7 +103,6 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
             </TouchableOpacity>
           </View>
         </LinearGradient>
-
         <View style={styles.stepsSection}>
           <Text style={styles.stepsTitle}>How it Works</Text>
           {steps.map((step) => (
@@ -122,7 +117,6 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
             </View>
           ))}
         </View>
-
         <View style={styles.shareSection}>
           <Text style={styles.shareTitle}>Share via</Text>
           <View style={styles.shareOptions}>
@@ -139,6 +133,19 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
+      {isSidebarOpen && (
+        <SidebarMenuScreen
+          navigation={navigation}
+          onClose={handleSidebarClose}
+        />
+      )}
+      <AnimatedSidebar
+        visible={isSidebarOpen}
+        onClose={handleSidebarClose}
+        navigation={navigation}
+        widthPct={0.84}
+        backdropOpacity={0.45}
+      />
     </SafeAreaView>
   );
 };

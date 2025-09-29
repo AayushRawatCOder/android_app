@@ -5,11 +5,13 @@ import {
   Text,
   TouchableOpacity,
   Modal,
+  Image,
 } from 'react-native';
 import { styles } from './WithdrawalSuccessModal.styles';
 import { NavigationProps } from '../../../types';
 import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
 interface WithdrawalSuccessModalProps extends NavigationProps {
   visible: boolean;
   onClose: () => void;
@@ -45,7 +47,7 @@ const WithdrawalSuccessModal: React.FC<WithdrawalSuccessModalProps> = ({
         <SafeAreaView style={styles.container}>
           <View style={styles.header}>
             <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-              <Text style={styles.backIcon}>←</Text>
+               <Image source={backarrow} style={styles.backIcon}/>
               <Text style={styles.backText}>ADD FUND</Text>
             </TouchableOpacity>
           </View>

@@ -7,26 +7,24 @@ export const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
   },
   container: {
-    flex: 1,
-    backgroundColor: '#F5F5F5',
+    width: '100%',
   },
   header: {
-    backgroundColor: '#D70F2F',
-    paddingTop: 10,
-    paddingBottom: 15,
-    paddingHorizontal: 15,
+    display: 'none',
   },
   backButton: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   backIcon: {
-    color: '#FFFFFF',
-    fontSize: 20,
+    width: 20,
+    height: 20,
     marginRight: 8,
-    fontWeight: 'bold',
   },
   backText: {
     color: '#FFFFFF',
@@ -34,24 +32,12 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   content: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'space-between',
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   userInfo: {
-    backgroundColor: '#FFFFFF',
-    padding: 20,
-    borderRadius: 8,
-    alignItems: 'center',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-  },
-  userName: {
-    fontSize: 16,
-    color: '#999',
+    display: 'none',
   },
   modalContainer: {
     backgroundColor: '#FFFFFF',
@@ -63,7 +49,8 @@ export const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
-    marginVertical: 40,
+    width: '100%',
+    maxWidth: 360,
   },
   iconContainer: {
     marginBottom: 20,

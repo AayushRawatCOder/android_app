@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './BidHistoryScreen.styles';
 import filterIcon from '../../../assets/icons/filter-f 1.png'
+import backarrow from '../../../assets/icons/backarrow.png'
 import { useNavigation } from '@react-navigation/native';
 
 type PlayType = 'Open' | 'Close';
@@ -384,7 +385,7 @@ const BidHistoryScreen: React.FC = () => {
 
       <View style={styles.header}>
         <TouchableOpacity style={styles.headerLeft} onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.headerTitle}>Bid HISTORY</Text>
         </TouchableOpacity>
 

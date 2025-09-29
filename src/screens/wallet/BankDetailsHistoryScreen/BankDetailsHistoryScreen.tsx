@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useMemo, useRef, useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
+import Clipboard from '@react-native-clipboard/clipboard';
 import { styles } from './BankDetailsHistoryScreen.styles';
 import { NavigationProps } from '../../../types';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png';
 
 interface BankHistoryItem {
   id: string;
@@ -15,11 +17,12 @@ interface BankHistoryItem {
   isVerified: boolean;
 }
 
-const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
-  navigation,
-}) => {
+const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = 67;
+  const insets = useSafeAreaInsets();
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const copyTimer = useRef<NodeJS.Timeout | null>(null);
 
   const bankHistory: BankHistoryItem[] = [
     {
@@ -49,39 +52,47 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
   };
 
   const handlePreviousPage = () => {
-    if (currentPage > 1) {
-      setCurrentPage(currentPage - 1);
-    }
+    if (currentPage > 1) setCurrentPage(currentPage - 1);
   };
 
   const handleNextPage = () => {
-    if (currentPage < totalPages) {
-      setCurrentPage(currentPage + 1);
-    }
+    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
   };
 
   const handlePageNumber = (page: number) => {
     setCurrentPage(page);
   };
 
+  const onCopy = (id: string, label: string, value: string) => {
+    Clipboard.setString(value);
+    const key = `${id}:${label}`;
+    setCopiedKey(key);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopiedKey(null), 1200);
+  };
+
+  const isCopied = (id: string, label: string) => copiedKey === `${id}:${label}`;
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon} />
           <Text style={styles.backText}>BANK DETAILS HISTORY</Text>
         </TouchableOpacity>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {bankHistory.map(bank => (
+      <ScrollView
+        style={styles.content}
+        contentContainerStyle={{ paddingBottom: Math.max(60, insets.bottom + 40) }}
+        showsVerticalScrollIndicator={false}
+      >
+        {bankHistory.map((bank) => (
           <View key={bank.id} style={styles.bankCard}>
             <View
               style={[
                 styles.statusBanner,
-                bank.status === 'active'
-                  ? styles.activeStatus
-                  : styles.disabledStatus,
+                bank.status === 'active' ? styles.activeStatus : styles.disabledStatus,
               ]}
             >
               <Text style={styles.statusText}>
@@ -93,33 +104,27 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
               <Text style={styles.dateText}>{bank.dateAdded}</Text>
               {bank.isVerified && (
                 <View style={styles.verifiedContainer}>
-                  {/* <View style={styles.verifiedIcon}>
-                    <Text style={styles.verifiedIconText}>✓</Text>
-                  </View> */}
                   <View
                     style={[
                       styles.verifiedIcon,
                       {
                         backgroundColor:
                           bank.status === 'active' || bank.status === 'verified'
-                            ? '#4CAF50' // Green for 'ACTIVE' and 'VERIFIED'
-                            : '#FFC107', // Golden Yellow for not 'verified' (e.g., 'pending')
+                            ? '#4CAF50'
+                            : '#FFC107',
                       },
                     ]}
                   >
                     <Text style={styles.verifiedIconText}>✓</Text>
                   </View>
-                  {/* <Text style={styles.verifiedText}>
-                    {bank.status === 'active' ? 'ACTIVE' : 'VERIFIED'}
-                  </Text> */}
                   <Text
                     style={[
                       styles.verifiedText,
                       {
                         color:
                           bank.status === 'active' || bank.status === 'verified'
-                            ? '#4CAF50' // Bright Green for 'ACTIVE' and 'VERIFIED'
-                            : '#FFC107', // Amber/Golden Yellow for any other status (Not Verified)
+                            ? '#4CAF50'
+                            : '#FFC107',
                       },
                     ]}
                   >
@@ -135,11 +140,19 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
               <View style={styles.detailRow}>
                 <View style={styles.detailColumn}>
                   <Text style={styles.detailLabel}>Account Holder Name:</Text>
-                  <Text style={styles.detailValue}>{bank.accountHolderName}</Text>
+                  <TouchableOpacity onPress={() => onCopy(bank.id, 'holder', bank.accountHolderName)}>
+                    <Text style={styles.detailValue}>
+                      {isCopied(bank.id, 'holder') ? 'Copied' : bank.accountHolderName}
+                    </Text>
+                  </TouchableOpacity>
                 </View>
                 <View style={styles.detailColumn}>
                   <Text style={styles.detailLabelRight}>Account Number:</Text>
-                  <Text style={styles.detailValueRight}>{bank.accountNumber}</Text>
+                  <TouchableOpacity onPress={() => onCopy(bank.id, 'account', bank.accountNumber)}>
+                    <Text style={styles.detailValueRight}>
+                      {isCopied(bank.id, 'account') ? 'Copied' : bank.accountNumber}
+                    </Text>
+                  </TouchableOpacity>
                 </View>
               </View>
               <View style={styles.divider} />
@@ -147,11 +160,19 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
               <View style={styles.detailRow}>
                 <View style={styles.detailColumn}>
                   <Text style={styles.detailLabel}>Bank Name:</Text>
-                  <Text style={styles.detailValue}>{bank.bankName}</Text>
+                  <TouchableOpacity onPress={() => onCopy(bank.id, 'bank', bank.bankName)}>
+                    <Text style={styles.detailValue}>
+                      {isCopied(bank.id, 'bank') ? 'Copied' : bank.bankName}
+                    </Text>
+                  </TouchableOpacity>
                 </View>
                 <View style={styles.detailColumn}>
                   <Text style={styles.detailLabelRight}>IFSC Code:</Text>
-                  <Text style={styles.detailValueRight}>{bank.ifscCode}</Text>
+                  <TouchableOpacity onPress={() => onCopy(bank.id, 'ifsc', bank.ifscCode)}>
+                    <Text style={styles.detailValueRight}>
+                      {isCopied(bank.id, 'ifsc') ? 'Copied' : bank.ifscCode}
+                    </Text>
+                  </TouchableOpacity>
                 </View>
               </View>
               <View style={styles.divider} />
@@ -162,99 +183,50 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({
 
       <View style={styles.pagination}>
         <TouchableOpacity
-          style={[
-            styles.paginationButton,
-            currentPage === 1 && styles.disabledButton,
-          ]}
+          style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
           onPress={handlePreviousPage}
           disabled={currentPage === 1}
         >
-          <Text
-            style={[
-              styles.paginationText,
-              currentPage === 1 && styles.disabledText,
-            ]}
-          >
+          <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
             ← Previous
           </Text>
         </TouchableOpacity>
 
         <View style={styles.pageNumbers}>
           <TouchableOpacity
-            style={[
-              styles.pageButton,
-              currentPage === 1 && styles.activePageButton,
-            ]}
+            style={[styles.pageButton, currentPage === 1 && styles.activePageButton]}
             onPress={() => handlePageNumber(1)}
           >
-            <Text
-              style={[
-                styles.pageText,
-                currentPage === 1 && styles.activePageText,
-              ]}
-            >
-              1
-            </Text>
+            <Text style={[styles.pageText, currentPage === 1 && styles.activePageText]}>1</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[
-              styles.pageButton,
-              currentPage === 2 && styles.activePageButton,
-            ]}
+            style={[styles.pageButton, currentPage === 2 && styles.activePageButton]}
             onPress={() => handlePageNumber(2)}
           >
-            <Text
-              style={[
-                styles.pageText,
-                currentPage === 2 && styles.activePageText,
-              ]}
-            >
-              2
-            </Text>
+            <Text style={[styles.pageText, currentPage === 2 && styles.activePageText]}>2</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[
-              styles.pageButton,
-              currentPage === 3 && styles.activePageButton,
-            ]}
+            style={[styles.pageButton, currentPage === 3 && styles.activePageButton]}
             onPress={() => handlePageNumber(3)}
           >
-            <Text
-              style={[
-                styles.pageText,
-                currentPage === 3 && styles.activePageText,
-              ]}
-            >
-              3
-            </Text>
+            <Text style={[styles.pageText, currentPage === 3 && styles.activePageText]}>3</Text>
           </TouchableOpacity>
 
           <Text style={styles.ellipsis}>...</Text>
 
-          <TouchableOpacity
-            style={styles.pageButton}
-            onPress={() => handlePageNumber(totalPages)}
-          >
+          <TouchableOpacity style={styles.pageButton} onPress={() => handlePageNumber(totalPages)}>
             <Text style={styles.pageText}>{totalPages}</Text>
           </TouchableOpacity>
         </View>
 
         <TouchableOpacity
-          style={[
-            styles.paginationButton,
-            currentPage === totalPages && styles.disabledButton,
-          ]}
+          style={[styles.paginationButton, currentPage === totalPages && styles.disabledButton]}
           onPress={handleNextPage}
           disabled={currentPage === totalPages}
         >
-          <Text
-            style={[
-              styles.paginationText,
-              currentPage === totalPages && styles.disabledText,
-            ]}
-          >
+          <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
             Next →
           </Text>
         </TouchableOpacity>

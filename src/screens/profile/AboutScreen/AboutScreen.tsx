@@ -5,10 +5,12 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { styles } from './AboutScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProps } from '../../../types';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const AboutScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [expandedSection, setExpandedSection] = useState<string>('about');
@@ -57,7 +59,7 @@ Live Results & Fast Updates: Access accurate results and real-time charts withou
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.backText}>ABOUT</Text>
         </TouchableOpacity>
       </View>

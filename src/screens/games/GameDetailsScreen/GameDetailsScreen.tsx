@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Modal, Image } from 'react-native';
 import { styles } from './GameDetailsScreen.styles';
 import { NavigationProps, Game } from '../../../types';
 import Button from '../../../components/common/Button';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png';
 
 const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => {
   const game: Game = route?.params?.game || {
@@ -11,10 +12,18 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
     time: '09:30 AM',
     status: 'open',
     result: '124-49-679',
+    openTime: '',
+    closeTime: '',
   };
 
   const [selectedBetType, setSelectedBetType] = useState('single');
   const [amount, setAmount] = useState('10');
+  const [modalVisible, setModalVisible] = useState(false);
+  const [modalContent, setModalContent] = useState<{
+    title: string;
+    message: string;
+    confirmAction?: () => void;
+  }>({ title: '', message: '' });
 
   const betTypes = [
     { id: 'single', name: 'Single Digit', minAmount: 10 },
@@ -36,20 +45,30 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
 
   const handlePlaceBet = () => {
     if (!amount || parseInt(amount) < 10) {
-      Alert.alert('Error', 'Minimum bet amount is ₹10');
+      setModalContent({
+        title: 'Error',
+        message: 'Minimum bet amount is ₹10',
+      });
+      setModalVisible(true);
       return;
     }
 
-    Alert.alert('Confirm Bet', `Place bet of ₹${amount} on ${game.name}?`, [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Confirm',
-        onPress: () => {
-          Alert.alert('Success', 'Bet placed successfully!');
+    setModalContent({
+      title: 'Confirm Bet',
+      message: `Place bet of ₹${amount} on ${game.name}?`,
+      confirmAction: () => {
+        setModalContent({
+          title: 'Success',
+          message: 'Bet placed successfully!',
+        });
+        setModalVisible(true);
+        setTimeout(() => {
+          setModalVisible(false);
           navigation.goBack();
-        },
+        }, 1500);
       },
-    ]);
+    });
+    setModalVisible(true);
   };
 
   const getStatusColor = (status: string) => {
@@ -71,7 +90,7 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Text style={styles.backButtonText}>‹ Back</Text>
+          <Image source={backarrow} style={styles.backButtonText}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Game Details</Text>
         <View style={styles.placeholder} />
@@ -111,6 +130,8 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
               >
                 <Text
                   style={[styles.betTypeName, selectedBetType === type.id && styles.selectedBetTypeName]}
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
                 >
                   {type.name}
                 </Text>
@@ -159,6 +180,47 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
           />
         </View>
       </ScrollView>
+
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            <Text style={styles.modalTitle}>{modalContent.title}</Text>
+            <Text style={styles.modalMessage}>{modalContent.message}</Text>
+            <View style={styles.modalButtons}>
+              {modalContent.confirmAction ? (
+                <>
+                  <TouchableOpacity
+                    style={[styles.modalButton, styles.modalCancelButton]}
+                    onPress={() => setModalVisible(false)}
+                  >
+                    <Text style={styles.modalButtonText}>Cancel</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={[styles.modalButton, styles.modalConfirmButton]}
+                    onPress={() => {
+                      modalContent.confirmAction?.();
+                    }}
+                  >
+                    <Text style={[styles.modalButtonText, { color: "#FFFFFF" }]}>Confirm</Text>
+                  </TouchableOpacity>
+                </>
+              ) : (
+                <TouchableOpacity
+                  style={[styles.modalButton, styles.modalConfirmButton]}
+                  onPress={() => setModalVisible(false)}
+                >
+                  <Text style={[styles.modalButtonText, { color: "#FFFFFF" }]}>OK</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };

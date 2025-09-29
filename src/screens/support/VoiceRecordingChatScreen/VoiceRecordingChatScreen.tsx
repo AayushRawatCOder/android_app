@@ -4,10 +4,12 @@ import {
   View,
   Text,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { styles } from './VoiceRecordingChatScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import backarrow from '../../../assets/icons/backarrow.png'
 
 const VoiceRecordingChatScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [isRecording, setIsRecording] = useState(true);
@@ -48,7 +50,7 @@ const VoiceRecordingChatScreen: React.FC<NavigationProps> = ({ navigation }) => 
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
+           <Image source={backarrow} style={styles.backIcon}/>
           <Text style={styles.backText}>CHAT SUPPORT</Text>
         </TouchableOpacity>
         <View style={styles.headerStatus}>
