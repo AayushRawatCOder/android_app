@@ -297,7 +297,7 @@ const App: React.FC = () => {
             {/* Profile Screens */}
             <Stack.Screen name="Profile" component={ProfileScreen} />
             <Stack.Screen
-              name="HowToPlay"
+              name="HowToPlayScreen"
               component={HowToPlayScreen}
               // options={{ title: 'How to Play' }}
             />

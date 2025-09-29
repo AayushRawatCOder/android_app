@@ -5,12 +5,10 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  Image,
 } from 'react-native';
 import { styles } from './NotificationsScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import backarrow from '../../../assets/icons/backarrow.png'
 
 interface Notification {
   id: number;
@@ -29,7 +27,7 @@ const NotificationsScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const notifications: Notification[] = [
     {
       id: 1,
-      type: 'offer',
+      type: 'All',
       title: 'Deposit is Lightning Fast on SANA777!',
       message: '💎 No Waiting, No Delays, Just Play! 💎\n👑 Instant Credit to your Wallet\n👑 100% Safe & Secure Transactions\n👑 24x7 Deposit Support\n\nWhatsApp Support\n⚡ The faster you deposit, the faster you WIN. Don\'t miss today\'s hot games!\n👇 Tap Deposit NOW - It take',
       timestamp: '04/06/2025, 04:17:26 PM',
@@ -37,7 +35,7 @@ const NotificationsScreen: React.FC<NavigationProps> = ({ navigation }) => {
     },
     {
       id: 2,
-      type: 'offer',
+      type: 'alert',
       title: 'Congratulations',
       message: 'RCB RCB 🏏🎉',
       timestamp: '03/06/2025, 11:25:08 PM',
@@ -65,6 +63,11 @@ const NotificationsScreen: React.FC<NavigationProps> = ({ navigation }) => {
     navigation.goBack();
   };
 
+  const handleViewOffers = () => {
+    // Navigate to offers/referral screen or handle action
+    console.log('View Offers pressed');
+  };
+
   // Filter notifications based on selected tab
   const filteredNotifications = notifications.filter(notification => {
     if (selectedTab === 'All') return true;
@@ -78,7 +81,7 @@ const NotificationsScreen: React.FC<NavigationProps> = ({ navigation }) => {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Image source={backarrow} style={styles.backIcon}/>
+          <Text style={styles.backIcon}>←</Text>
           <Text style={styles.backText}>NOTIFICATIONS</Text>
         </TouchableOpacity>
       </View>
@@ -98,8 +101,57 @@ const NotificationsScreen: React.FC<NavigationProps> = ({ navigation }) => {
         ))}
       </View>
 
-      {/* Notifications List */}
+      {/* Content */}
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+        {/* Invite Friends Card - Only show in Offers tab */}
+        {selectedTab === 'Offers' && (
+        <View style={styles.inviteCard}>
+          <Text style={styles.inviteTitle}>
+            🎁 Invite Friends & Win Big! 🎁
+          </Text>
+          <Text style={styles.inviteSubtitle}>
+            💎 Share your referral code and earn rewards for every friend who joins & deposit
+          </Text>
+
+          <Text style={styles.howItWorksTitle}>How it Works</Text>
+
+          <View style={styles.stepContainer}>
+            <View style={styles.stepNumber}>
+              <Text style={styles.stepNumberText}>1</Text>
+            </View>
+            <View style={styles.stepContent}>
+              <Text style={styles.stepTitle}>Share Your Code</Text>
+              <Text style={styles.stepDescription}>Send your referral code to friends</Text>
+            </View>
+          </View>
+
+          <View style={styles.stepContainer}>
+            <View style={styles.stepNumber}>
+              <Text style={styles.stepNumberText}>2</Text>
+            </View>
+            <View style={styles.stepContent}>
+              <Text style={styles.stepTitle}>Friend Joins</Text>
+              <Text style={styles.stepDescription}>They sign up using your code</Text>
+            </View>
+          </View>
+
+          <View style={styles.stepContainer}>
+            <View style={styles.stepNumber}>
+              <Text style={styles.stepNumberText}>3</Text>
+            </View>
+            <View style={styles.stepContent}>
+              <Text style={styles.stepTitle}>Earn Rewards</Text>
+              <Text style={styles.stepDescription}>Get ₹100 when they make first deposit</Text>
+            </View>
+          </View>
+
+          <TouchableOpacity style={styles.viewOffersButton} onPress={handleViewOffers}>
+            <Text style={styles.viewOffersButtonText}>View Offers</Text>
+          </TouchableOpacity>
+        </View>
+        )}
+
+        {/* Notifications List */}
         {filteredNotifications.map((notification) => (
           <View key={notification.id} style={styles.notificationCard}>
             <View style={styles.cardHeader}>

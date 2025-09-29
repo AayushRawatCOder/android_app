@@ -228,7 +228,10 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
               <Text style={styles.vipDescription}>Exclusive rewards for VIP members</Text>
             </View>
             <TouchableOpacity style={styles.viewButton}>
-              <Text style={styles.viewButtonText}>View</Text>
+              <Text style={styles.viewButtonText}
+              onPress={() => navigation.navigate('VIPRewardsScreen')}>
+                View
+              </Text>
             </TouchableOpacity>
           </View>
           <TouchableOpacity style={styles.audioSection}>

@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 import { styles } from './JackportDashboard.styles.ts';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import backarrow from '../../../assets/icons/backarrow.png'
+import backarrow from '../../../assets/icons/backarrow.png';
 
 const timeSlots = ['All', '10-11 AM', '11-12 PM', '12-01 PM', '01-02 PM'];
 
@@ -71,14 +71,14 @@ const JackportDashboard: React.FC<NavigationProps> = ({ navigation }) => {
     console.log('Play pressed for:', game.time);
     // You can navigate to a different screen or open a modal
   };
-  const [activeTab, setActiveTab] = useState("Points");
+  const [activeTab, setActiveTab] = useState('Points');
 
   return (
     <SafeAreaView style={styles.container}>
       {/* HEADER */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Image source={backarrow} style={styles.backIcon}/>
+          <Image source={backarrow} style={styles.backIcon} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>JACKPOT DASHBOARD</Text>
         <View style={styles.balanceContainer}>
@@ -92,24 +92,34 @@ const JackportDashboard: React.FC<NavigationProps> = ({ navigation }) => {
           Sana777 ™ India's Trusted Matka Platform Trusted by Mil
         </Text>
       </View>
-      <View style={styles.tabs}>
-          <TouchableOpacity
-            style={[styles.tab, activeTab === "Bids" && styles.activeTab]}
-            onPress={() => setActiveTab("Bids")}
+      <View style={styles.tabsContainer}>
+        <TouchableOpacity
+          style={[styles.tab, activeTab === 'Starline' && styles.activeTab]}
+          onPress={() => setActiveTab('Starline')}
+        >
+          <Text
+            style={[
+              styles.tabText,
+              activeTab === 'Starline' && styles.activeTabText,
+            ]}
           >
-            <Text style={[styles.tabText, activeTab === "Bids" && styles.activeTabText]}>
-              Bids
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.tab, activeTab === "Points" && styles.activeTab]}
-            onPress={() => setActiveTab("Points")}
+            Starline
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.tab, activeTab === 'Jackpot' && styles.activeTab]}
+          onPress={() => setActiveTab('Jackpot')}
+        >
+          <Text
+            style={[
+              styles.tabText,
+              activeTab === 'Jackpot' && styles.activeTabText,
+            ]}
           >
-            <Text style={[styles.tabText, activeTab === "Points" && styles.activeTabText]}>
-              Points
-            </Text>
-          </TouchableOpacity>
-        </View>
+            Jackpot
+          </Text>
+        </TouchableOpacity>
+      </View>
 
       {/* Single Digit Header */}
       {/* <View style={styles.singleDigitContainer}>
