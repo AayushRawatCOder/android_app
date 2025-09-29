@@ -10,6 +10,7 @@ import SidebarMenuScreen from '../../profile/SidebarMenuScreen';
 import historyIcon from '../../../assets/icons/clock.arrow.circlepath.png';
 import bellIcon from '../../../assets/icons/icon _bell_ (1).png';
 import appsIcon from '../../../assets/icons/fi-rr-apps.png';
+import info from '../../../assets/icons/fi-rr-info (1).png';
 
 const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -131,45 +132,64 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const renderOfferCard = (offer: any) => (
     <View key={offer.id} style={styles.offerCardWrapper}>
+      <View style={[styles.statusBadge, { 
+        backgroundColor: offer.statusColor || '#FFFFFF',
+      }]}>
+        <Text style={[styles.statusText, { color: offer.textColor || '#333333' }]}>
+          {offer.status}
+        </Text>
+      </View>
       <LinearGradient
         colors={offer.bgColor}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.offerCard}
       >
+        <View style={styles.percentageContainer}>
+          <Text style={styles.offerPercentage}>{offer.percentage}</Text>
+        </View>
+        
         <View style={styles.offerHeader}>
           <View style={styles.offerHeaderLeft}>
-            <Text style={styles.offerType}>{offer.type}</Text>
-            <View style={[styles.statusBadge, { backgroundColor: offer.color }]}>
-              <Text style={styles.statusText}>{offer.status}</Text>
+            <View style={styles.infoIcon}>
+              <Image source={info} style={styles.infoIconText}/>
             </View>
-          </View>
-          <View style={styles.percentageContainer}>
-            <Text style={styles.offerPercentage}>{offer.percentage}</Text>
+            <Text style={styles.offerType}>{offer.type}</Text>
           </View>
         </View>
+
         <View style={styles.offerContent}>
           <Text style={styles.offerDescription}>{offer.description}</Text>
           <View style={styles.offerDetails}>
-            <TouchableOpacity style={[styles.amountButton, { backgroundColor: 'rgba(255, 255, 255, 0.2)' }]}>
+            <View style={styles.amountButton}>
               <Text style={styles.amountText}>{offer.minAmount}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={[styles.amountButton, { backgroundColor: 'rgba(255, 255, 255, 0.2)' }]}>
+            </View>
+            <View style={styles.amountButton}>
               <Text style={styles.amountText}>{offer.maxAmount}</Text>
-            </TouchableOpacity>
+            </View>
             <View style={styles.offerActions}>
-            <TouchableOpacity
-              style={[styles.claimButton, { backgroundColor: offer.color === '#16A34A' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.2)' }]}
-              onPress={() => handleClaimOffer(offer)}
-              disabled={offer.claimed}
-            >
-              <Text style={[styles.claimButtonText, { color: offer.color === '#16A34A' ? offer.color : '#FFFFFF' }]}>
-                {offer.type === 'Refer & Earn' ? 'Refer Now' : 'Claim Now'}
-              </Text>
-            </TouchableOpacity>
-          </View>
-          </View>
+          <TouchableOpacity
+            style={[styles.claimButton, { 
+              backgroundColor: offer.color === '#16A34A' ? '#FFFFFF' : 
+                               offer.color === '#EE5A24' ? '#FFFFFF' : 
+                               '#FFFFFF'
+            }]}
+            onPress={() => handleClaimOffer(offer)}
+            disabled={offer.claimed}
+          >
+            <Text style={[styles.claimButtonText, { 
+              color: offer.color === '#16A34A' ? '#16A34A' : 
+                     offer.color === '#EE5A24' ? '#EE5A24' : 
+                     '#0ABDE3'
+            }]}>
+              {offer.type === 'Refer & Earn' ? 'Refer Now' : 'Claim Now'}
+            </Text>
+          </TouchableOpacity>
         </View>
+          </View>
+          
+        </View>
+
       </LinearGradient>
     </View>
   );

@@ -110,40 +110,50 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 12,
   },
-  offersContainer: {
+   offersContainer: {
     gap: 12,
   },
-  offerCardWrapper: {
+offerCardWrapper: {
     borderRadius: 12,
-    overflow: 'hidden',
+    overflow: 'visible',
+    position: 'relative',
+    marginBottom: 4,
   },
   offerCard: {
     padding: 16,
     borderRadius: 12,
+    paddingTop: 12,
   },
   offerHeader: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     marginBottom: 8,
   },
   offerHeaderLeft: {
     flexDirection: 'row',
     alignItems: 'center',
+    flex: 1,
+  },
+  infoIcon:{
+    marginRight:5,
+    color:'#FFFFFF'
   },
   offerType: {
     fontSize: 16,
     fontWeight: '600',
     color: '#FFFFFF',
-    marginRight: 8,
+    marginLeft: 4,
+    flex: 1,
   },
   statusBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 10,
-    backgroundColor: '#FFFFFF',
-    right:0,
-    left:0
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderTopRightRadius: 12,
+    borderBottomLeftRadius: 8,
+    zIndex: 10,
   },
   statusText: {
     color: '#333333',
@@ -151,12 +161,16 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   percentageContainer: {
+    position: 'absolute',
+    top: 8,
+    right: 16,
     alignItems: 'flex-end',
   },
   offerPercentage: {
-    fontSize: 32,
+    fontSize: 48,
     fontWeight: 'bold',
     color: '#FFFFFF',
+    lineHeight: 52,
   },
   offerContent: {
     marginTop: 8,
@@ -168,9 +182,8 @@ export const styles = StyleSheet.create({
   },
   offerDetails: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     marginBottom: 12,
-    // gap:10
+    gap:10
   },
   amountButton: {
     paddingHorizontal: 12,
@@ -196,11 +209,13 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
     alignSelf:'flex-end',
-    width:100,
-    height:30
+    width:130,
+    height:40,
+    textAlign:'center',
+    justifyContent:'center'
   },
   claimButtonText: {
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: '600',
   },
   moreOffersSection: {
