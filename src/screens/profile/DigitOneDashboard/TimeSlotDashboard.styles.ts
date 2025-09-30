@@ -5,25 +5,32 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
-    padding: 10,
   },
   header: {
-    backgroundColor: "#D32F2F",
-    flexDirection: "row",
-    alignItems: "center",
-    paddingVertical: 15,
-    paddingHorizontal: 12,
-    borderRadius: 8,
+    backgroundColor: '#D70F2F',
+    paddingTop: 10,
+    paddingBottom: 15,
+    paddingHorizontal: 20,
+    height: 90,
+    display:'flex',
+    flexDirection:'row',
+    alignItems:'flex-end'
+  },
+  backIcon: {
+    color: '#FFFFFF',
+    fontSize: 24,
+    marginRight: 12,
+    fontWeight: '600',
   },
   backText: {
-    color: "#fff",
+    color: '#FFFFFF',
     fontSize: 18,
-    marginRight: 10,
+    fontWeight: '600',
   },
   headerTitle: {
-    color: "#fff",
-    fontWeight: "bold",
-    fontSize: 16,
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
   },
   grid: {
     flexDirection: "row",
@@ -31,6 +38,7 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     justifyContent: "flex-start",
     gap: 12,
+    marginLeft:20
   },
   card: {
     width: "45%",

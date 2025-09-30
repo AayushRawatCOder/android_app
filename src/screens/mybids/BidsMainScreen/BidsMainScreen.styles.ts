@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: 400,
+    fontWeight: 'bold',
     color: '#FFFFFF',
     letterSpacing: 1,
   },

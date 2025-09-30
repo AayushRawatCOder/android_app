@@ -7,15 +7,15 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.primary,
-    paddingVertical: dimensions.padding.md,
-    paddingHorizontal: dimensions.padding.md,
-    height: 64,
-  },
-  backButton: {
-    padding: dimensions.padding.sm,
+    backgroundColor: '#D70F2F',
+    paddingTop: 10,
+    paddingBottom: 15,
+    paddingHorizontal: 20,
+    height: 90,
+    justifyContent: 'flex-end',
+    display:'flex',
+    flexDirection:'row',
+    alignItems:'flex-end'
   },
   headerTitle: {
     fontSize: fonts.sizes.lg,
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     color: colors.white,
     textTransform: 'uppercase',
     flex: 1,
-    textAlign: 'center',
+    marginLeft:10
   },
   content: {
     flex: 1,

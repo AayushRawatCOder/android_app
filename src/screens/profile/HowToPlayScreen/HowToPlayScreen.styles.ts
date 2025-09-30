@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   header: {
     backgroundColor: '#DC143C',
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -18,13 +18,18 @@ export const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
+    height:90
   },
   backButton: {
     padding: 8,
+    display:'flex',
+    flexDirection:'row',
+    alignItems:'center'
   },
   backIcon: {
     fontSize: fonts.sizes.xxl,
     color: colors.text,
+    marginRight:10
   },
   title: {
     fontSize: fonts.sizes.lg,

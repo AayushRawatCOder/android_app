@@ -27,6 +27,7 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       color: '#16A34A',
       bgColor: ['#16A34A', '#4ADE80'],
       status: 'NEW',
+      statusColor: 'rgba(255, 255, 255, 0.25)',
       claimed: false,
       detailedDescription: 'Sign up and make your first-ever deposit.\nDeposit amount must be between ₹1 and ₹5000.\nYou receive 100% bonus instantly (e.g., deposit ₹2,000 and get ₹2,000 bonus).\nBonus can be used as per platform terms (e.g., gameplay, wagering).\nAvailable only once per user and for a limited time.'
     },
@@ -40,6 +41,7 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       color: '#EE5A24',
       bgColor: ['#EE5A24', '#FF6B6B'],
       status: 'HOT',
+      statusColor: '#FCD34D',
       claimed: false,
       detailedDescription: 'Sign up as a new user.\nMake your first deposit between ₹1 and ₹5,000.\nGet Up to 100% bonus added to your account.\nBonus is credited immediately after your deposit.\nThis offer is valid only per user and only on the first deposit.'
     },
@@ -53,6 +55,7 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
       color: '#0ABDE3',
       bgColor: ['#0ABDE3', '#48DBFB'],
       status: 'NEW',
+      statusColor: 'rgba(255, 255, 255, 0.25)',
       claimed: false,
       detailedDescription: 'Share your unique referral link with friends.\nWhen they sign up and make their first deposit, you get 10% of that amount.\n(e.g., if they deposit ₹5,000, you get ₹500)\nThere\'s no limit to how many people you can refer.\nYour bonus is credited once their first deposit is successful.\nBoth you and your friend benefit - win-win!'
     }
@@ -106,6 +109,10 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const handleClaimOffer = (offer: any) => {
     setSelectedOffer(offer);
   };
+
+  const handlenotificationclick =()=>{
+    navigation.navigate('NotificationsScreen')
+  }
 
   const handleOk = () => {
     if (selectedOffer) {
@@ -206,7 +213,7 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
               <Text style={styles.headerTitle}>OFFERS</Text>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.notificationIcon}>
+          <TouchableOpacity style={styles.notificationIcon} onPress={handlenotificationclick}>
             <Image source={bellIcon} style={styles.bellIcon} />
           </TouchableOpacity>
         </View>

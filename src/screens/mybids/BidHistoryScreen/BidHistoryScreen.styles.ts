@@ -152,6 +152,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E0E6EC',
     ...cardShadow,
+    marginBottom:20
   },
   paginationButton: { paddingHorizontal: 12, paddingVertical: 8 },
   paginationText: { fontSize: 14, color: '#D2042D', fontWeight: '700' },

@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    height:80,
+    height:90,
   },
   
   backButton: {

@@ -3,53 +3,82 @@ import { StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#E8F5E8",
+    backgroundColor: "#fff",
   },
   header: {
-    backgroundColor: "#DC143C",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    backgroundColor: '#D2042D',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    height: 60,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems:'flex-end',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    height:90,
   },
-  backIcon: {
-    color: "#FFFFFF",
-    fontSize: 24,
-    fontWeight: "bold",
+  headerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
-  backButton: {
-    padding: 8,
+  headerIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  illusImage: {
+    width: 20,
+    height: 20,
+    resizeMode: 'contain',
+  },
+   illusImage2: {
+    width: 25,
+    height: 25,
+    resizeMode: 'contain',
+    marginRight:5
+  },
+  headerIconText: {
+    fontSize: 16,
+    color: '#FFFFFF',
   },
   headerTitle: {
-    color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "bold",
-    flex: 1,
-    textAlign: "center",
-    marginLeft: -24,
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    letterSpacing: 1,
   },
   balanceContainer: {
-    backgroundColor: "#FFFFFF",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 4,
+    paddingVertical: 6,
     borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#FFFFFF',
   },
-  balance: {
-    color: "#DC143C",
+  balanceIcon: {
     fontSize: 14,
-    fontWeight: "bold",
+    color: '#FFFFFF',
+  },
+  balanceText: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
   bannerContainer: {
-    backgroundColor: "#DC143C",
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
   bannerText: {
-    color: "#FFFFFF",
-    fontSize: 12,
+    color: "#DC143C",
+    fontSize: 14,
     textAlign: "center",
+    fontWeight:'bold'
   },
   card: {
     width: 250,

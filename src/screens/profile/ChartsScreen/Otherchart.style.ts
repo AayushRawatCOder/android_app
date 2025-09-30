@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 16,
     flexDirection: 'row',
     alignItems: 'flex-end',
-    height: 80,
+    height: 90,
   },
   backButton: {
     flexDirection: 'row',

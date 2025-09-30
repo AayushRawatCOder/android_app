@@ -5,7 +5,7 @@ const { width } = Dimensions.get('window');
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#E6F0EB',
+    backgroundColor: '#fff',
   },
   header: {
     flexDirection: "row",

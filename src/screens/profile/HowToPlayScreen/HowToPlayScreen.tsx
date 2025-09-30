@@ -60,8 +60,8 @@ const HowToPlayScreen: React.FC<NavigationProps> = ({ navigation }) => {
           onPress={() => navigation.goBack()}
         >
           <Image source={backarrow} style={styles.backIcon}/>
-        </TouchableOpacity>
         <Text style={styles.title}>HOW TO PLAY</Text>
+        </TouchableOpacity>
         <View style={styles.languageSelector}>
           <Text style={styles.languageText}>EN</Text>
         </View>

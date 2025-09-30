@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 15,
     paddingHorizontal: 20,
-    height: 80,
+    height: 90,
     justifyContent: 'flex-end',
   },
   backButton: {

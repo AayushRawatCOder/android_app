@@ -10,32 +10,57 @@ export const styles = StyleSheet.create({
   },
   
   // Header Styles
-  header: {
-    backgroundColor: "#DC143C", // Red header
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    height: 60,
+ header: {
+    backgroundColor: '#D70F2F',
+    paddingTop: 10,
+    paddingBottom: 15,
+    paddingHorizontal: 20,
+    height: 90,
+    display:'flex',
+    flexDirection:'row',
+    alignItems:'flex-end'
   },
   backIcon: {
-    color: "#FFFFFF",
+    color: '#FFFFFF',
     fontSize: 24,
-    fontWeight: "bold",
+    marginRight: 12,
+    fontWeight: '600',
+  },
+  backText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
   },
   headerTitle: {
-    color: "#FFFFFF",
-    fontSize: 14,
-    fontWeight: "bold",
-    flex: 1,
-    textAlign: "center",
-    marginLeft: -40, // Compensate for back button and balance
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
   },
-  balance: {
-    color: "#FFFFFF",
+balanceContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#FFFFFF',
+    marginLeft:20,
+    width:80
+  },
+  balanceIcon: {
+    fontSize: 12,
+    color: '#FFFFFF',
+  },
+  balanceText: {
     fontSize: 14,
-    fontWeight: "bold",
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+     illusImage2: {
+    width: 14,
+    height: 14,
+    resizeMode: 'contain',
+    marginRight:5
   },
 
   // Content Styles

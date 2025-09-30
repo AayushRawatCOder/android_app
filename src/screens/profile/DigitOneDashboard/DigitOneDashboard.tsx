@@ -5,6 +5,7 @@ import { styles } from "./DigitOneDashboard.styles";
 import { NavigationProps } from "../../../types";
 import { SafeAreaView } from "react-native-safe-area-context";
 import backarrow from "../../../assets/icons/backarrow.png";
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
 
 const timeSlots = ["All", "10-11 AM", "11-12 PM", "12-01 PM", "01-02 PM"];
 
@@ -71,17 +72,17 @@ const DigitOneDashboard: React.FC<NavigationProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => navigation.goBack()}
-          activeOpacity={0.7}
-        >
-          <Image source={backarrow} style={styles.backIcon} />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>DIGIT ONE DASHBOARD</Text>
+            <View style={styles.header}>
+        <View style={styles.headerLeft}>
+          <TouchableOpacity style={styles.headerIcon}>
+            <Image source={backarrow} style={styles.illusImage} />
+          </TouchableOpacity>
+          <Text style={styles.headerTitle}>DIGIT ONE DASHBOARD</Text>
+        </View>
         <View style={styles.balanceContainer}>
-          <Text style={styles.balance}>₹100</Text>
+          <Image source={WalletIcon} style={styles.illusImage2} />
+          <Text style={styles.balanceIcon}>₹</Text>
+          <Text style={styles.balanceText}>100.0</Text>
         </View>
       </View>
 

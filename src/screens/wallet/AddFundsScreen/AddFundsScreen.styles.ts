@@ -17,7 +17,7 @@ header: {
   shadowOpacity: 0.1,
   shadowRadius: 4,
   elevation: 3,
-  height: 80,
+  height: 90,
 },
 backButton: {
   width: 200,
@@ -26,18 +26,15 @@ backButton: {
   alignItems:'center'
 },
 backIcon: {
-  fontSize: 22,
-  color: '#FFFFFF',
-  fontWeight: 'bold',
-  marginLeft: 4,
-},
+    color: '#FFFFFF',
+    fontSize: 24,
+    marginRight: 12,
+    fontWeight: '600',
+  },
 headerTitle: {
-  fontSize: 20,
-  fontWeight: 'bold',
   color: '#FFFFFF',
-  letterSpacing: 1,
-  flex: 1,
-  marginLeft:8
+    fontSize: 18,
+    fontWeight: '600',
 },
 historyButton: {
   width: 40,

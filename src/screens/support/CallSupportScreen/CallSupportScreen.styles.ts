@@ -9,24 +9,23 @@ export const styles = StyleSheet.create({
     backgroundColor: '#DC2626',
     paddingVertical: 16,
     paddingHorizontal: 16,
-    height:80,
+    height:90,
     justifyContent:'flex-end'
   },
   backButton: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-  backIcon: {
-    color: 'white',
-    fontSize: 18,
-    marginRight: 8,
-    fontWeight: 'bold',
+ backIcon: {
+    color: '#FFFFFF',
+    fontSize: 24,
+    marginRight: 12,
+    fontWeight: '600',
   },
   backText: {
-    color: 'white',
-    fontSize: 20,
-    fontWeight: 'bold',
-    letterSpacing: 0.5,
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
   },
   content: {
     flex: 1,

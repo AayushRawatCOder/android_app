@@ -10,9 +10,9 @@ export const styles = StyleSheet.create({
     backgroundColor: '#D70F2F',
     paddingTop: 10,
     paddingBottom: 15,
-    paddingHorizontal: 15,
-    height:80,
-    justifyContent:"flex-end"
+    paddingHorizontal: 20,
+    height: 90,
+    justifyContent: 'flex-end',
   },
   backButton: {
     flexDirection: 'row',
@@ -20,14 +20,14 @@ export const styles = StyleSheet.create({
   },
   backIcon: {
     color: '#FFFFFF',
-    fontSize: 20,
-    marginRight: 8,
-    fontWeight: 'bold',
+    fontSize: 24,
+    marginRight: 12,
+    fontWeight: '600',
   },
   backText: {
     color: '#FFFFFF',
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
   content: {
     flex: 1,

@@ -11,6 +11,7 @@ import { styles } from "./OddEvenScreen.styles.ts";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { NavigationProps } from "../../../types";
 import backarrow from '../../../assets/icons/backarrow.png'
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
 
 const OddEvenScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [points, setPoints] = useState("");
@@ -33,7 +34,11 @@ const OddEvenScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>10:20 AM - ODD EVEN</Text>
-        <Text style={styles.balance}>₹ 100</Text>
+           <View style={styles.balanceContainer}>
+                  <Image source={WalletIcon} style={styles.illusImage2} />
+                  <Text style={styles.balanceIcon}>₹</Text>
+                  <Text style={styles.balanceText}>100.0</Text>
+                </View>
       </View>
 
       {/* Content */}

@@ -8,38 +8,58 @@ export const styles = StyleSheet.create({
   },
 
   // Header Styles
-  header: {
-    backgroundColor: '#dc3545',
+ header: {
+    backgroundColor: '#D70F2F',
+    paddingTop: 10,
+    paddingBottom: 15,
+    paddingHorizontal: 20,
+    height: 90,
+    display:'flex',
+    flexDirection:'row',
+    alignItems:'flex-end'
+  },
+  backIcon: {
+    color: '#FFFFFF',
+    fontSize: 24,
+    marginRight: 12,
+    fontWeight: '600',
+  },
+  backText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
+  },
+  headerTitle: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600',
+  },
+
+balanceContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    paddingTop: 20,
-  },
-
-  backIcon: {
-    color: '#fff',
-    fontSize: 24,
-    fontWeight: 'bold',
-  },
-
-  headerTitle: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    flex: 1,
-  },
-
-  balance: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: 'bold',
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
     paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 15,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#FFFFFF',
+    marginLeft:80,
+    width:80
+  },
+  balanceIcon: {
+    fontSize: 12,
+    color: '#FFFFFF',
+  },
+  balanceText: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+     illusImage2: {
+    width: 14,
+    height: 14,
+    resizeMode: 'contain',
+    marginRight:5
   },
 
   // Content Styles

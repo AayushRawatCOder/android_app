@@ -13,6 +13,7 @@ import { styles } from "./SingleDigitScreen.styles.ts";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { NavigationProps } from "../../../types";
 import backarrow from '../../../assets/icons/backarrow.png'
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
 
 interface PointEntry {
   id: number;
@@ -65,7 +66,11 @@ const SingleDigitScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{time} - SINGLE DIGIT</Text>
-        <Text style={styles.balance}>₹ 100</Text>
+        <View style={styles.balanceContainer}>
+          <Image source={WalletIcon} style={styles.illusImage2} />
+          <Text style={styles.balanceIcon}>₹</Text>
+          <Text style={styles.balanceText}>100.0</Text>
+        </View>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>

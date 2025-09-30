@@ -12,67 +12,70 @@ import {
 import { styles } from './HelpSupportScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import backarrow from '../../../assets/icons/backarrow.png'
+import backarrow from '../../../assets/icons/backarrow.png';
+import appsIcon from '../../../assets/icons/fi-rr-apps.png';
 import { useFocusEffect } from '@react-navigation/native';
+import AnimatedSidebar from '../../profile/SidebarMenuScreen/AnimatedSidebar';
+import SidebarMenuScreen from '../../profile/SidebarMenuScreen';
 
 const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [helpType, setHelpType] = useState('');
-  const [visitCount, setVisitCount] = useState(0); 
-  // State to track if the modal has been closed in the current "session"
+  const [visitCount, setVisitCount] = useState(0);
   const [hasClosedModal, setHasClosedModal] = useState(false);
-  
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   const modalStyles = StyleSheet.create({
     modalBackground: {
-        flex: 1,
-        backgroundColor: "rgba(0, 0, 0, 0.6)",
-        justifyContent: "center",
-        alignItems: "center",
+      flex: 1,
+      backgroundColor: "rgba(0, 0, 0, 0.6)",
+      justifyContent: "center",
+      alignItems: "center",
     },
     modalBox: {
-        backgroundColor: "white",
-        padding: 20,
-        borderRadius: 16,
-        width: "85%",
-        alignItems: "center",
-        shadowColor: "#000",
-        shadowOpacity: 0.25,
-        shadowRadius: 8,
-        elevation: 6,
-        position: "relative",
+      backgroundColor: "white",
+      padding: 20,
+      borderRadius: 16,
+      width: "85%",
+      alignItems: "center",
+      shadowColor: "#000",
+      shadowOpacity: 0.25,
+      shadowRadius: 8,
+      elevation: 6,
+      position: "relative",
     },
     closeBtn: {
-        position: "absolute",
-        top: 10,
-        right: 10,
-        zIndex: 1,
+      position: "absolute",
+      top: 10,
+      right: 10,
+      zIndex: 1,
     },
     closeText: {
-        fontSize: 22,
-        fontWeight: "600",
-        color: "#444",
+      fontSize: 22,
+      fontWeight: "600",
+      color: "#444",
     },
     title: {
-        fontSize: 16,
-        fontWeight: "600",
-        marginBottom: 20,
-        textAlign: "center",
-        color: "#222",
+      fontSize: 16,
+      fontWeight: "600",
+      marginBottom: 20,
+      textAlign: "center",
+      color: "#222",
     },
     optionButton: {
-        backgroundColor: "#f9f9f9",
-        paddingVertical: 12,
-        borderRadius: 25,
-        marginVertical: 8,
-        width: "90%",
-        alignItems: "center",
-        borderWidth: 1,
-        borderColor: "#ddd",
+      backgroundColor: "#f9f9f9",
+      paddingVertical: 12,
+      borderRadius: 25,
+      marginVertical: 8,
+      width: "90%",
+      alignItems: "center",
+      borderWidth: 1,
+      borderColor: "#ddd",
     },
     optionText: {
-        fontSize: 16,
-        fontWeight: "500",
-        color: "#333",
+      fontSize: 16,
+      fontWeight: "500",
+      color: "#333",
     },
   });
 
@@ -114,28 +117,33 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
     goToHomeTab();
   };
 
+  const handleSidebarClose = () => {
+    setIsSidebarOpen(false);
+  };
+
+  const handleMenuToggle = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
   const closeModalAndSelect = (option) => {
     setModalVisible(false);
-    // Set state to true so the modal does not show when returning from a child screen
     setHasClosedModal(true);
     setHelpType(option);
   };
-  
+
   const closeModalAndGoHome = () => {
     setModalVisible(false);
-    // Set state to true so the modal does not show when returning from a child screen
     setHasClosedModal(true);
     goToHomeTab();
-  }
+  };
 
   useFocusEffect(
     React.useCallback(() => {
       if (!hasClosedModal) {
         setModalVisible(true);
       }
-      
-      setVisitCount(currentCount => currentCount + 1);
 
+      setVisitCount(currentCount => currentCount + 1);
 
       const onBackPress = () => {
         return goToHomeTab();
@@ -147,12 +155,12 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       );
 
       return () => {
-        setModalVisible(false); 
-        backHandlerListener.remove(); 
+        setModalVisible(false);
+        backHandlerListener.remove();
       };
-    }, []) 
+    }, [hasClosedModal])
   );
-  
+
   const renderSupportOption = (option) => (
     <TouchableOpacity
       key={option.id}
@@ -190,7 +198,7 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
         animationType="fade"
         onRequestClose={closeModalAndGoHome}
       >
-        <View style={modalStyles.modalBackground}> 
+        <View style={modalStyles.modalBackground}>
           <View style={modalStyles.modalBox}>
             <TouchableOpacity
               style={modalStyles.closeBtn}
@@ -228,10 +236,12 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       </Modal>
 
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-          <Image source={backarrow} style={styles.backIcon} />
-          <Text style={styles.backText}>HELP & SUPPORT</Text>
-        </TouchableOpacity>
+        {/* <View style={styles.headerLeft}> */}
+          <TouchableOpacity style={styles.backButton} onPress={handleMenuToggle}>
+            <Image source={appsIcon} style={styles.backIcon} />
+          </TouchableOpacity>
+            <Text style={styles.backText}>HELP & SUPPORT</Text>
+        {/* </View> */}
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
@@ -253,6 +263,20 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
           {renderSupportOption(supportOptions[2])}
         </View>
       </ScrollView>
+
+      {isSidebarOpen && (
+        <SidebarMenuScreen
+          navigation={navigation}
+          onClose={handleSidebarClose}
+        />
+      )}
+      <AnimatedSidebar
+        visible={isSidebarOpen}
+        onClose={handleSidebarClose}
+        navigation={navigation}
+        widthPct={0.84}
+        backdropOpacity={0.45}
+      />
     </SafeAreaView>
   );
 };

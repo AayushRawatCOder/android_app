@@ -90,7 +90,7 @@ const WalletScreen: React.FC<NavigationProps> = ({ navigation }) => {
   };
 
   const handleAddBankDetails = () => {
-    navigation.navigate('EnhancedAddBank');
+    navigation.navigate('SelectBankAccount');
   };
 
   const handleBankHistory = () => {
