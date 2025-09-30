@@ -106,6 +106,23 @@ import JodiDigitBulkScreen from './src/screens/profile/JackportDashboard/JodiDig
 import GroupJodiScreen from './src/screens/profile/JackportDashboard/GroupJodi';
 import HalfRedJodiScreen from './src/screens/profile/JackportDashboard/HalfRedJodiScreen';
 import FullRedJodiScreen from './src/screens/profile/JackportDashboard/FullRedJodiScreen';
+import StarlineDashboard from './src/screens/profile/StarlineDashboard';
+import StarlineTimeSlotDashboard from './src/screens/profile/StarlineDashboard/StarlineTimeSlotDashboard';
+import StarlineSingleDigitScreen from './src/screens/profile/StarlineDashboard/StarlineSingleDigitScreen';
+import StarlineSingleDigitBulkScreen from './src/screens/profile/StarlineDashboard/StarlineSingleDigitBulkScreen';
+import StarlineSinglePanaScreen from './src/screens/profile/StarlineDashboard/StarlineSinglePanaScreen';
+import StarlineSinglePanaBulkScreen from './src/screens/profile/StarlineDashboard/StarlineSinglePanaBulkScreen';
+import StarlineDoublePanaScreen from './src/screens/profile/StarlineDashboard/StarlineDoublePanaScreen';
+import StarlineDoublePanaBulkScreen from './src/screens/profile/StarlineDashboard/StarlineDoublePanaBulkScreen';
+import StarlineTriplePanaScreen from './src/screens/profile/StarlineDashboard/StarlineTriplePanaScreen';
+import StarlineTriplePanaBulkScreen from './src/screens/profile/StarlineDashboard/StarlineTriplePanaBulkScreen';
+import StarlineSPMotorScreen from './src/screens/profile/StarlineDashboard/StarlineSPMotorScreen';
+import StarlineDPMotorScreen from './src/screens/profile/StarlineDashboard/StarlineDPMotorScreen';
+import StarlineOddEvenScreen from './src/screens/profile/StarlineDashboard/StarlineOddEvenScreen';
+import StarlineSPDPTPScreen from './src/screens/profile/StarlineDashboard/StarlineSPDPTPScreen';
+import StarlineTwoDigitPanelScreen from './src/screens/profile/StarlineDashboard/StarlineTwoDigitPanelScreen';
+import StarlinePanelGroupScreen from './src/screens/profile/StarlineDashboard/StarlinePanelGroupScreen';
+import StarlineMirrorDigitScreen from './src/screens/profile/StarlineDashboard/StarlineMirrorDigitScreen';
 
 // CORRECTED: Fix the import path for BidHistoryScreen
 
@@ -280,7 +297,7 @@ const App: React.FC = () => {
             {/* Profile Screens */}
             <Stack.Screen name="Profile" component={ProfileScreen} />
             <Stack.Screen
-              name="HowToPlay"
+              name="HowToPlayScreen"
               component={HowToPlayScreen}
               // options={{ title: 'How to Play' }}
             />
@@ -331,6 +348,91 @@ const App: React.FC = () => {
             <Stack.Screen
               name="DigitOneDashboard"
               component={DigitOneDashboard}
+            />
+            <Stack.Screen
+              name="StarlineDashboard"
+              component={StarlineDashboard}
+            />
+            <Stack.Screen
+              name="StarlineTimeSlotDashboard"
+              component={StarlineTimeSlotDashboard}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineSingleDigitScreen"
+              component={StarlineSingleDigitScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineSingleDigitBulkScreen"
+              component={StarlineSingleDigitBulkScreen}
+              options={{ headerShown: false }}
+            />
+
+            <Stack.Screen
+              name="StarlineSinglePanaScreen"
+              component={StarlineSinglePanaScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineSinglePanaBulkScreen"
+              component={StarlineSinglePanaBulkScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineDoublePanaScreen"
+              component={StarlineDoublePanaScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineDoublePanaBulkScreen"
+              component={StarlineDoublePanaBulkScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineTriplePanaScreen"
+              component={StarlineTriplePanaScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineTriplePanaBulkScreen"
+              component={StarlineTriplePanaBulkScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineSPMotorScreen"
+              component={StarlineSPMotorScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineDPMotorScreen"
+              component={StarlineDPMotorScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineOddEvenScreen"
+              component={StarlineOddEvenScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineSPDPTPScreen"
+              component={StarlineSPDPTPScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineTwoDigitPanelScreen"
+              component={StarlineTwoDigitPanelScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlinePanelGroupScreen"
+              component={StarlinePanelGroupScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="StarlineMirrorDigitScreen"
+              component={StarlineMirrorDigitScreen}
+              options={{ headerShown: false }}
             />
             <Stack.Screen
               name="JackportDashboard"

@@ -106,6 +106,14 @@ card: {
     color: "#000",
   },
 // Tabs Styles
+ tabsContainer: {
+    flexDirection: 'row',
+    backgroundColor: '#FFFFFF',
+    marginTop: 8,
+    marginHorizontal: 16,
+    borderRadius: 25,
+    padding: 4,
+  },
 tabs: {
   flexDirection: "row",
     backgroundColor: "#FFFFFF",
