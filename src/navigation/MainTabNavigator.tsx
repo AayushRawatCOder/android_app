@@ -21,7 +21,6 @@ import SupportIcon from '../assets/icons/bubble.left.and.text.bubble.right.fill 
 import AppHeader from '../components/common/AppHeader';
 import PassbookScreen from '../screens/passbook/PassbookScreen';
 
-
 const Tab = createBottomTabNavigator();
 
 const MainTabNavigator = () => {
@@ -176,6 +175,7 @@ const MainTabNavigator = () => {
                 tintColor: focused ? '#D70F2F' : '#000',
               }}
               resizeMode="contain"
+              defaultSource={require('../assets/icons/bubble.left.and.text.bubble.right.fill (1).png')}
             />
           ),
         }}

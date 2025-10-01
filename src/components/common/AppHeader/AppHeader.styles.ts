@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
     marginRight: 10,
     padding: 8,
     borderRadius: 10,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#767678ff',
   },
   menuButton: {
     marginRight: 10,

@@ -1,18 +1,14 @@
-// src/screens/HomeScreen.tsx
 import React, { useState } from 'react';
 import { Image, View } from 'react-native';
 import AppHeader from '../../../components/common/AppHeader';
 import SidebarMenuScreen from '../../profile/SidebarMenuScreen';
 import { styles } from './HomeScreen.styles';
 import { useNavigation } from '@react-navigation/native';
-import Icon from 'react-native-vector-icons/Feather';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import {
   FlatList,
   Modal,
   TouchableOpacity,
   Text,
-  Dimensions,
 } from 'react-native';
 import AnimatedSidebar from '../../profile/SidebarMenuScreen/AnimatedSidebar';
 import info from '../../../assets/icons/fi-rr-info.png';
@@ -162,9 +158,9 @@ const HomeScreen: React.FC = () => {
       <Text style={styles.gameResult}>{item.result}</Text>
       <View style={styles.gameFooter}>
         <View style={styles.gameTimings}>
-        <Text style={[styles.gameStatus, { color: item.statusColor }]}>
-          {item.statusText}
-        </Text>
+          <Text style={[styles.gameStatus, { color: item.statusColor }]}>
+            {item.statusText}
+          </Text>
           <Text style={styles.gameTime}>Open: {item.openTime}</Text>
           <Text style={styles.gameTime}>Close: {item.closeTime}</Text>
         </View>
@@ -186,7 +182,7 @@ const HomeScreen: React.FC = () => {
           activeOpacity={0.9}
         >
           <Image source={playcircle} style={styles.pillIconLeft} />
-          <Text style={styles.actionButtonText} >Starlines</Text>
+          <Text style={styles.actionButtonText}>Starlines</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.pillButton, { backgroundColor: '#D70F2F' }]}
@@ -212,8 +208,12 @@ const HomeScreen: React.FC = () => {
       >
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
-            <TouchableOpacity style={styles.modalClose} onPress={closeModal}>
-              <Image source={CloseIcon} style={styles.pillIconLeft} />
+            <TouchableOpacity
+              style={styles.modalClose}
+              onPress={closeModal}
+              activeOpacity={0.7}
+            >
+              <Image source={CloseIcon} style={styles.closeIcon} />
             </TouchableOpacity>
             <Text style={styles.modalTitle}>{selectedGame?.name}</Text>
             <Text style={styles.modalDate}>
@@ -221,10 +221,8 @@ const HomeScreen: React.FC = () => {
               <Text style={styles.modalStatus}>{selectedGame?.statusText}</Text>
             </Text>
 
-            <View style={[styles.modalOpenSection]}>
-              <Text
-                style={[styles.modalSectionOpenTitle, { color: '#000' }]}
-              >
+            <View style={styles.modalOpenSection}>
+              <Text style={[styles.modalSectionOpenTitle, { color: '#000' }]}>
                 OPEN
               </Text>
               <View style={styles.modalTimeRow}>
@@ -241,21 +239,19 @@ const HomeScreen: React.FC = () => {
               </View>
             </View>
 
-            <View style={[styles.modalCloseSection]}>
-              <Text
-                style={[styles.modalSectionCloseTitle, { color: '#FFFF' }]}
-              >
+            <View style={styles.modalCloseSection}>
+              <Text style={[styles.modalSectionCloseTitle, { color: '#FFFF' }]}>
                 CLOSE
               </Text>
               <View style={styles.modalTimeRow}>
                 <Text style={styles.modalTimeLabel}>Close Result Time</Text>
-                <Text style={[styles.modalTimeValue,{color:'#FF6B4F'}]}>
+                <Text style={[styles.modalTimeValue, { color: '#FF6B4F' }]}>
                   {selectedGame?.closeTime}
                 </Text>
               </View>
               <View style={styles.modalTimeRow}>
                 <Text style={styles.modalTimeLabel}>Close BID Last Time</Text>
-                <Text style={[styles.modalTimeValue,{color:'#FF6B4F'}]}>
+                <Text style={[styles.modalTimeValue, { color: '#FF6B4F' }]}>
                   {selectedGame?.closeTime}
                 </Text>
               </View>

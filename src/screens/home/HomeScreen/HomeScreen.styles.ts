@@ -39,8 +39,16 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     ...pillShadow,
   },
-  pillIconLeft: { marginRight: 8 },
-  actionButtonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
+  pillIconLeft: { 
+    width: 20, 
+    height: 20, 
+    marginRight: 8 
+  },
+  actionButtonText: { 
+    color: '#FFFFFF', 
+    fontSize: 15, 
+    fontWeight: '800' 
+  },
   gamesContainer: {
     paddingHorizontal: 16,
     paddingBottom: 24,
@@ -117,7 +125,7 @@ export const styles = StyleSheet.create({
     color: '#6A7785',
     fontWeight: '600',
   },
-   modalBackdrop: {
+  modalBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.45)',
     justifyContent: 'center',
@@ -129,16 +137,23 @@ export const styles = StyleSheet.create({
     maxWidth: 420,
     borderRadius: 20,
     padding: 20,
-    paddingTop: 28,
+    paddingTop: 48,
     ...cardShadow,
   },
   modalClose: {
     position: 'absolute',
-    top: 14,
-    right: 14,
-    padding: 6,
-    width:40,
-    height:40
+    top: 10,
+    right: 10,
+    padding: 12,
+    width: 48,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+  },
+  closeIcon: {
+    width: 24,
+    height: 24,
   },
   modalTitle: {
     fontSize: 20,
@@ -157,18 +172,11 @@ export const styles = StyleSheet.create({
     borderRadius: 12,
     marginBottom: 14,
   },
-    modalStatus: {
+  modalStatus: {
     fontSize: 14,
-    textAlign: 'center',
+    fontWeight: '600',
     color: '#FF6B4F',
-    backgroundColor: '#F3F6F8',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-    marginBottom: 14,
   },
-
-  // Section wrappers — only bottom corners rounded (like 0 0 8 8)
   modalOpenSection: {
     backgroundColor: '#F7F8FA',
     borderBottomLeftRadius: 10,
@@ -183,8 +191,6 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     marginBottom: 18,
   },
-
-  // Top bars — only top corners rounded
   modalSectionOpenTitle: {
     height: 44,
     textAlignVertical: 'center',
@@ -207,8 +213,6 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },
-
-  // Row with divider look
   modalTimeRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -218,10 +222,16 @@ export const styles = StyleSheet.create({
     borderTopWidth: 2,
     borderTopColor: '#EAEFF3',
   },
-  modalTimeLabel: { fontSize: 14, color: '#27323C', fontWeight: '600' },
-  modalTimeValue: { fontSize: 14, color: '#27AE60', fontWeight: '800' },
-
-  // Pill OK button
+  modalTimeLabel: { 
+    fontSize: 14, 
+    color: '#27323C', 
+    fontWeight: '600' 
+  },
+  modalTimeValue: { 
+    fontSize: 14, 
+    color: '#27AE60', 
+    fontWeight: '800' 
+  },
   modalOkButton: {
     backgroundColor: '#D70F2F',
     borderRadius: 28,
@@ -240,6 +250,9 @@ export const styles = StyleSheet.create({
       android: { elevation: 4, shadowColor: '#D70F2F' },
     }),
   },
-  modalOkButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
-
+  modalOkButtonText: { 
+    color: '#FFFFFF', 
+    fontSize: 16, 
+    fontWeight: '800' 
+  },
 });
