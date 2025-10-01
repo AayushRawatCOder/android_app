@@ -209,13 +209,13 @@ offerCardWrapper: {
     borderRadius: 8,
     alignItems: 'center',
     alignSelf:'flex-end',
-    width:130,
-    height:40,
+    width:80,
+    height:30,
     textAlign:'center',
     justifyContent:'center'
   },
   claimButtonText: {
-    fontSize: 15,
+    fontSize: 8,
     fontWeight: '600',
   },
   moreOffersSection: {

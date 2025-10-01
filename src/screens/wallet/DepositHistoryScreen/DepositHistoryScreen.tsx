@@ -179,15 +179,13 @@ const DepositHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
             </View>
           </View>
         ))}
-      </ScrollView>
-
       <View style={styles.pagination}>
         <TouchableOpacity
           style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
           onPress={handlePreviousPage}
           disabled={currentPage === 1}
         >
-          <Text style={styles.paginationArrow}>←</Text>
+          <Image source={backarrow} style={styles.paginationArrow}/>
           <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
             Previous
           </Text>
@@ -233,9 +231,11 @@ const DepositHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
             Next
           </Text>
-          <Text style={styles.paginationArrow}>→</Text>
+          {/* <Text style={styles.paginationArrow}>→</Text> */}
         </TouchableOpacity>
       </View>
+      </ScrollView>
+
     </SafeAreaView>
   );
 };

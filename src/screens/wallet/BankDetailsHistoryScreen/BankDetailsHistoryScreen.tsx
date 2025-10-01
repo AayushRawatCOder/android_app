@@ -179,15 +179,15 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
             </View>
           </View>
         ))}
-      </ScrollView>
       <View style={styles.pagination}>
         <TouchableOpacity
           style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
           onPress={handlePreviousPage}
           disabled={currentPage === 1}
         >
+          <Image source={backarrow} style={styles.paginationArrow}/>
           <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
-            ← Previous
+            Previous
           </Text>
         </TouchableOpacity>
 
@@ -215,7 +215,10 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
 
           <Text style={styles.ellipsis}>...</Text>
 
-          <TouchableOpacity style={styles.pageButton} onPress={() => handlePageNumber(totalPages)}>
+          <TouchableOpacity
+            style={styles.pageButton}
+            onPress={() => handlePageNumber(totalPages)}
+          >
             <Text style={styles.pageText}>{totalPages}</Text>
           </TouchableOpacity>
         </View>
@@ -226,10 +229,12 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
           disabled={currentPage === totalPages}
         >
           <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
-            Next →
+            Next
           </Text>
+          {/* <Text style={styles.paginationArrow}>→</Text> */}
         </TouchableOpacity>
       </View>
+      </ScrollView>
 
     </SafeAreaView>
   );

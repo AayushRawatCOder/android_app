@@ -109,7 +109,7 @@ const NewSettingScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 onValueChange={(val) =>
                   setNotifications((prev) => ({ ...prev, [key]: val }))
                 }
-                trackColor={{ false: colors.gray, true: colors.primary }}
+                trackColor={{ false: '#000', true: colors.primary }}
                 thumbColor={value ? colors.white : colors.lightGray}
                 accessibilityLabel={`Toggle ${key} notifications`}
               />
@@ -138,7 +138,7 @@ const NewSettingScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 <Switch
                   value={marketSettings[item as keyof typeof marketSettings]}
                   onValueChange={() => toggleMarketSetting(item as keyof typeof marketSettings)}
-                  trackColor={{ false: colors.gray, true: colors.primary }}
+                  trackColor={{ false: '#000', true: colors.primary }}
                   thumbColor={marketSettings[item as keyof typeof marketSettings] ? colors.white : colors.lightGray}
                   accessibilityLabel={`Toggle ${item} market setting`}
                 />
@@ -167,7 +167,7 @@ const NewSettingScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 <Switch
                   value={starlineSettings[item as keyof typeof starlineSettings]}
                   onValueChange={() => toggleStarlineSetting(item as keyof typeof starlineSettings)}
-                  trackColor={{ false: colors.gray, true: colors.primary }}
+                  trackColor={{ false: '#000', true: colors.primary }}
                   thumbColor={starlineSettings[item as keyof typeof starlineSettings] ? colors.white : colors.lightGray}
                   accessibilityLabel={`Toggle ${item} starline setting`}
                 />
@@ -196,7 +196,7 @@ const NewSettingScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 <Switch
                   value={jackpotSettings[item as keyof typeof jackpotSettings]}
                   onValueChange={() => toggleJackpotSetting(item as keyof typeof jackpotSettings)}
-                  trackColor={{ false: colors.gray, true: colors.primary }}
+                  trackColor={{ false: '#000', true: colors.primary }}
                   thumbColor={jackpotSettings[item as keyof typeof jackpotSettings] ? colors.white : colors.lightGray}
                   accessibilityLabel={`Toggle ${item} jackpot setting`}
                 />
@@ -225,7 +225,7 @@ const NewSettingScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 <Switch
                   value={digitSettings[item as keyof typeof digitSettings]}
                   onValueChange={() => toggleDigitSetting(item as keyof typeof digitSettings)}
-                  trackColor={{ false: colors.gray, true: colors.primary }}
+                  trackColor={{ false: '#000', true: colors.primary }}
                   thumbColor={digitSettings[item as keyof typeof digitSettings] ? colors.white : colors.lightGray}
                   accessibilityLabel={`Toggle ${item} digit setting`}
                 />
@@ -248,7 +248,7 @@ const NewSettingScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 onValueChange={(val) =>
                   setOtherSettings((prev) => ({ ...prev, [key]: val }))
                 }
-                trackColor={{ false: colors.gray, true: colors.primary }}
+                trackColor={{ false: '#000', true: colors.primary }}
                 thumbColor={value ? colors.white : colors.lightGray}
                 accessibilityLabel={`Toggle ${key === "easyUse" ? "easy use" : "biometric"} setting`}
               />

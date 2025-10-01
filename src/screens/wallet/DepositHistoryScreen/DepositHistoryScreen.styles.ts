@@ -156,7 +156,7 @@ export const styles = StyleSheet.create({
   fontWeight: '600',
   textAlign: 'right',
 },
-  pagination: {
+pagination: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -165,7 +165,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     margin: 20,
-    marginBottom: 20,
+    marginBottom: 100,
+    width:'100%',
+    alignSelf:'center'
   },
   paginationButton: {
     flexDirection: 'row',
@@ -180,8 +182,8 @@ export const styles = StyleSheet.create({
     marginHorizontal: 5,
   },
   paginationText: {
-    color: '#FFFFFF',
-    fontSize: 14,
+    color: '#fff',
+    fontSize: 12,
     fontWeight: '600',
   },
   disabledButton: {

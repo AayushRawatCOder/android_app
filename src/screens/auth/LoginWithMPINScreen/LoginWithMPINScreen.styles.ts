@@ -44,7 +44,6 @@ export const styles = StyleSheet.create({
     marginLeft: 12,
   },
   welcomeBanner: {
-    marginTop: 30,
     paddingVertical: 24,
     paddingHorizontal: 20,
     alignItems: 'center',
@@ -97,10 +96,12 @@ export const styles = StyleSheet.create({
     color: TEXT_DARK,
   },
   hiddenInput: {
-    height: 0,
-    width: 0,
-    opacity: 0,
-  },
+  position: 'absolute',
+  width: 1,
+  height: 1,
+  opacity: 0,
+},
+
   buttonContainer: {
     width: '100%',
     paddingHorizontal: 8,

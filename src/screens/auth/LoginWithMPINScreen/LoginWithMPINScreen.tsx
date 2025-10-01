@@ -40,16 +40,14 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const renderMPINBoxes = useCallback(() => {
     const arr = new Array(4).fill(0);
     return arr.map((_, i) => (
-      <TouchableOpacity
+      <View
         key={i}
         style={[styles.mpinBox, error && mpin.length < 4 && { borderColor: '#D81B3A' }]}
-        activeOpacity={0.7}
-        onPress={() => inputRef.current?.focus()}
         accessibilityLabel={`MPIN digit ${i + 1}`}
-        accessibilityHint="Tap to enter MPIN digit"
+        accessibilityHint="MPIN digit display"
       >
         <Text style={styles.mpinBoxText}>{mpin.length > i ? '•' : ''}</Text>
-      </TouchableOpacity>
+      </View>
     ));
   }, [mpin, error]);
 
@@ -76,7 +74,7 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
             {renderMPINBoxes()}
             <TextInput
               ref={inputRef}
-              style={[styles.hiddenInput, { height: 0, width: 0 }]}
+              style={styles.hiddenInput}
               value={mpin}
               onChangeText={(t) => {
                 setMpin(t.replace(/[^0-9]/g, '').slice(0, 4));
@@ -88,6 +86,7 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
               caretHidden
               accessibilityLabel="MPIN input"
               accessibilityHint="Enter your 4-digit MPIN"
+             
             />
           </View>
 

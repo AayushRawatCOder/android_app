@@ -202,7 +202,7 @@ const WithdrawalHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
             onPress={handlePreviousPage}
             disabled={currentPage === 1}
           >
-            <Text style={styles.paginationArrow}>←</Text>
+            <Image source={backarrow} style={styles.paginationArrow}/>
             <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
               Previous
             </Text>

@@ -139,26 +139,34 @@ backIcon: {
     fontWeight: '600',
     textAlign: 'right',
   },
-  pagination: {
+pagination: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#333',
-    borderRadius: 25,
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    marginTop: 20,
-    width: '90%',
-    alignSelf: 'center',
-    marginBottom:40
+    backgroundColor: '#333333',
+    borderRadius: 30,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    margin: 20,
+    marginBottom: 100,
+    width:'100%',
+    alignSelf:'center'
   },
   paginationButton: {
-    paddingHorizontal: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 8,
     paddingVertical: 5,
   },
-  paginationText: {
+  paginationArrow: {
     color: '#FFFFFF',
-    fontSize: 14,
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginHorizontal: 5,
+  },
+  paginationText: {
+    color: '#fff',
+    fontSize: 12,
     fontWeight: '600',
   },
   disabledButton: {

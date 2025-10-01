@@ -154,7 +154,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'right',
   },
-  pagination: {
+pagination: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -162,9 +162,10 @@ export const styles = StyleSheet.create({
     borderRadius: 30,
     paddingHorizontal: 20,
     paddingVertical: 12,
-    marginHorizontal: 20,
-    marginTop: 10,
-    marginBottom: 20,
+    margin: 20,
+    marginBottom: 100,
+    width:'100%',
+    alignSelf:'center'
   },
   paginationButton: {
     flexDirection: 'row',
@@ -175,12 +176,12 @@ export const styles = StyleSheet.create({
   paginationArrow: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 'bold',
     marginHorizontal: 5,
   },
   paginationText: {
-    color: '#FFFFFF',
-    fontSize: 14,
+    color: '#fff',
+    fontSize: 12,
     fontWeight: '600',
   },
   disabledButton: {
@@ -207,7 +208,7 @@ export const styles = StyleSheet.create({
   pageText: {
     color: '#FFFFFF',
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: 'bold',
   },
   activePageText: {
     color: '#FFFFFF',
@@ -215,7 +216,7 @@ export const styles = StyleSheet.create({
   ellipsis: {
     color: '#FFFFFF',
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: 'bold',
     marginHorizontal: 8,
   },
 });
