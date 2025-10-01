@@ -186,7 +186,7 @@ const HomeScreen: React.FC = () => {
           activeOpacity={0.9}
         >
           <Image source={playcircle} style={styles.pillIconLeft} />
-          <Text style={styles.actionButtonText}>Starlines</Text>
+          <Text style={styles.actionButtonText} >Starlines</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.pillButton, { backgroundColor: '#D70F2F' }]}

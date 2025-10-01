@@ -1,5 +1,13 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { View, Text, TextInput, Alert, TouchableOpacity, Image, Keyboard } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  Alert,
+  TouchableOpacity,
+  Image,
+  Keyboard,
+} from 'react-native';
 import { styles } from './LoginWithMPINScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -42,7 +50,12 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
     return arr.map((_, i) => (
       <View
         key={i}
-        style={[styles.mpinBox, error && mpin.length < 4 && { borderColor: '#D81B3A' }]}
+        style={[
+          styles.mpinBox,
+          error && mpin.length < 4 && { borderColor: '#D81B3A' },
+        ]}
+        activeOpacity={0.7}
+        onPress={() => inputRef.current?.focus()}
         accessibilityLabel={`MPIN digit ${i + 1}`}
         accessibilityHint="MPIN digit display"
       >
@@ -72,7 +85,7 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
           <View style={styles.mpinContainer}>
             {renderMPINBoxes()}
-            <TextInput
+            {/* <TextInput
               ref={inputRef}
               style={styles.hiddenInput}
               value={mpin}
@@ -86,7 +99,27 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
               caretHidden
               accessibilityLabel="MPIN input"
               accessibilityHint="Enter your 4-digit MPIN"
-             
+            />
+          </View> */}
+            <TextInput
+              ref={inputRef}
+              style={{
+                position: 'absolute',
+                opacity: 0,
+                height: 1,
+                width: 1,
+              }}
+              value={mpin}
+              onChangeText={t => {
+                setMpin(t.replace(/[^0-9]/g, '').slice(0, 4));
+                setError(false);
+              }}
+              inputMode="numeric"
+              keyboardType="number-pad"
+              maxLength={4}
+              caretHidden
+              accessibilityLabel="MPIN input"
+              accessibilityHint="Enter your 4-digit MPIN"
             />
           </View>
 
@@ -128,7 +161,9 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
         </View>
       </View>
       <View style={styles.footerContainer}>
-        <Text style={styles.footerText}>© 2025 SANA777 PVT. LLM All Rights Reserved.</Text>
+        <Text style={styles.footerText}>
+          © 2025 SANA777 PVT. LLM All Rights Reserved.
+        </Text>
       </View>
     </SafeAreaView>
   );
