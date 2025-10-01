@@ -180,13 +180,16 @@ const HomeScreen: React.FC = () => {
         <TouchableOpacity
           style={[styles.pillButton, { backgroundColor: '#D70F2F' }]}
           activeOpacity={0.9}
+          onPress={() => navigation.navigate('StarlineDashboard')}
         >
           <Image source={playcircle} style={styles.pillIconLeft} />
           <Text style={styles.actionButtonText}>Starlines</Text>
         </TouchableOpacity>
+
         <TouchableOpacity
           style={[styles.pillButton, { backgroundColor: '#D70F2F' }]}
           activeOpacity={0.9}
+          onPress={() => navigation.navigate('NandiniMorningDashboard')}
         >
           <Image source={playcircle} style={styles.pillIconLeft} />
           <Text style={styles.actionButtonText}>Quick Play</Text>
@@ -221,7 +224,7 @@ const HomeScreen: React.FC = () => {
               <Text style={styles.modalStatus}>{selectedGame?.statusText}</Text>
             </Text>
 
-            <View style={styles.modalOpenSection}>
+            <View style={[styles.modalOpenSection]}>
               <Text style={[styles.modalSectionOpenTitle, { color: '#000' }]}>
                 OPEN
               </Text>
@@ -239,7 +242,7 @@ const HomeScreen: React.FC = () => {
               </View>
             </View>
 
-            <View style={styles.modalCloseSection}>
+            <View style={[styles.modalCloseSection]}>
               <Text style={[styles.modalSectionCloseTitle, { color: '#FFFF' }]}>
                 CLOSE
               </Text>

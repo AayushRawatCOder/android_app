@@ -26,19 +26,19 @@ const TimeSlotDashboard = () => {
         id: 1, 
         title: 'Single Digit', 
         icon: require('../../../assets/icons/smallcircle.filled.circle.png'), 
-        screen: 'SingleDigitScreen' 
+        screen: 'DigitOneSingleDigitScreen' 
     },
     {
         id: 2,
         title: 'Single Digit Bulk',
         icon: require('../../../assets/icons/smallcircle.filled.circle.fill.png'),
-        screen: 'SingleDigitBulkScreen',
+        screen: 'DigitOneSingleDigitBulkScreen',
     },
     { 
         id: 3, 
         title: 'Odd Even', 
         icon: require('../../../assets/icons/Group.png'), 
-        screen: 'OddEvenScreen' 
+        screen: 'DigitOneOddEvenScreen' 
     },
 ];
 

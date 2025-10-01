@@ -123,7 +123,12 @@ import StarlineSPDPTPScreen from './src/screens/profile/StarlineDashboard/Starli
 import StarlineTwoDigitPanelScreen from './src/screens/profile/StarlineDashboard/StarlineTwoDigitPanelScreen';
 import StarlinePanelGroupScreen from './src/screens/profile/StarlineDashboard/StarlinePanelGroupScreen';
 import StarlineMirrorDigitScreen from './src/screens/profile/StarlineDashboard/StarlineMirrorDigitScreen';
-import PassbookScreen from './src/screens/passbook/PassbookScreen';
+import NandiniMorningDashboard from './src/screens/games/NANDINI_MORNING';
+import DigitOneSingleDigitScreen from './src/screens/profile/DigitOneDashboard/SingleDigitScreen';
+import DigitOneSingleDigitBulkScreen from './src/screens/profile/DigitOneDashboard/SingleDigitBulkScreen';
+import DigitOneOddEvenScreen from './src/screens/profile/DigitOneDashboard/OddEvenScreen';
+import NandiniMorningSingleDigitScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSingleDigitScreen';
+import NandiniMorningSingleDigitBulkScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSingleDigitBulkScreen';
 
 // CORRECTED: Fix the import path for BidHistoryScreen
 
@@ -347,6 +352,18 @@ const App: React.FC = () => {
               component={NewSettingScreen}
             />
             <Stack.Screen
+              name="NandiniMorningDashboard"
+              component={NandiniMorningDashboard}
+            />
+            <Stack.Screen
+              name="NandiniMorningSingleDigitScreen"
+              component={NandiniMorningSingleDigitScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningSingleDigitBulkScreen"
+              component={NandiniMorningSingleDigitBulkScreen}
+            />
+            <Stack.Screen
               name="DigitOneDashboard"
               component={DigitOneDashboard}
             />
@@ -475,18 +492,18 @@ const App: React.FC = () => {
               options={{ headerShown: false }}
             />
             <Stack.Screen
-              name="SingleDigitScreen"
-              component={SingleDigitScreen}
+              name="DigitOneSingleDigitScreen"
+              component={DigitOneSingleDigitScreen}
               options={{ headerShown: false }}
             />
             <Stack.Screen
-              name="SingleDigitBulkScreen"
-              component={SingleDigitBulkScreen} // create similar
+              name="DigitOneSingleDigitBulkScreen"
+              component={DigitOneSingleDigitBulkScreen} // create similar
               options={{ headerShown: false }}
             />
             <Stack.Screen
-              name="OddEvenScreen"
-              component={OddEvenScreen} // create similar
+              name="DigitOneOddEvenScreen"
+              component={DigitOneOddEvenScreen} // create similar
               options={{ headerShown: false }}
             />
 

@@ -1,4 +1,4 @@
-// src/screens/profile/SingleDigitScreen/SingleDigitScreen.tsx
+// src/screens/profile/DigitOneSingleDigitScreen/DigitOneSingleDigitScreen.tsx
 import React, { useState } from "react";
 import {
   View,
@@ -25,7 +25,7 @@ interface RouteParams {
   game?: any;
 }
 
-const SingleDigitScreen: React.FC<NavigationProps> = ({ navigation }) => {
+const DigitOneSingleDigitScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const route = useRoute();
   const { time, game } = route.params as RouteParams;
   
@@ -125,4 +125,4 @@ const SingleDigitScreen: React.FC<NavigationProps> = ({ navigation }) => {
   );
 };
 
-export default SingleDigitScreen;
+export default DigitOneSingleDigitScreen;

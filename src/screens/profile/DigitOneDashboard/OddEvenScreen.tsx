@@ -1,4 +1,4 @@
-// src/screens/profile/OddEvenScreen/OddEvenScreen.tsx
+// src/screens/profile/DigitOneOddEvenScreen/DigitOneOddEvenScreen.tsx
 import React, { useState } from "react";
 import {
   View,
@@ -13,7 +13,7 @@ import { NavigationProps } from "../../../types";
 import backarrow from '../../../assets/icons/backarrow.png'
 import WalletIcon from '../../../assets/icons/icon _wallet_.png';
 
-const OddEvenScreen: React.FC<NavigationProps> = ({ navigation }) => {
+const DigitOneOddEvenScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [points, setPoints] = useState("");
   const [selectedOption, setSelectedOption] = useState<"Odd" | "Even" | null>(null);
   const [activeTab, setActiveTab] = useState("Points");
@@ -122,4 +122,4 @@ const OddEvenScreen: React.FC<NavigationProps> = ({ navigation }) => {
   );
 };
 
-export default OddEvenScreen;
+export default DigitOneOddEvenScreen;

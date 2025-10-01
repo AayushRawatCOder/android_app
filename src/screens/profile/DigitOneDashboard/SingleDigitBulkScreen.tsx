@@ -1,4 +1,4 @@
-// src/screens/profile/SingleDigitBulkScreen/SingleDigitBulkScreen.tsx
+// src/screens/profile/DigitOneSingleDigitBulkScreen/DigitOneSingleDigitBulkScreen.tsx
 import React, { useMemo, useState } from 'react';
 import {
   View,
@@ -20,7 +20,7 @@ interface RouteParams {
   game?: any;
 }
 
-const SingleDigitBulkScreen: React.FC<NavigationProps> = ({ navigation }) => {
+const DigitOneSingleDigitBulkScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const route = useRoute();
   const { time, game } = route.params as RouteParams;
 
@@ -148,4 +148,4 @@ const SingleDigitBulkScreen: React.FC<NavigationProps> = ({ navigation }) => {
   );
 };
 
-export default SingleDigitBulkScreen;
+export default DigitOneSingleDigitBulkScreen;
