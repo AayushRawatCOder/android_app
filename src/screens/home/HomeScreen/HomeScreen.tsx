@@ -162,9 +162,9 @@ const HomeScreen: React.FC = () => {
       <Text style={styles.gameResult}>{item.result}</Text>
       <View style={styles.gameFooter}>
         <View style={styles.gameTimings}>
-        <Text style={[styles.gameStatus, { color: item.statusColor }]}>
-          {item.statusText}
-        </Text>
+          <Text style={[styles.gameStatus, { color: item.statusColor }]}>
+            {item.statusText}
+          </Text>
           <Text style={styles.gameTime}>Open: {item.openTime}</Text>
           <Text style={styles.gameTime}>Close: {item.closeTime}</Text>
         </View>
@@ -184,13 +184,16 @@ const HomeScreen: React.FC = () => {
         <TouchableOpacity
           style={[styles.pillButton, { backgroundColor: '#D70F2F' }]}
           activeOpacity={0.9}
+          onPress={() => navigation.navigate('StarlineDashboard')}
         >
           <Image source={playcircle} style={styles.pillIconLeft} />
-          <Text style={styles.actionButtonText} >Starlines</Text>
+          <Text style={styles.actionButtonText}>Starlines</Text>
         </TouchableOpacity>
+
         <TouchableOpacity
           style={[styles.pillButton, { backgroundColor: '#D70F2F' }]}
           activeOpacity={0.9}
+          onPress={() => navigation.navigate('NandiniMorningDashboard')}
         >
           <Image source={playcircle} style={styles.pillIconLeft} />
           <Text style={styles.actionButtonText}>Quick Play</Text>
@@ -222,9 +225,7 @@ const HomeScreen: React.FC = () => {
             </Text>
 
             <View style={[styles.modalOpenSection]}>
-              <Text
-                style={[styles.modalSectionOpenTitle, { color: '#000' }]}
-              >
+              <Text style={[styles.modalSectionOpenTitle, { color: '#000' }]}>
                 OPEN
               </Text>
               <View style={styles.modalTimeRow}>
@@ -242,20 +243,18 @@ const HomeScreen: React.FC = () => {
             </View>
 
             <View style={[styles.modalCloseSection]}>
-              <Text
-                style={[styles.modalSectionCloseTitle, { color: '#FFFF' }]}
-              >
+              <Text style={[styles.modalSectionCloseTitle, { color: '#FFFF' }]}>
                 CLOSE
               </Text>
               <View style={styles.modalTimeRow}>
                 <Text style={styles.modalTimeLabel}>Close Result Time</Text>
-                <Text style={[styles.modalTimeValue,{color:'#FF6B4F'}]}>
+                <Text style={[styles.modalTimeValue, { color: '#FF6B4F' }]}>
                   {selectedGame?.closeTime}
                 </Text>
               </View>
               <View style={styles.modalTimeRow}>
                 <Text style={styles.modalTimeLabel}>Close BID Last Time</Text>
-                <Text style={[styles.modalTimeValue,{color:'#FF6B4F'}]}>
+                <Text style={[styles.modalTimeValue, { color: '#FF6B4F' }]}>
                   {selectedGame?.closeTime}
                 </Text>
               </View>
