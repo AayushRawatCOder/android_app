@@ -1,18 +1,17 @@
-// NandiniMorningSingleDigitBulkScreen.tsx
 import React, { useState } from 'react';
-import { 
-  View, 
-  Text, 
-  TouchableOpacity, 
-  TextInput, 
-  ScrollView, 
-  Alert, 
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  TextInput,
+  ScrollView,
+  Alert,
   Modal,
-  TouchableWithoutFeedback
+  TouchableWithoutFeedback,
 } from 'react-native';
-import { styles } from './NandiniMorningSingleDigitBulkScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { styles } from './NandiniMorningSingleDigitBulkScreen.styles';
 
 const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 
@@ -20,15 +19,14 @@ const NandiniMorningSingleDigitBulkScreen = () => {
   const [gameType, setGameType] = useState('OPEN');
   const [points, setPoints] = useState('');
   const [selectedDigits, setSelectedDigits] = useState<{ [key: number]: string }>({});
+  const [userBalance] = useState('100');
   const [isGameTypeModalVisible, setGameTypeModalVisible] = useState(false);
-  const [userBalance, setUserBalance] = useState('100');
 
   const handleDigitPress = (digit: number) => {
     if (!points) {
       Alert.alert('Error', 'Please enter points first');
       return;
     }
-
     setSelectedDigits(prev => ({
       ...prev,
       [digit]: points,
@@ -40,8 +38,7 @@ const NandiniMorningSingleDigitBulkScreen = () => {
       Alert.alert('Error', 'Please select at least one digit');
       return;
     }
-    console.log('Submitted:', { gameType, selectedDigits });
-    Alert.alert('Success', `Game Type: ${gameType}\nSelections: ${JSON.stringify(selectedDigits)}`);
+    Alert.alert('Success', `Game: ${gameType}\n${JSON.stringify(selectedDigits)}`);
   };
 
   const handleGameTypeSelect = (type: string) => {
@@ -49,174 +46,131 @@ const NandiniMorningSingleDigitBulkScreen = () => {
     setGameTypeModalVisible(false);
   };
 
-  const clearSelection = () => {
-    setSelectedDigits({});
-  };
-
-  // Calculate totals for footer
   const totalBids = Object.keys(selectedDigits).length;
-  const totalPoints = Object.values(selectedDigits).reduce((sum, point) => {
-    return sum + (parseInt(point) || 0);
-  }, 0);
-
-  const GameTypeModal = () => (
-    <Modal
-      visible={isGameTypeModalVisible}
-      transparent
-      animationType="fade"
-      onRequestClose={() => setGameTypeModalVisible(false)}
-    >
-      <TouchableWithoutFeedback onPress={() => setGameTypeModalVisible(false)}>
-        <View style={styles.modalOverlay}>
-          <TouchableWithoutFeedback>
-            <View style={styles.modalContent}>
-              {/* Modal Header */}
-              <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle}>Select Game Type</Text>
-                <TouchableOpacity 
-                  style={styles.closeButton}
-                  onPress={() => setGameTypeModalVisible(false)}
-                >
-                  <Icon name="close" size={24} color="#666" />
-                </TouchableOpacity>
-              </View>
-
-              {/* Game Type Options */}
-              <View style={styles.gameTypeOptions}>
-                <TouchableOpacity
-                  style={[
-                    styles.gameTypeOption,
-                    styles.openOption,
-                    gameType === 'OPEN' && styles.selectedOption
-                  ]}
-                  onPress={() => handleGameTypeSelect('OPEN')}
-                >
-                  <View style={styles.optionContent}>
-                    <Icon name="lock-open" size={24} color="#fff" />
-                    <Text style={styles.optionText}>OPEN</Text>
-                  </View>
-                  <View style={styles.badge}>
-                    <Icon name="check-circle" size={16} color="#fff" />
-                  </View>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={[
-                    styles.gameTypeOption,
-                    styles.closeOption,
-                    gameType === 'CLOSE' && styles.selectedOption
-                  ]}
-                  onPress={() => handleGameTypeSelect('CLOSE')}
-                >
-                  <View style={styles.optionContent}>
-                    <Icon name="lock" size={24} color="#fff" />
-                    <Text style={styles.optionText}>CLOSE</Text>
-                  </View>
-                  <View style={styles.badge}>
-                    <Icon name="check-circle" size={16} color="#fff" />
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-          </TouchableWithoutFeedback>
-        </View>
-      </TouchableWithoutFeedback>
-    </Modal>
+  const totalPoints = Object.values(selectedDigits).reduce(
+    (sum, p) => sum + (parseInt(p) || 0),
+    0
   );
 
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <View style={styles.headerLeft}>
-          <TouchableOpacity style={styles.backButton}>
-            <Icon name="arrow-back" size={24} color="#fff" />
-          </TouchableOpacity>
-          <Text style={styles.headerTitle}>Nandini Morning - Single DI</Text>
-        </View>
-        <View style={styles.moneyBadge}>
+        <TouchableOpacity>
+          <Icon name="arrow-back" size={22} color="#fff" />
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>NANDINI MORNING - SINGLE DIGIT BULK</Text>
+        <View style={styles.wallet}>
           <Icon name="account-balance-wallet" size={16} color="#fff" />
-          <Text style={styles.moneyText}>₹{userBalance}</Text>
+          <Text style={styles.walletText}>₹ {userBalance}</Text>
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        {/* Game Type & Points Section */}
-        <View style={styles.inputSection}>
-          <Text style={styles.sectionLabel}>Game Type</Text>
-          <TouchableOpacity 
-            style={styles.gameTypeSelector}
+      {/* Body */}
+      <ScrollView contentContainerStyle={styles.content}>
+        {/* Game Type & Points */}
+        <View style={styles.inputRow}>
+          <TouchableOpacity
+            style={styles.dropdown}
             onPress={() => setGameTypeModalVisible(true)}
           >
-            <Text style={styles.gameTypeText}>{gameType}</Text>
-            <Icon name="arrow-drop-down" size={24} color="#666" />
+            <Text style={styles.dropdownText}>{gameType}</Text>
+            <Icon name="arrow-drop-down" size={22} color="#333" />
           </TouchableOpacity>
-
-          <Text style={styles.sectionLabel}>Points</Text>
           <TextInput
             style={styles.input}
             value={points}
             onChangeText={setPoints}
             keyboardType="number-pad"
-            placeholder="Enter points"
-            placeholderTextColor="#999"
+            placeholder="Enter Points"
+            placeholderTextColor="#aaa"
           />
         </View>
 
-        {/* Digits Grid */}
-        <View style={styles.digitsContainer}>
+        {/* Digits */}
+        <View style={styles.grid}>
           {digits.map(digit => (
             <TouchableOpacity
               key={digit}
               style={[
-                styles.digitButton,
-                selectedDigits[digit] && styles.selectedDigitButton
+                styles.digitBtn,
+                selectedDigits[digit] && styles.digitBtnActive,
               ]}
               onPress={() => handleDigitPress(digit)}
             >
-              <Text style={[
-                styles.digitText,
-                selectedDigits[digit] && styles.selectedDigitText
-              ]}>
+              <Text
+                style={[
+                  styles.digitText,
+                  selectedDigits[digit] && styles.digitTextActive,
+                ]}
+              >
                 {digit}
               </Text>
               {selectedDigits[digit] && (
-                <Text style={styles.pointsText}>- {selectedDigits[digit]}</Text>
+                <Text style={styles.pointsText}>{selectedDigits[digit]}</Text>
               )}
             </TouchableOpacity>
           ))}
         </View>
 
-        {/* Submit Button */}
-        <TouchableOpacity 
+        {/* Footer Row */}
+        <View style={styles.footerRow}>
+          <Text style={styles.footerText}>{totalBids} Bids</Text>
+          <Text style={styles.footerText}>{totalPoints} Points</Text>
+        </View>
+
+        {/* Submit */}
+        <TouchableOpacity
           style={[
-            styles.submitButton,
-            Object.keys(selectedDigits).length === 0 && styles.submitButtonDisabled
-          ]} 
+            styles.submitBtn,
+            totalBids === 0 && styles.submitBtnDisabled,
+          ]}
           onPress={handleSubmit}
-          disabled={Object.keys(selectedDigits).length === 0}
+          disabled={totalBids === 0}
         >
-          <Text style={styles.submitButtonText}>
-            SUBMIT
-          </Text>
+          <Text style={styles.submitText}>SUBMIT</Text>
         </TouchableOpacity>
       </ScrollView>
 
-      {/* Footer */}
-      <View style={styles.footer}>
-        <View style={styles.footerItem}>
-          <Text style={styles.footerLabel}>Bids</Text>
-          <Text style={styles.footerValue}>{totalBids}</Text>
-        </View>
-        <View style={styles.footerSeparator} />
-        <View style={styles.footerItem}>
-          <Text style={styles.footerLabel}>Points</Text>
-          <Text style={styles.footerValue}>{totalPoints}</Text>
-        </View>
-      </View>
+      {/* Modal for Game Type */}
+      <Modal
+        visible={isGameTypeModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setGameTypeModalVisible(false)}
+      >
+        <TouchableWithoutFeedback onPress={() => setGameTypeModalVisible(false)}>
+          <View style={styles.modalOverlay}>
+            <TouchableWithoutFeedback>
+              <View style={styles.modalContent}>
+                <Text style={styles.modalTitle}>Select Game Type</Text>
 
-      {/* Game Type Modal */}
-      <GameTypeModal />
+                <TouchableOpacity
+                  style={[
+                    styles.modalOption,
+                    gameType === 'OPEN' && styles.modalOptionSelected,
+                  ]}
+                  onPress={() => handleGameTypeSelect('OPEN')}
+                >
+                  <Icon name="lock-open" size={20} color="#fff" />
+                  <Text style={styles.modalOptionText}>OPEN</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={[
+                    styles.modalOption,
+                    gameType === 'CLOSE' && styles.modalOptionSelected,
+                  ]}
+                  onPress={() => handleGameTypeSelect('CLOSE')}
+                >
+                  <Icon name="lock" size={20} color="#fff" />
+                  <Text style={styles.modalOptionText}>CLOSE</Text>
+                </TouchableOpacity>
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
     </SafeAreaView>
   );
 };

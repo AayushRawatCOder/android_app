@@ -1,308 +1,177 @@
-// NandiniMorningSingleDigitBulkScreen.styles.ts
-import { StyleSheet, Dimensions, StatusBar } from 'react-native';
-
-const { width } = Dimensions.get('window');
-const THEME_COLOR = '#D2042D';
-const HEADER_COLOR = '#D2042D'; // Pink color
-const SECONDARY_COLOR = '#D2042D'; // Deep pink
+import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8f8f8',
+    backgroundColor: '#fff',
   },
-  scrollContent: {
-    flexGrow: 1,
-    padding: 16,
-    paddingBottom: 80, // Space for footer
-  },
-  
-  // Header Styles
+
+  // HEADER
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: HEADER_COLOR,
-    paddingHorizontal: 16,
+    backgroundColor: '#D70F2F',
     paddingVertical: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 8,
-  },
-  headerLeft: {
+    paddingHorizontal: 14,
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  backButton: {
-    padding: 4,
-    marginRight: 12,
+    justifyContent: 'space-between',
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 14,
     color: '#fff',
+    fontWeight: '600',
   },
-  moneyBadge: {
+  wallet: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
+    backgroundColor: '#B20C26',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
   },
-  moneyText: {
+  walletText: {
     color: '#fff',
-    fontSize: 14,
-    fontWeight: '600',
-    marginLeft: 6,
+    fontSize: 12,
+    marginLeft: 4,
   },
 
-  // Input Section
-  inputSection: {
-    backgroundColor: '#fff',
+  // CONTENT
+  content: {
     padding: 16,
-    borderRadius: 12,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    borderLeftWidth: 4,
-    borderLeftColor: THEME_COLOR,
   },
-  sectionLabel: {
-    fontSize: 16,
-    fontWeight: '600',
-    marginBottom: 8,
-    color: '#333',
-  },
-  gameTypeSelector: {
+  inputRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    marginBottom: 16,
+  },
+  dropdown: {
+    flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
     borderColor: '#ddd',
     borderRadius: 8,
-    padding: 12,
-    marginBottom: 16,
-    backgroundColor: '#f9f9f9',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    flex: 1,
+    marginRight: 10,
   },
-  gameTypeText: {
-    fontSize: 16,
+  dropdownText: {
+    fontSize: 14,
     color: '#333',
-    fontWeight: '500',
+    flex: 1,
   },
   input: {
+    flex: 1,
     borderWidth: 1,
     borderColor: '#ddd',
     borderRadius: 8,
-    padding: 12,
-    fontSize: 16,
-    backgroundColor: '#f9f9f9',
-    color: '#333',
+    paddingHorizontal: 12,
+    fontSize: 14,
+    color: '#000',
   },
 
-  // Selection Summary
-  selectionSummary: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#FFE4E8',
-    padding: 12,
-    borderRadius: 8,
-    marginBottom: 16,
-    borderLeftWidth: 4,
-    borderLeftColor: THEME_COLOR,
-  },
-  summaryText: {
-    fontSize: 14,
-    color: THEME_COLOR,
-    flex: 1,
-    fontWeight: '500',
-  },
-  clearText: {
-    fontSize: 14,
-    color: THEME_COLOR,
-    fontWeight: 'bold',
-    marginLeft: 8,
-  },
-
-  // Digits Grid
-  digitsContainer: {
+  // DIGIT GRID
+  grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    marginBottom: 24,
   },
-  digitButton: {
-    width: (width - 48) / 3,
-    height: 70,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderWidth: 2,
-    borderColor: '#e0e0e0',
-    borderRadius: 12,
+  digitBtn: {
+    width: '30%',
+    backgroundColor: '#D70F2F',
     marginBottom: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 2,
+    paddingVertical: 18,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  selectedDigitButton: {
-    backgroundColor: THEME_COLOR,
-    borderColor: THEME_COLOR,
-    transform: [{ scale: 1.05 }],
+  digitBtnActive: {
+    backgroundColor: '#A50C20',
   },
   digitText: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: '600',
   },
-  selectedDigitText: {
+  digitTextActive: {
     color: '#fff',
   },
   pointsText: {
-    fontSize: 12,
     color: '#fff',
-    marginTop: 2,
+    fontSize: 12,
+    position: 'absolute',
+    top: 4,
+    right: 6,
     fontWeight: '600',
   },
 
-  // Submit Button
-  submitButton: {
-    backgroundColor: THEME_COLOR,
-    padding: 16,
-    borderRadius: 12,
+  // FOOTER
+  footerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 16,
+    paddingHorizontal: 4,
+  },
+  footerText: {
+    fontSize: 14,
+    color: '#333',
+    fontWeight: '500',
+  },
+
+  // SUBMIT BUTTON
+  submitBtn: {
+    marginTop: 20,
+    backgroundColor: '#D70F2F',
+    paddingVertical: 14,
+    borderRadius: 30,
     alignItems: 'center',
-    shadowColor: THEME_COLOR,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 6,
-    marginBottom: 20,
   },
-  submitButtonDisabled: {
-    backgroundColor: '#ccc',
-    shadowOpacity: 0,
-    elevation: 0,
+  submitBtnDisabled: {
+    opacity: 0.5,
   },
-  submitButtonText: {
+  submitText: {
     color: '#fff',
     fontSize: 16,
-    fontWeight: 'bold',
-    letterSpacing: 1,
+    fontWeight: '700',
   },
-
-  // Footer
-  footer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    flexDirection: 'row',
-    backgroundColor: HEADER_COLOR,
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 8,
-  },
-  footerItem: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  footerLabel: {
-    fontSize: 12,
-    color: 'rgba(255, 255, 255, 0.8)',
-    marginBottom: 4,
-  },
-  footerValue: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#fff',
-  },
-  footerSeparator: {
-    width: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.3)',
-    marginHorizontal: 20,
-  },
-
-  // Modal Styles
+    // MODAL
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(0,0,0,0.4)',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
   },
   modalContent: {
-    backgroundColor: '#fff',
-    borderRadius: 16,
-    width: '100%',
-    maxWidth: 320,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    width: '80%',
+    backgroundColor: '#D70F2F',
+    borderRadius: 10,
     padding: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
   },
   modalTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  closeButton: {
-    padding: 4,
-  },
-  gameTypeOptions: {
-    padding: 20,
-  },
-  gameTypeOption: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 12,
-  },
-  openOption: {
-    backgroundColor: THEME_COLOR,
-  },
-  closeOption: {
-    backgroundColor: SECONDARY_COLOR,
-  },
-  selectedOption: {
-    borderWidth: 3,
-    borderColor: '#FFD700', // Gold border for selected
-  },
-  optionContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  optionText: {
-    color: '#fff',
     fontSize: 16,
-    fontWeight: 'bold',
-    marginLeft: 12,
+    fontWeight: '600',
+    color: '#fff',
+    marginBottom: 16,
+    textAlign: 'center',
   },
-  badge: {
-    padding: 4,
+  modalOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 10,
+    borderRadius: 8,
+    marginBottom: 10,
+    backgroundColor: '#B20C26',
   },
+  modalOptionSelected: {
+    backgroundColor: '#9A0A1E',
+  },
+  modalOptionText: {
+    color: '#fff',
+    fontSize: 14,
+    marginLeft: 10,
+    fontWeight: '500',
+  },
+
 });
