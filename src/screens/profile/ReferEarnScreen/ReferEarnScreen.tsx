@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Share, Clipboard, Alert, Image } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Share, Clipboard, Image, Modal } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { styles } from './ReferEarnScreen.styles';
 import { NavigationProps } from '../../../types';
@@ -13,6 +13,7 @@ import backarrow from '../../../assets/icons/backarrow.png';
 
 const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isCopyModalVisible, setIsCopyModalVisible] = useState(false);
   const referralCode = 'SATTA2024';
 
   const handleBack = () => {
@@ -21,7 +22,7 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
 
   const handleCopyCode = () => {
     Clipboard.setString(referralCode);
-    Alert.alert('Copied!', 'Referral code copied to clipboard');
+    setIsCopyModalVisible(true);
   };
 
   const handleShare = async (platform: string) => {
@@ -32,7 +33,7 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
         title: 'Join SANA777 and Earn Money!',
       });
     } catch (error) {
-      Alert.alert('Error', 'Unable to share at the moment');
+      setIsCopyModalVisible(true);
     }
   };
 
@@ -73,8 +74,8 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <View style={styles.headerContent}>
-          <TouchableOpacity style={styles.iconContainer} onPress={handleMenuToggle}>
-            <Image source={appsIcon} style={styles.illusImage} />
+          <TouchableOpacity style={styles.backButton} onPress={handleMenuToggle}>
+            <Image source={appsIcon} style={styles.backIcon} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>REFER & EARN</Text>
         </View>
@@ -86,7 +87,7 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </View>
           <Text style={styles.heroTitle}>Invite Friends & Win Big!</Text>
           <Text style={styles.heroSubtitle}>
-            Share your referral code and earn rewards for every friend who joins & deposit
+            Share your referral code and earn rewards for every friend who joins & deposits
           </Text>
         </View>
         <LinearGradient
@@ -97,7 +98,7 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
           <Text style={styles.codeLabel}>Your Referral Code</Text>
           <View style={styles.codeContainer}>
             <Text style={styles.codeText}>{referralCode}</Text>
-            <TouchableOpacity style={styles.copyButton} onPress={handleCopyCode}>
+            <TouchableOpacity style={styles.copyButton} onPress={handleCopyCode} activeOpacity={0.7}>
               <Text style={styles.copyIcon}>📄</Text>
               <Text style={styles.copyText}>Copy</Text>
             </TouchableOpacity>
@@ -125,6 +126,7 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
                 key={option.platform}
                 style={[styles.shareButton, { backgroundColor: option.color }]}
                 onPress={() => handleShare(option.platform)}
+                activeOpacity={0.7}
               >
                 <Image source={option.icon} style={styles.shareIconImage} />
                 <Text style={styles.shareName}>{option.name}</Text>
@@ -133,6 +135,32 @@ const ReferEarnScreen: React.FC<NavigationProps> = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
+      <Modal
+        visible={isCopyModalVisible}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setIsCopyModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Referral Code</Text>
+            </View>
+            <View style={styles.modalBody}>
+              <Text style={styles.modalDescription}>
+                {isCopyModalVisible ? 'Referral code copied to clipboard!' : 'Unable to share at the moment'}
+              </Text>
+            </View>
+            <TouchableOpacity
+              style={styles.okButton}
+              onPress={() => setIsCopyModalVisible(false)}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.okButtonText}>OK</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
       {isSidebarOpen && (
         <SidebarMenuScreen
           navigation={navigation}

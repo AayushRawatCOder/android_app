@@ -19,6 +19,7 @@ import SupportIcon from '../assets/icons/bubble.left.and.text.bubble.right.fill 
 
 // Import the new AppHeader
 import AppHeader from '../components/common/AppHeader';
+import PassbookScreen from '../screens/passbook/PassbookScreen';
 
 
 const Tab = createBottomTabNavigator();
@@ -102,7 +103,7 @@ const MainTabNavigator = () => {
       >
         {props => (
           <ScreenWithHeader>
-            <WalletScreen {...props} />
+            <PassbookScreen {...props} />
           </ScreenWithHeader>
         )}
       </Tab.Screen>

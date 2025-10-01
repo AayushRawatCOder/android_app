@@ -110,13 +110,13 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
     setSelectedOffer(offer);
   };
 
-  const handlenotificationclick =()=>{
-    navigation.navigate('NotificationsScreen')
-  }
+  const handlenotificationclick = () => {
+    navigation.navigate('NotificationsScreen');
+  };
 
   const handleOk = () => {
     if (selectedOffer) {
-      setOffersState(prev => prev.map(o => o.id === selectedOffer.id ? {...o, claimed: true} : o));
+      setOffersState(prev => prev.map(o => o.id === selectedOffer.id ? { ...o, claimed: true } : o));
       setClaimedOffersState(prev => [...prev, {
         id: selectedOffer.id,
         type: selectedOffer.type,
@@ -175,28 +175,28 @@ const OffersScreen: React.FC<NavigationProps> = ({ navigation }) => {
               <Text style={styles.amountText}>{offer.maxAmount}</Text>
             </View>
             <View style={styles.offerActions}>
-          <TouchableOpacity
-            style={[styles.claimButton, { 
-              backgroundColor: offer.color === '#16A34A' ? '#FFFFFF' : 
-                               offer.color === '#EE5A24' ? '#FFFFFF' : 
-                               '#FFFFFF'
-            }]}
-            onPress={() => handleClaimOffer(offer)}
-            disabled={offer.claimed}
-          >
-            <Text style={[styles.claimButtonText, { 
-              color: offer.color === '#16A34A' ? '#16A34A' : 
-                     offer.color === '#EE5A24' ? '#EE5A24' : 
-                     '#0ABDE3'
-            }]}>
-              {offer.type === 'Refer & Earn' ? 'Refer Now' : 'Claim Now'}
-            </Text>
-          </TouchableOpacity>
-        </View>
+              <TouchableOpacity
+                style={[styles.claimButton, { 
+                  backgroundColor: offer.claimed ? 'rgba(255, 255, 255, 0.3)' : 
+                                   offer.color === '#16A34A' ? '#FFFFFF' : 
+                                   offer.color === '#EE5A24' ? '#FFFFFF' : 
+                                   '#FFFFFF'
+                }]}
+                onPress={() => handleClaimOffer(offer)}
+                disabled={offer.claimed}
+              >
+                <Text style={[styles.claimButtonText, { 
+                  color: offer.claimed ? '#FFFFFF' : 
+                         offer.color === '#16A34A' ? '#16A34A' : 
+                         offer.color === '#EE5A24' ? '#EE5A24' : 
+                         '#0ABDE3'
+                }]}>
+                  {offer.claimed ? 'Claimed' : offer.type === 'Refer & Earn' ? 'Refer Now' : 'Claim Now'}
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
-          
         </View>
-
       </LinearGradient>
     </View>
   );

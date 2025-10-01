@@ -5,6 +5,8 @@ import { styles } from './BankDetailsHistoryScreen.styles';
 import { NavigationProps } from '../../../types';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import backarrow from '../../../assets/icons/backarrow.png';
+import leftIcon from '../../../assets/icons/Arrow left.png';
+import rightIcon from '../../../assets/icons/Arrow right.png';
 
 interface BankHistoryItem {
   id: string;
@@ -19,7 +21,6 @@ interface BankHistoryItem {
 
 const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 67;
   const insets = useSafeAreaInsets();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const copyTimer = useRef<NodeJS.Timeout | null>(null);
@@ -51,16 +52,52 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
     navigation.goBack();
   };
 
-  const handlePreviousPage = () => {
-    if (currentPage > 1) setCurrentPage(currentPage - 1);
+ const handlePreviousPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
   };
 
   const handleNextPage = () => {
-    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+    if (currentPage < 67) {
+      setCurrentPage(currentPage + 1);
+    }
   };
 
-  const handlePageNumber = (page: number) => {
+  const handlePageClick = (page: number) => {
     setCurrentPage(page);
+  };
+
+  const getPageNumbers = () => {
+    const totalPages = 67;
+    const maxPagesToShow = 5;
+    const pages = [];
+
+    if (totalPages <= maxPagesToShow) {
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+      return pages;
+    }
+
+    const startPage = Math.max(2, currentPage - 2);
+    const endPage = Math.min(totalPages - 1, currentPage + 2);
+
+    pages.push(1);
+    if (startPage > 2) {
+      pages.push(0);
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push(i);
+    }
+
+    if (endPage < totalPages - 1) {
+      pages.push(0);
+    }
+    pages.push(totalPages);
+
+    return pages;
   };
 
   const onCopy = (id: string, label: string, value: string) => {
@@ -179,59 +216,39 @@ const BankDetailsHistoryScreen: React.FC<NavigationProps> = ({ navigation }) => 
             </View>
           </View>
         ))}
-      <View style={styles.pagination}>
+       <View style={styles.pagination}>
         <TouchableOpacity
           style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
           onPress={handlePreviousPage}
           disabled={currentPage === 1}
         >
-          <Image source={backarrow} style={styles.paginationArrow}/>
-          <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>
-            Previous
-          </Text>
+          <Image source={leftIcon} style={[styles.arrowIcon, currentPage === 1 && styles.disabledArrow]} />
+          <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>Previous</Text>
         </TouchableOpacity>
-
         <View style={styles.pageNumbers}>
-          <TouchableOpacity
-            style={[styles.pageButton, currentPage === 1 && styles.activePageButton]}
-            onPress={() => handlePageNumber(1)}
-          >
-            <Text style={[styles.pageText, currentPage === 1 && styles.activePageText]}>1</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.pageButton, currentPage === 2 && styles.activePageButton]}
-            onPress={() => handlePageNumber(2)}
-          >
-            <Text style={[styles.pageText, currentPage === 2 && styles.activePageText]}>2</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.pageButton, currentPage === 3 && styles.activePageButton]}
-            onPress={() => handlePageNumber(3)}
-          >
-            <Text style={[styles.pageText, currentPage === 3 && styles.activePageText]}>3</Text>
-          </TouchableOpacity>
-
-          <Text style={styles.ellipsis}>...</Text>
-
-          <TouchableOpacity
-            style={styles.pageButton}
-            onPress={() => handlePageNumber(totalPages)}
-          >
-            <Text style={styles.pageText}>{totalPages}</Text>
-          </TouchableOpacity>
+          {getPageNumbers().map((page, index) =>
+            page === 0 ? (
+              <Text key={`ellipsis-${index}`} style={styles.pageNumberText}>...</Text>
+            ) : (
+              <TouchableOpacity
+                key={page}
+                style={[styles.pageNumber, currentPage === page && styles.activePageNumber]}
+                onPress={() => handlePageClick(page)}
+              >
+                <Text style={[styles.pageNumberText, currentPage === page && styles.activePageNumberText]}>
+                  {page}
+                </Text>
+              </TouchableOpacity>
+            )
+          )}
         </View>
-
         <TouchableOpacity
-          style={[styles.paginationButton, currentPage === totalPages && styles.disabledButton]}
+          style={[styles.paginationButton, currentPage === 67 && styles.disabledButton]}
           onPress={handleNextPage}
-          disabled={currentPage === totalPages}
+          disabled={currentPage === 67}
         >
-          <Text style={[styles.paginationText, currentPage === totalPages && styles.disabledText]}>
-            Next
-          </Text>
-          {/* <Text style={styles.paginationArrow}>→</Text> */}
+          <Text style={[styles.paginationText, currentPage === 67 && styles.disabledText]}>Next</Text>
+          <Image source={rightIcon} style={[styles.arrowIcon, currentPage === 67 && styles.disabledArrow]} />
         </TouchableOpacity>
       </View>
       </ScrollView>

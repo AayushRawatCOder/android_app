@@ -236,12 +236,10 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
       </Modal>
 
       <View style={styles.header}>
-        {/* <View style={styles.headerLeft}> */}
-          <TouchableOpacity style={styles.backButton} onPress={handleMenuToggle}>
-            <Image source={appsIcon} style={styles.backIcon} />
-          </TouchableOpacity>
-            <Text style={styles.backText}>HELP & SUPPORT</Text>
-        {/* </View> */}
+        <TouchableOpacity style={styles.backButton} onPress={handleMenuToggle}>
+          <Image source={appsIcon} style={styles.backIcon} />
+        </TouchableOpacity>
+        <Text style={styles.backText}>HELP & SUPPORT</Text>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
@@ -262,6 +260,7 @@ const HelpSupportScreen: React.FC<NavigationProps> = ({ navigation }) => {
           {renderSupportOption(supportOptions[1])}
           {renderSupportOption(supportOptions[2])}
         </View>
+        <View style={styles.bottomPadding} />
       </ScrollView>
 
       {isSidebarOpen && (

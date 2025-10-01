@@ -1,4 +1,3 @@
-// src/screens/support/HelpSupportScreen/HelpSupportScreen.styles.ts
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -128,9 +127,10 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   optionImage: {
-  width: 24,
-  height: 24,
-  // tintColor: '#fff', // remove if you want original icon colors
-},
-
+    width: 24,
+    height: 24,
+  },
+  bottomPadding: {
+    height: 80,
+  },
 });

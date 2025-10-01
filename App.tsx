@@ -123,6 +123,7 @@ import StarlineSPDPTPScreen from './src/screens/profile/StarlineDashboard/Starli
 import StarlineTwoDigitPanelScreen from './src/screens/profile/StarlineDashboard/StarlineTwoDigitPanelScreen';
 import StarlinePanelGroupScreen from './src/screens/profile/StarlineDashboard/StarlinePanelGroupScreen';
 import StarlineMirrorDigitScreen from './src/screens/profile/StarlineDashboard/StarlineMirrorDigitScreen';
+import PassbookScreen from './src/screens/passbook/PassbookScreen';
 
 // CORRECTED: Fix the import path for BidHistoryScreen
 
@@ -525,6 +526,10 @@ const App: React.FC = () => {
               name="DigitOneResultHistory"
               component={DigitOneResultHistory}
             />
+
+            {/* passbookScreens */}
+
+            <Stack.Screen name="PassbookScreen" component={PassbookScreen}/>
           </Stack.Navigator>
         </NavigationContainer>
       </SafeAreaProvider>

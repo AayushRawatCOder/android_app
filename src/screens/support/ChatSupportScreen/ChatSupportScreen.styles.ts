@@ -6,49 +6,49 @@ export const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-  backgroundColor: '#D70F2F',
-  paddingVertical: 16,
-  paddingHorizontal: 16,
-  flexDirection: 'row',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  height: 80,
-},
-backButton: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  flex: 1,
-},
-backIcon: {
-  width: 24,
-  height: 24,
-  tintColor: '#FFFFFF',
-  marginRight: 10,
-},
-chatSupportText: {
-  color: '#FFFFFF',
-  fontSize: 16,
-  fontWeight: 'bold',
-},
-supportInfo: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  marginTop: 2, 
-},
-onlineIndicator: {
-  width: 8,
-  height: 8,
-  borderRadius: 4,
-  backgroundColor: '#39ff14',
-  marginRight: 5,
-},
-supportName: {
-  color: '#FFFFFF',
-  fontSize: 14,
-},
-callButton: {
-  padding: 8,
-},
+    backgroundColor: '#D70F2F',
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    height: 80,
+  },
+  backButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  backIcon: {
+    width: 24,
+    height: 24,
+    tintColor: '#FFFFFF',
+    marginRight: 10,
+  },
+  chatSupportText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  supportInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 2,
+  },
+  onlineIndicator: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#39ff14',
+    marginRight: 5,
+  },
+  supportName: {
+    color: '#FFFFFF',
+    fontSize: 14,
+  },
+  callButton: {
+    padding: 8,
+  },
   dateHeader: {
     alignItems: 'center',
     paddingVertical: 12,
@@ -63,6 +63,9 @@ callButton: {
     flex: 1,
     paddingHorizontal: 16,
     backgroundColor: '#F5F5F5',
+  },
+  messagesContent: {
+    paddingBottom: 100,
   },
   messageWrapper: {
     marginBottom: 16,
@@ -233,7 +236,8 @@ callButton: {
     tintColor: '#FFFFFF',
   },
   sendIcon: {
-    fontSize: 20,
-    color: '#FFFFFF',
+    width: 20,
+    height: 20,
+    tintColor: '#FFFFFF',
   },
 });

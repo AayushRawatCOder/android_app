@@ -6,6 +6,9 @@ import {
   Alert,
   TouchableOpacity,
   Image,
+  Platform,
+  KeyboardAvoidingView,
+  TouchableWithoutFeedback,
   Keyboard,
 } from 'react-native';
 import { styles } from './LoginWithMPINScreen.styles';
@@ -16,23 +19,36 @@ import WelcomeIcon from '../../../assets/icons/Welcome-1--Streamline-Brooklyn (2
 import fingerprintIcon from '../../../assets/icons/fi-rs-fingerprint (1).png';
 
 const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
-  const [mpin, setMpin] = useState('');
+  const [mpin, setMpin] = useState(['', '', '', '']);
+  const inputRefs = useRef<(TextInput | null)[]>([]);
   const [error, setError] = useState(false);
-  const inputRef = useRef<TextInput>(null);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    const timer = setTimeout(() => {
+      inputRefs.current[0]?.focus();
+    }, 100);
+    return () => clearTimeout(timer);
   }, []);
 
-  const handleLogin = useCallback(() => {
-    if (!mpin) {
-      setError(true);
-      Alert.alert('Error', 'Please enter your MPIN');
-      return;
+  const handleInputChange = useCallback((text: string, index: number) => {
+    if (!/^[0-9]*$/.test(text)) return;
+    const newMpin = [...mpin];
+    newMpin[index] = text.slice(0, 1);
+    setMpin(newMpin);
+    setError(false);
+    if (text && index < 3) {
+      inputRefs.current[index + 1]?.focus();
     }
-    if (mpin.length !== 4) {
+    if (!text && index > 0) {
+      inputRefs.current[index - 1]?.focus();
+    }
+  }, [mpin]);
+
+  const handleLogin = useCallback(() => {
+    const fullMpin = mpin.join('');
+    if (!fullMpin || fullMpin.length < 4) {
       setError(true);
-      Alert.alert('Error', 'MPIN must be exactly 4 digits');
+      Alert.alert('Error', 'Please enter a complete 4-digit MPIN');
       return;
     }
     setError(false);
@@ -45,121 +61,102 @@ const LoginWithMPINScreen: React.FC<NavigationProps> = ({ navigation }) => {
     navigation.navigate('ChangeMPIN');
   }, [navigation]);
 
-  const renderMPINBoxes = useCallback(() => {
-    const arr = new Array(4).fill(0);
-    return arr.map((_, i) => (
-      <View
-        key={i}
-        style={[
-          styles.mpinBox,
-          error && mpin.length < 4 && { borderColor: '#D81B3A' },
-        ]}
-        activeOpacity={0.7}
-        onPress={() => inputRef.current?.focus()}
-        accessibilityLabel={`MPIN digit ${i + 1}`}
-        accessibilityHint="MPIN digit display"
-      >
-        <Text style={styles.mpinBoxText}>{mpin.length > i ? '•' : ''}</Text>
-      </View>
-    ));
-  }, [mpin, error]);
+  const handleBoxPress = useCallback((index: number) => {
+    inputRefs.current[index]?.focus();
+  }, []);
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <View style={styles.header}>
-          <View style={styles.iconContainer}>
-            <Image source={personicon} style={styles.icon} />
-          </View>
-          <Text style={styles.title}>LOGIN</Text>
-        </View>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.container}
+      >
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View style={styles.content}>
+            <View style={styles.header}>
+              <View style={styles.iconContainer}>
+                <Image source={personicon} style={styles.icon} />
+              </View>
+              <Text style={styles.title}>LOGIN</Text>
+            </View>
 
-        <View style={styles.welcomeBanner}>
-          <View style={styles.bannerContent}>
-            <Image source={WelcomeIcon} style={styles.bannericon} />
-          </View>
-        </View>
+            <View style={styles.welcomeBanner}>
+              <View style={styles.bannerContent}>
+                <Image source={WelcomeIcon} style={styles.bannericon} />
+              </View>
+            </View>
 
-        <View style={styles.formContainer}>
-          <Text style={styles.mpinLabel}>ENTER YOUR MPIN</Text>
+            <View style={styles.formContainer}>
+              <Text style={styles.mpinLabel}>ENTER YOUR MPIN</Text>
 
-          <View style={styles.mpinContainer}>
-            {renderMPINBoxes()}
-            {/* <TextInput
-              ref={inputRef}
-              style={styles.hiddenInput}
-              value={mpin}
-              onChangeText={(t) => {
-                setMpin(t.replace(/[^0-9]/g, '').slice(0, 4));
-                setError(false);
-              }}
-              inputMode="numeric"
-              keyboardType="number-pad"
-              maxLength={4}
-              caretHidden
-              accessibilityLabel="MPIN input"
-              accessibilityHint="Enter your 4-digit MPIN"
-            />
-          </View> */}
-            <TextInput
-              ref={inputRef}
-              style={{
-                position: 'absolute',
-                opacity: 0,
-                height: 1,
-                width: 1,
-              }}
-              value={mpin}
-              onChangeText={t => {
-                setMpin(t.replace(/[^0-9]/g, '').slice(0, 4));
-                setError(false);
-              }}
-              inputMode="numeric"
-              keyboardType="number-pad"
-              maxLength={4}
-              caretHidden
-              accessibilityLabel="MPIN input"
-              accessibilityHint="Enter your 4-digit MPIN"
-            />
-          </View>
+              <View style={styles.mpinContainer}>
+                {mpin.map((digit, index) => (
+                  <TouchableOpacity
+                    key={index}
+                    style={[
+                      styles.mpinBox,
+                      error && !digit && { borderColor: '#D81B3A' },
+                    ]}
+                    activeOpacity={0.7}
+                    onPress={() => handleBoxPress(index)}
+                    accessibilityLabel={`MPIN digit ${index + 1}`}
+                    accessibilityHint="Tap to enter MPIN digit"
+                  >
+                    <TextInput
+                      ref={(ref) => (inputRefs.current[index] = ref)}
+                      style={styles.mpinBoxText}
+                      value={digit}
+                      onChangeText={(text) => handleInputChange(text, index)}
+                      keyboardType="number-pad"
+                      maxLength={1}
+                      textAlign="center"
+                      blurOnSubmit={false}
+                      accessibilityLabel={`MPIN digit ${index + 1} input`}
+                      accessibilityHint="Enter a single digit for MPIN"
+                    />
+                  </TouchableOpacity>
+                ))}
+              </View>
 
-          <View style={styles.buttonContainer}>
-            <View style={styles.primaryButtonWrap}>
+              <View style={styles.buttonContainer}>
+                <View style={styles.primaryButtonWrap}>
+                  <TouchableOpacity
+                    style={styles.primaryButton}
+                    activeOpacity={0.7}
+                    onPress={handleLogin}
+                    accessibilityLabel="Login button"
+                    accessibilityHint="Tap to login with your MPIN"
+                  >
+                    <Text style={styles.primaryButtonText}>LOGIN</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              <View style={styles.forgotContainer}>
+                <TouchableOpacity
+                  onPress={handleForgotMPIN}
+                  accessibilityLabel="Forgot MPIN"
+                  accessibilityHint="Tap to reset your MPIN"
+                >
+                  <Text style={styles.forgotText}>Forgot MPIN?</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            <View style={styles.fingerprintContainer}>
               <TouchableOpacity
-                style={styles.primaryButton}
+                style={styles.fingerprintButton}
                 activeOpacity={0.7}
-                onPress={handleLogin}
-                accessibilityLabel="Login button"
-                accessibilityHint="Tap to login with your MPIN"
+                onPress={() => inputRefs.current[0]?.focus()}
+                accessibilityLabel="Fingerprint login"
+                accessibilityHint="Tap to use fingerprint authentication"
               >
-                <Text style={styles.primaryButtonText}>LOGIN</Text>
+                <Image source={fingerprintIcon} style={styles.icon} />
               </TouchableOpacity>
             </View>
           </View>
-
-          <View style={styles.forgotContainer}>
-            <TouchableOpacity
-              onPress={handleForgotMPIN}
-              accessibilityLabel="Forgot MPIN"
-              accessibilityHint="Tap to reset your MPIN"
-            >
-              <Text style={styles.forgotText}>Forgot MPIN?</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        <View style={styles.fingerprintContainer}>
-          <TouchableOpacity
-            style={styles.fingerprintButton}
-            activeOpacity={0.7}
-            onPress={() => inputRef.current?.focus()}
-            accessibilityLabel="Fingerprint login"
-            accessibilityHint="Tap to use fingerprint authentication"
-          >
-            <Image source={fingerprintIcon} style={styles.icon} />
-          </TouchableOpacity>
-        </View>
-      </View>
+        </TouchableWithoutFeedback>
+      </KeyboardAvoidingView>
       <View style={styles.footerContainer}>
         <Text style={styles.footerText}>
           © 2025 SANA777 PVT. LLM All Rights Reserved.
