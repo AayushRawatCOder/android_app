@@ -131,6 +131,24 @@ import NandiniMorningSingleDigitScreen from './src/screens/games/NANDINI_MORNING
 import NandiniMorningSingleDigitBulkScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSingleDigitBulkScreen';
 import PassbookScreen from './src/screens/passbook/PassbookScreen';
 
+import NandiniMorningScreenJodiScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningScreenJodiScreen';
+import NandiniMorningJodiBulkScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningJodiBulkScreen';
+import NandiniMorningSinglePanaScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSinglePanaScreen';
+import NandiniMorningSinglePanelBulkScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSinglePanelBulkScreen';
+import NandiniMorningDoublePannaScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningDoublePannaScreen';
+import NandiniMorningDoublePannaBulkScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningDoublePannaBulkScreen';
+import NandiniMorningTriplePannaScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningTriplePannaScreen';
+import NandiniMorningTriplePannaBulkScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningTriplePannaBulkScreen';
+import NandiniMorningDPMotorScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningDPMotorScreen';
+import NandiniMorningSPMotorScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSPMotorScreen';
+import NandiniMorningGroupJodiScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningGroupJodiScreen';
+import NandiniMorningOddEvenScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningOddEvenScreen';
+import NandiniMorningChoicePanaScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningChoicePanaScreen';
+import NandiniMorningSPDPTPTPScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSPDPTPTPScreen';
+import NandiniMorningOTCDigitScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningOTCDigitScreen';
+import NandiniMorningDigitBasedJodiScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningDigitBasedJodiScreen';
+
+
 // CORRECTED: Fix the import path for BidHistoryScreen
 
 const Stack = createStackNavigator();
@@ -363,6 +381,70 @@ const App: React.FC = () => {
             <Stack.Screen
               name="NandiniMorningSingleDigitBulkScreen"
               component={NandiniMorningSingleDigitBulkScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningScreenJodiScreen"
+              component={NandiniMorningScreenJodiScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningJodiBulkScreen"
+              component={NandiniMorningJodiBulkScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningSinglePanaScreen"
+              component={NandiniMorningSinglePanaScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningSinglePanelBulkScreen"
+              component={NandiniMorningSinglePanelBulkScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningDoublePannaScreen"
+              component={NandiniMorningDoublePannaScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningDoublePannaBulkScreen"
+              component={NandiniMorningDoublePannaBulkScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningTriplePannaScreen"
+              component={NandiniMorningTriplePannaScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningTriplePannaBulkScreen"
+              component={NandiniMorningTriplePannaBulkScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningSPMotorScreen"
+              component={NandiniMorningSPMotorScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningDPMotorScreen"
+              component={NandiniMorningDPMotorScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningGroupJodiScreen"
+              component={NandiniMorningGroupJodiScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningOddEvenScreen"
+              component={NandiniMorningOddEvenScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningChoicePanaScreen"
+              component={NandiniMorningChoicePanaScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningSPDPTPTPScreen"
+              component={NandiniMorningSPDPTPTPScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningOTCDigitScreen"
+              component={NandiniMorningOTCDigitScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningDigitBasedJodiScreen"
+              component={NandiniMorningDigitBasedJodiScreen}
             />
             <Stack.Screen
               name="DigitOneDashboard"
