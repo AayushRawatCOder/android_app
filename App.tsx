@@ -147,6 +147,9 @@ import NandiniMorningChoicePanaScreen from './src/screens/games/NANDINI_MORNING/
 import NandiniMorningSPDPTPTPScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSPDPTPTPScreen';
 import NandiniMorningOTCDigitScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningOTCDigitScreen';
 import NandiniMorningDigitBasedJodiScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningDigitBasedJodiScreen';
+import NandiniMorningTwoDigitPanelScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningTwoDigitPanelScreen';
+import NandiniMorningPanelGroupScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningPanelGroupScreen';
+import NandiniMorningMirrorDigitScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningMirrorDigitScreen';
 
 
 // CORRECTED: Fix the import path for BidHistoryScreen
@@ -445,6 +448,18 @@ const App: React.FC = () => {
             <Stack.Screen
               name="NandiniMorningDigitBasedJodiScreen"
               component={NandiniMorningDigitBasedJodiScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningTwoDigitPanelScreen"
+              component={NandiniMorningTwoDigitPanelScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningPanelGroupScreen"
+              component={NandiniMorningPanelGroupScreen}
+            />
+            <Stack.Screen
+              name="NandiniMorningMirrorDigitScreen"
+              component={NandiniMorningMirrorDigitScreen}
             />
             <Stack.Screen
               name="DigitOneDashboard"

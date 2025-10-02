@@ -52,13 +52,13 @@ const options = [
     { id: 32, title: 'OTC Digit', screen: 'NandiniMorningOTCDigitScreen', icon: SingleDigitIcon },
     { id: 6, title: 'Digit Based Jodi', screen: 'NandiniMorningDigitBasedJodiScreen', icon: DoublePanaBulkIcon },
     // 10th Row
-    { id: 33, title: 'Two Digit Panel', screen: 'TwoDigitPanelScreen', icon: TwoDigitPanelIcon },
-    { id: 24, title: 'Panel Group', screen: 'PannaGroupScreen', icon: PanelGroupIcon },
+    { id: 33, title: 'Two Digit Panel', screen: 'NandiniMorningTwoDigitPanelScreen', icon: TwoDigitPanelIcon },
+    { id: 24, title: 'Panel Group', screen: 'NandiniMorningPanelGroupScreen', icon: PanelGroupIcon },
     // 11th Row
     { id: 13, title: 'Half Red Jodi', screen: 'HalfRedJodiScreen', icon: SinglePanaIcon },
     { id: 15, title: 'Full Red Jodi', screen: 'FullRedJodiScreen', icon: DoublePanaIcon },
     // 12th Row
-    { id: 34, title: 'Mirror Digit', screen: 'MirrorDigitScreen', icon: MirrorDigitIcon },
+    { id: 34, title: 'Mirror Digit', screen: 'NandiniMorningMirrorDigitScreen', icon: MirrorDigitIcon },
     { id: 35, title: 'Half Sangam A', screen: 'HalfSangamAScreen', icon: SinglePanaBulkIcon },
     // 13th Row
     { id: 36, title: 'Half Sangam B', screen: 'HalfSangamBScreen', icon: SinglePanaBulkIcon },
