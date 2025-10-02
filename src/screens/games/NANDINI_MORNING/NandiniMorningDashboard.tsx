@@ -47,23 +47,24 @@ const options = [
     { id: 25, title: 'Single Pana', screen: 'NandiniMorningSinglePanaScreen' }, // New (Corresponds to Single Panna/SP)
     { id: 26, title: 'Single Panel Bulk', screen: 'NandiniMorningSinglePanelBulkScreen' }, // New (Corresponds to Single Panna Bulk/SP Bulk)
     // 4th Row
-    { id: 27, title: 'Double Panna', screen: 'DoublePannaScreen' }, // New (Corresponds to DP)
-    { id: 28, title: 'Double Panna Bulk', screen: 'DoublePannaBulkScreen' }, // New (Corresponds to DP Bulk)
+    { id: 27, title: 'Double Panna', screen: 'NandiniMorningDoublePannaScreen' }, // New (Corresponds to DP)
+    { id: 28, title: 'Double Panna Bulk', screen: 'NandiniMorningDoublePannaBulkScreen' }, // New (Corresponds to DP Bulk)
     // 5th Row
-    { id: 29, title: 'Triple Panna', screen: 'TriplePannaScreen' }, // New (Corresponds to TP)
-    { id: 14, title: 'Triple Panna Bulk', screen: 'TriplePannaBulkScreen' },
+    { id: 29, title: 'Triple Panna', screen: 'NandiniMorningTriplePannaScreen' }, // New (Corresponds to TP)
+    { id: 14, title: 'Triple Bulk', screen: 'NandiniMorningTriplePannaBulkScreen' },
     // 6th Row
-    { id: 10, title: 'DP Motor', screen: 'DPMotorScreen' },
-    { id: 8, title: 'SP Motor', screen: 'SPMotorScreen' }, // Assuming the image's right-side DP Motor is actually SP Motor for logical flow
+    
+    { id: 8, title: 'SP Motor', screen: 'NandiniMorningSPMotorScreen' }, // Assuming the image's right-side DP Motor is actually SP Motor for logical flow
+    { id: 10, title: 'DP Motor', screen: 'NandiniMorningDPMotorScreen' },
     // 7th Row
     { id: 5, title: 'Group Jodi', screen: 'NandiniMorningGroupJodiScreen' },
-    { id: 17, title: 'Odd Even', screen: 'OddEvenScreen' },
+    { id: 17, title: 'Odd Even', screen: 'NandiniMorningOddEvenScreen' },
     // 8th Row
-    { id: 30, title: 'Choice Panna SP/DP', screen: 'ChoicePannaSPDPScreen' }, // New
-    { id: 31, title: 'SP/DP/TP', screen: 'SPDPTPTPScreen' }, // New (This might be the 'SP/DP/TP' option, though the image shows 'SP/DP/TP')
+    { id: 30, title: 'Choice Panna SP/DP', screen: 'NandiniMorningChoicePanaScreen' }, // New
+    { id: 31, title: 'SP/DP/TP', screen: 'NandiniMorningSPDPTPTPScreen' }, // New (This might be the 'SP/DP/TP' option, though the image shows 'SP/DP/TP')
     // 9th Row
-    { id: 32, title: 'OTC Digit', screen: 'OTCDigitScreen' }, // New
-    { id: 6, title: 'Digit Based Jodi', screen: 'DigitBasedJodiScreen' },
+    { id: 32, title: 'OTC Digit', screen: 'NandiniMorningOTCDigitScreen' }, // New
+    { id: 6, title: 'Digit Based Jodi', screen: 'NandiniMorningDigitBasedJodiScreen' },
     // 10th Row
     { id: 33, title: 'Two Digit Panel', screen: 'TwoDigitPanelScreen' }, // New
     { id: 24, title: 'Panel Group', screen: 'PannaGroupScreen' }, // Keeping existing screen name for 'Panna Group'

@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#D81B60',
+    backgroundColor: '#DC143C',
     paddingHorizontal: 12,
     paddingVertical: 12,
     elevation: 4,
@@ -119,7 +119,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 2,
-    borderColor: '#D81B60',
+    borderColor: '#DC143C',
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -127,12 +127,12 @@ export const styles = StyleSheet.create({
     shadowRadius: 2,
   },
   digitButtonSelected: {
-    backgroundColor: '#D81B60',
+    backgroundColor: '#DC143C',
   },
   digitText: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#D81B60',
+    color: '#DC143C',
   },
   digitTextSelected: {
     color: '#FFFFFF',
@@ -218,7 +218,7 @@ export const styles = StyleSheet.create({
   statValue: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#D81B60',
+    color: '#DC143C',
     marginBottom: 2,
   },
   statLabel: {
@@ -227,12 +227,12 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
   submitButton: {
-    backgroundColor: '#D81B60',
+    backgroundColor: '#DC143C',
     paddingHorizontal: 36,
     paddingVertical: 12,
     borderRadius: 24,
     elevation: 3,
-    shadowColor: '#D81B60',
+    shadowColor: '#DC143C',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.3,
     shadowRadius: 4,
@@ -243,4 +243,119 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
     letterSpacing: 0.5,
   },
+      wallet: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#B20C26',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  walletText: {
+    color: '#fff',
+    fontSize: 12,
+    marginLeft: 4,
+  },
+    summaryModalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'flex-end',
+  },
+  summaryModalContent: {
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    maxHeight: '90%',
+    paddingBottom: 20,
+  },  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 20,
+    width: width - 64,
+    maxWidth: 400,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  modalClose: {
+    fontSize: 24,
+    color: '#666',
+  },
+  // Add these to your existing styles
+// modalOverlay: {
+//   flex: 1,
+//   backgroundColor: 'rgba(0, 0, 0, 0.5)',
+//   justifyContent: 'center',
+//   alignItems: 'center',
+// },
+// modalContent: {
+//   backgroundColor: 'white',
+//   borderRadius: 12,
+//   padding: 20,
+//   width: '80%',
+//   maxWidth: 300,
+// },
+// modalHeader: {
+//   flexDirection: 'row',
+//   justifyContent: 'space-between',
+//   alignItems: 'center',
+//   marginBottom: 20,
+//   paddingBottom: 10,
+//   borderBottomWidth: 1,
+//   borderBottomColor: '#eee',
+// },
+// modalTitle: {
+//   fontSize: 18,
+//   fontWeight: 'bold',
+//   color: '#333',
+// },
+// modalClose: {
+//   fontSize: 20,
+//   color: '#666',
+//   padding: 5,
+// },
+gameTypeOption: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  padding: 15,
+  borderRadius: 8,
+  marginBottom: 10,
+  borderWidth: 1,
+  borderColor: '#eee',
+},
+gameTypeIcon: {
+  marginRight: 12,
+},
+gameTypeIconText: {
+  fontSize: 20,
+},
+gameTypeOptionText: {
+  flex: 1,
+  fontSize: 14,
+  fontWeight: '500',
+  color: '#333',
+},
+// gameTypeBadge: {
+//   paddingHorizontal: 8,
+//   paddingVertical: 4,
+//   borderRadius: 12,
+// },
+// gameTypeBadgeText: {
+//   fontSize: 12,
+//   color: '#fff',
+// },
 });

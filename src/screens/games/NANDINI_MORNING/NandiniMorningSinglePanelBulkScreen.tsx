@@ -1,4 +1,4 @@
-// SingleDigitScreen.tsx
+// NandiniMorningSinglePanelBulkScreen.tsx
 import React, { useState } from 'react';
 import {
   View,
@@ -7,10 +7,12 @@ import {
   TextInput,
   ScrollView,
   Image,
+  Modal,
 } from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { styles } from './SingleDigitScreen.styles';
+import { styles } from './NandiniMorningSinglePanelBulkScreen.styles';
 
 interface Bid {
   digit: string;
@@ -18,9 +20,10 @@ interface Bid {
   gameType: string;
 }
 
-const SingleDigitScreen = () => {
-  const route = useRoute<any>();
+const NandiniMorningSinglePanelBulkScreen = () => {
+  // const route = useRoute<any>();
   const navigation = useNavigation<any>();
+  const [userBalance] = useState('100');
 
   const [gameType, setGameType] = useState('OPEN');
   const [points, setPoints] = useState('10');
@@ -36,12 +39,18 @@ const SingleDigitScreen = () => {
     { digit: '359', points: '10', gameType: 'Open' },
     { digit: '368', points: '10', gameType: 'Open' },
   ]);
+  const [showGameTypeModal, setShowGameTypeModal] = useState(false);
+
+  const gameTypes = [
+    { label: 'NANDINI MORNING OPEN', value: 'OPEN', color: '#4CAF50' },
+    { label: 'NANDINI MORNING CLOSE', value: 'CLOSE', color: '#FFC107' },
+  ];
 
   const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
 
   const toggleDigit = (digit: string) => {
     if (selectedDigits.includes(digit)) {
-      setSelectedDigits(selectedDigits.filter((d) => d !== digit));
+      setSelectedDigits(selectedDigits.filter(d => d !== digit));
     } else {
       setSelectedDigits([...selectedDigits, digit]);
     }
@@ -53,7 +62,10 @@ const SingleDigitScreen = () => {
 
   const calculateTotals = () => {
     const totalBids = bids.length;
-    const totalPoints = bids.reduce((sum, bid) => sum + parseInt(bid.points || '0'), 0);
+    const totalPoints = bids.reduce(
+      (sum, bid) => sum + parseInt(bid.points || '0'),
+      0,
+    );
     return { totalBids, totalPoints };
   };
 
@@ -75,22 +87,28 @@ const SingleDigitScreen = () => {
           >
             <Text style={styles.backIcon}>←</Text>
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>NANDINI MORNING - SINGLE PATTI</Text>
-          <View style={styles.timeContainer}>
-            <Text style={styles.timeIcon}>🕐</Text>
-            <Text style={styles.timeText}>100</Text>
+          <Text style={styles.headerTitle}>NANDINI MORNING - SINGLE PANA BULK</Text>
+          <View style={styles.wallet}>
+            <Icon name="account-balance-wallet" size={16} color="#fff" />
+            <Text style={styles.walletText}>₹ {userBalance}</Text>
           </View>
         </View>
 
-        <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          style={styles.scrollView}
+          showsVerticalScrollIndicator={false}
+        >
           {/* Game Type and Points Selection */}
           <View style={styles.selectionContainer}>
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Game Type</Text>
-              <View style={styles.pickerContainer}>
+              <TouchableOpacity 
+                style={styles.pickerContainer}
+                onPress={() => setShowGameTypeModal(true)}
+              >
                 <Text style={styles.pickerText}>{gameType}</Text>
                 <Text style={styles.dropdownIcon}>▼</Text>
-              </View>
+              </TouchableOpacity>
             </View>
 
             <View style={styles.inputGroup}>
@@ -106,7 +124,7 @@ const SingleDigitScreen = () => {
 
           {/* Digit Selection Grid */}
           <View style={styles.digitGrid}>
-            {digits.map((digit) => (
+            {digits.map(digit => (
               <TouchableOpacity
                 key={digit}
                 style={[
@@ -132,14 +150,18 @@ const SingleDigitScreen = () => {
             <View style={styles.tableHeader}>
               <Text style={[styles.tableHeaderText, { flex: 1 }]}>Digit</Text>
               <Text style={[styles.tableHeaderText, { flex: 1 }]}>Points</Text>
-              <Text style={[styles.tableHeaderText, { flex: 1.2 }]}>Game Type</Text>
+              <Text style={[styles.tableHeaderText, { flex: 1.2 }]}>
+                Game Type
+              </Text>
               <View style={{ width: 40 }} />
             </View>
 
             {bids.map((bid, index) => (
               <View key={index} style={styles.tableRow}>
                 <Text style={[styles.tableCell, { flex: 1 }]}>{bid.digit}</Text>
-                <Text style={[styles.tableCell, { flex: 1 }]}>{bid.points}</Text>
+                <Text style={[styles.tableCell, { flex: 1 }]}>
+                  {bid.points}
+                </Text>
                 <View style={[styles.tableCellContainer, { flex: 1.2 }]}>
                   <View style={styles.gameTypeBadge}>
                     <Text style={styles.gameTypeBadgeText}>{bid.gameType}</Text>
@@ -174,9 +196,46 @@ const SingleDigitScreen = () => {
             <Text style={styles.submitButtonText}>SUBMIT</Text>
           </TouchableOpacity>
         </View>
+
+        {/* Game Type Modal */}
+        <Modal
+          visible={showGameTypeModal}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setShowGameTypeModal(false)}
+        >
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalContent}>
+              <View style={styles.modalHeader}>
+                <Text style={styles.modalTitle}>Select Game Type</Text>
+                <TouchableOpacity onPress={() => setShowGameTypeModal(false)}>
+                  <Text style={styles.modalClose}>✕</Text>
+                </TouchableOpacity>
+              </View>
+              {gameTypes.map((type) => (
+                <TouchableOpacity
+                  key={type.value}
+                  style={[styles.gameTypeOption, { backgroundColor: type.color + '20' }]}
+                  onPress={() => {
+                    setGameType(type.value);
+                    setShowGameTypeModal(false);
+                  }}
+                >
+                  <View style={styles.gameTypeIcon}>
+                    <Text style={styles.gameTypeIconText}>🎲</Text>
+                  </View>
+                  <Text style={styles.gameTypeOptionText}>{type.label}</Text>
+                  <View style={[styles.gameTypeBadge, { backgroundColor: type.color }]}>
+                    <Text style={styles.gameTypeBadgeText}>{type.value === 'OPEN' ? '🔓' : '🔒'}</Text>
+                  </View>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+        </Modal>
       </View>
     </SafeAreaView>
   );
 };
 
-export default SingleDigitScreen;
+export default NandiniMorningSinglePanelBulkScreen;

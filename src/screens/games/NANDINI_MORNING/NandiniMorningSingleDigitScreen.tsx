@@ -84,7 +84,7 @@ const NandiniMorningSingleDigitScreen = () => {
             onPress={() => setShowGameTypeModal(true)}
           >
             <Text style={styles.gameTypeText}>{gameType}</Text>
-            <Text style={styles.settingsIcon}>^</Text>
+            <Text style={styles.settingsIcon}>▼</Text>
           </TouchableOpacity>
         </View>
 
