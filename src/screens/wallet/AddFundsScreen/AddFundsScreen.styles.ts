@@ -47,13 +47,10 @@ historyButtonText: {
   height:30
 },
   userInfo: {
-    marginTop:20,
-    marginLeft:10,
-    width:380,
-    borderRadius:10,
+    margin: 20,
+    borderRadius: 10,
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 16,
-    paddingVertical: 16,
+    padding: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -89,10 +86,6 @@ userAvatar: {
     marginRight: 19,
     width: '50%',
     height: '50%',
-  },
-  userAvatarText: {
-    fontSize: 20,
-    color: '#FFFFFF',
   },
   userTextContainer: {
     justifyContent: 'center',
@@ -146,10 +139,9 @@ userAvatar: {
     color: '#000',
   },
   content: {
-     marginTop:20,
-    marginLeft:10,
-    width:380,
+    marginTop:20,
     borderRadius:10,
+    margin:20,
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 16,
     paddingVertical: 16,

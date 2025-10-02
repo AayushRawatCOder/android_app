@@ -6,11 +6,15 @@ import {
   TouchableOpacity,
   TextInput,
   ScrollView,
+  Image,
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { styles } from './StarlineTriplePanaBulkScreen.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { NavigationProps } from '../../../types';
+import { NavigationProps } from '../../../types';import {commonstyles } from './common.style'
+import backarrow from "../../../assets/icons/backarrow.png";
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
+
 
 interface RouteParams {
   time: string;
@@ -48,12 +52,18 @@ const StarlineTriplePanaBulkScreen: React.FC<NavigationProps> = ({ navigation })
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>{time} - TRIPLE PANA BULK</Text>
-        <Text style={styles.balance}>₹ 100</Text>
+                  <View style={commonstyles.header}>
+        <View style={commonstyles.headerLeft}>
+          <TouchableOpacity onPress={() => navigation.goBack()} style={commonstyles.headerIcon}>
+            <Image source={backarrow} style={commonstyles.illusImage} />
+          </TouchableOpacity>
+          <Text style={commonstyles.headerTitle}>TRIPLE PANA BULK</Text>
+        </View>
+        <View style={commonstyles.balanceContainer}>
+          <Image source={WalletIcon} style={commonstyles.illusImage2} />
+          <Text style={commonstyles.balanceIcon}>₹</Text>
+          <Text style={commonstyles.balanceText}>100.0</Text>
+        </View>
       </View>
 
       {/* Main Content */}

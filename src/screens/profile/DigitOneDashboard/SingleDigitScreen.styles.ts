@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     color: '#FFFFFF',
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: '600',
   },
 balanceContainer: {
@@ -43,7 +43,7 @@ balanceContainer: {
     borderWidth: 1,
     borderColor: '#FFFFFF',
     marginLeft:40,
-    width:80
+    width:90
   },
   balanceIcon: {
     fontSize: 12,
@@ -54,7 +54,7 @@ balanceContainer: {
     fontWeight: 'bold',
     color: '#FFFFFF',
   },
-     illusImage2: {
+    illusImage2: {
     width: 14,
     height: 14,
     resizeMode: 'contain',

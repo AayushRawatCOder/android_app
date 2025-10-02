@@ -111,9 +111,9 @@ export const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontSize: 18,
+    fontSize: 12,
     color: TEXT,
-    letterSpacing: 8,
+    letterSpacing: 0.5,
     paddingVertical: Platform.select({ ios: 12, android: 10 }),
   },
   eyeIcon: { padding: 10 },

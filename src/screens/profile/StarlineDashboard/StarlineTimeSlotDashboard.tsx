@@ -1,71 +1,69 @@
-// StarlineTimeSlotDashboard.tsx
 import React from 'react';
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Image } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
-import { styles } from './StarlineTimeSlotDashboard.styles.ts';
+import { styles } from './StarlineTimeSlotDashboard.styles';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-// Placeholder for an Icon Component (If using react-native-vector-icons, this would be different)
-const CardIcon = ({ title }: { title: string }) => {
-  // NOTE: In a real app, you would use a proper Icon Library (e.g., react-native-vector-icons)
-  // to display the visual icons shown in the image based on the title.
-  // We'll use a simple colored circle and a symbol placeholder for demonstration.
-  let iconSymbol = '●'; // Default for digits
-  if (title.includes('Pana')) iconSymbol = '♠'; // Pana/Card icon placeholder
-  if (title.includes('Motor')) iconSymbol = '⚙'; // Motor/Camera placeholder
-  if (title.includes('Odd Even')) iconSymbol = '⚽'; // Odd Even placeholder
-
-  return (
-    <View style={styles.cardIconContainer}>
-      <Text style={styles.cardIconText}>{iconSymbol}</Text>
-    </View>
-  );
-};
-
+import { commonstyles } from './common.style';
+import backarrow from '../../../assets/icons/backarrow.png';
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
+import SingleDigitIcon from '../../../assets/StarlineDashboardIcons/SINGLEDIGIT.png';
+import SingleDigitBulkIcon from '../../../assets/StarlineDashboardIcons/SINGLEDIGITBULK.png';
+import SinglePanaIcon from '../../../assets/StarlineDashboardIcons/SINGLEPANA.png';
+import SinglePanaBulkIcon from '../../../assets/StarlineDashboardIcons/SINGLEPANABULK.png';
+import DoublePanaIcon from '../../../assets/StarlineDashboardIcons/DOUBLEPANA.png';
+import DoublePanaBulkIcon from '../../../assets/StarlineDashboardIcons/DOUBLEPANABULK.png';
+import TriplePanaIcon from '../../../assets/StarlineDashboardIcons/TRIPLEPANA.png';
+import SPMotorIcon from '../../../assets/StarlineDashboardIcons/SPMOTOR.png';
+import DPMotorIcon from '../../../assets/StarlineDashboardIcons/DPMOTOR.png';
+import OddEvenIcon from '../../../assets/StarlineDashboardIcons/ODDEVEN.png';
+import SPDPTPIcon from '../../../assets/StarlineDashboardIcons/SPDPTP.png';
+import TwoDigitPanelIcon from '../../../assets/StarlineDashboardIcons/TWODIGITPANAL.png';
+import PanelGroupIcon from '../../../assets/StarlineDashboardIcons/PANALGROUP.png';
+import MirrorDigitIcon from '../../../assets/StarlineDashboardIcons/MIRRORDIGIT.png';
+import ChoicePanaSPDPIcon from '../../../assets/StarlineDashboardIcons/CHOISEPANASPDP.png';
 
 const StarlineTimeSlotDashboard = () => {
   const route = useRoute<any>();
   const navigation = useNavigation<any>();
-  // Ensure the time is formatted to match the image, e.g., "11:00 AM"
-  const { time } = route.params; 
+  const { time } = route.params;
 
-  // Updated options to exactly match the image, including an icon placeholder
-  const options = [
-    { id: 1, title: 'Single Digit', screen: 'StarlineSingleDigitScreen', icon: 'DigitIcon' },
-    { id: 2, title: 'Single Digit Bulk', screen: 'StarlineSingleDigitBulkScreen', icon: 'DigitBulkIcon' },
-    { id: 3, title: 'Single Pana', screen: 'StarlineSinglePanaScreen', icon: 'PanaIcon' },
-    { id: 4, title: 'Single Pana Bulk', screen: 'StarlineSinglePanaBulkScreen', icon: 'PanaBulkIcon' },
-    { id: 5, title: 'Double Pana', screen: 'StarlineDoublePanaScreen', icon: 'DoublePanaIcon' },
-    { id: 6, title: 'Double Pana Bulk', screen: 'StarlineDoublePanaBulkScreen', icon: 'DoublePanaBulkIcon' },
-    { id: 7, title: 'Triple Pana', screen: 'StarlineTriplePanaScreen', icon: 'TriplePanaIcon' },
-    { id: 8, title: 'Triple Pana Bulk', screen: 'StarlineTriplePanaBulkScreen', icon: 'TriplePanaBulkIcon' },
-    { id: 9, title: 'SP Motor', screen: 'StarlineSPMotorScreen', icon: 'SPMotorIcon' },
-    { id: 10, title: 'DP Motor', screen: 'StarlineDPMotorScreen', icon: 'DPMotorIcon' },
-    { id: 11, title: 'Odd Even', screen: 'StarlineOddEvenScreen', icon: 'OddEvenIcon' },
-    { id: 12, title: 'SP DP TP', screen: 'StarlineSPDPTPScreen', icon: 'SPDPTPIcon' },
-    { id: 13, title: 'Two Digit Panel', screen: 'StarlineTwoDigitPanelScreen', icon: 'TwoDigitPanelIcon' },
-    { id: 14, title: 'Panel Group', screen: 'StarlinePanelGroupScreen', icon: 'PanelGroupIcon' },
-    { id: 15, title: 'Mirror Digit', screen: 'StarlineMirrorDigitScreen', icon: 'MirrorDigitIcon' },
-  ];
-
-  // The Header title should match the format in the image, e.g., "11:00 AM DASHBOARD"
   const formattedTimeTitle = `${time.toUpperCase()} DASHBOARD`;
+
+  const options = [
+    { id: 1, title: 'Single Digit', screen: 'StarlineSingleDigitScreen', icon: SingleDigitIcon },
+    { id: 2, title: 'Single Digit Bulk', screen: 'StarlineSingleDigitBulkScreen', icon: SingleDigitBulkIcon },
+    { id: 3, title: 'Single Pana', screen: 'StarlineSinglePanaScreen', icon: SinglePanaIcon },
+    { id: 4, title: 'Single Pana Bulk', screen: 'StarlineSinglePanaBulkScreen', icon: SinglePanaBulkIcon },
+    { id: 5, title: 'Double Pana', screen: 'StarlineDoublePanaScreen', icon: DoublePanaIcon },
+    { id: 6, title: 'Double Pana Bulk', screen: 'StarlineDoublePanaBulkScreen', icon: DoublePanaBulkIcon },
+    { id: 7, title: 'Triple Pana', screen: 'StarlineTriplePanaScreen', icon: TriplePanaIcon },
+    { id: 8, title: 'SP Motor', screen: 'StarlineSPMotorScreen', icon: SPMotorIcon },
+    { id: 9, title: 'DP Motor', screen: 'StarlineDPMotorScreen', icon: DPMotorIcon },
+    { id: 10, title: 'Odd Even', screen: 'StarlineOddEvenScreen', icon: OddEvenIcon },
+    { id: 11, title: 'SP DP TP', screen: 'StarlineSPDPTPScreen', icon: SPDPTPIcon },
+    { id: 12, title: 'Two Digit Panel', screen: 'StarlineTwoDigitPanelScreen', icon: TwoDigitPanelIcon },
+    { id: 13, title: 'Panel Group', screen: 'StarlinePanelGroupScreen', icon: PanelGroupIcon },
+    { id: 14, title: 'Mirror Digit', screen: 'StarlineMirrorDigitScreen', icon: MirrorDigitIcon },
+    { id: 15, title: 'Choice Pana SP DP', screen: 'StarlineChoicePanaSPDP', icon: ChoicePanaSPDPIcon },
+  ];
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header (Red background) */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <Text style={styles.backText}>←</Text>
-        </TouchableOpacity>
-        {/* Updated Title to match image format */}
-        <Text style={styles.headerTitle}>{formattedTimeTitle}</Text>
-        {/* Placeholder removed, as the image header only has back button and title */}
+      <View style={commonstyles.header}>
+        <View style={commonstyles.headerLeft}>
+          <TouchableOpacity onPress={() => navigation.goBack()} style={commonstyles.headerIcon}>
+            <Image source={backarrow} style={commonstyles.illusImage} />
+          </TouchableOpacity>
+          <Text style={commonstyles.headerTitle}>TIME SLOT DASHBOARD</Text>
+        </View>
+        <View style={commonstyles.balanceContainer}>
+          <Image source={WalletIcon} style={commonstyles.illusImage2} />
+          <Text style={commonstyles.balanceIcon}>₹</Text>
+          <Text style={commonstyles.balanceText}>100.0</Text>
+        </View>
       </View>
 
-      {/* Options Grid */}
-      <ScrollView 
-        // scrollContainer style removed, applied padding directly to contentContainerStyle
+      <ScrollView
         contentContainerStyle={styles.gridContainer}
         showsVerticalScrollIndicator={false}
       >
@@ -73,15 +71,15 @@ const StarlineTimeSlotDashboard = () => {
           {options.map((opt) => (
             <TouchableOpacity
               key={opt.id}
-              // All cards are white with a slight shadow in the image
-              style={styles.card} 
+              style={styles.card}
               onPress={() => navigation.navigate(opt.screen, { time })}
             >
-              <CardIcon title={opt.title} />
+              <View style={[styles.cardIconContainer, { backgroundColor: '#DC143C', borderColor: '#DC143C' }]}>
+                <Image source={opt.icon} style={{ width: 25, height: 25, resizeMode: 'contain'}} />
+              </View>
               <Text style={styles.cardText}>{opt.title}</Text>
             </TouchableOpacity>
           ))}
-          {/* Add an empty card for the last row to maintain the 2-column grid layout if needed */}
           {options.length % 2 !== 0 && <View style={styles.cardPlaceholder} />}
         </View>
       </ScrollView>

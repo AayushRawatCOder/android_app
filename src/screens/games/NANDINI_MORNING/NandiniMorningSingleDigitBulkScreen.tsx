@@ -8,14 +8,21 @@ import {
   Alert,
   Modal,
   TouchableWithoutFeedback,
+  Image
+
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import {commonstyles } from './common.style'
+import backarrow from "../../../assets/icons/backarrow.png";
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
+import { NavigationProps } from '../../../types';
 import { styles } from './NandiniMorningSingleDigitBulkScreen.styles';
+
 
 const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 
-const NandiniMorningSingleDigitBulkScreen = () => {
+const NandiniMorningSingleDigitBulkScreen:React.FC<NavigationProps> = ({ navigation }) => {
   const [gameType, setGameType] = useState('OPEN');
   const [points, setPoints] = useState('');
   const [selectedDigits, setSelectedDigits] = useState<{ [key: number]: string }>({});
@@ -55,14 +62,17 @@ const NandiniMorningSingleDigitBulkScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity>
-          <Icon name="arrow-back" size={22} color="#fff" />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>NANDINI MORNING - SINGLE DIGIT BULK</Text>
-        <View style={styles.wallet}>
-          <Icon name="account-balance-wallet" size={16} color="#fff" />
-          <Text style={styles.walletText}>₹ {userBalance}</Text>
+                       <View style={commonstyles.header}>
+        <View style={commonstyles.headerLeft}>
+          <TouchableOpacity onPress={() => navigation.goBack()} style={commonstyles.headerIcon}>
+            <Image source={backarrow} style={commonstyles.illusImage} />
+          </TouchableOpacity>
+          <Text style={commonstyles.headerTitle}>NANDNI MORNING - SINGLE DI</Text>
+        </View>
+        <View style={commonstyles.balanceContainer}>
+          <Image source={WalletIcon} style={commonstyles.illusImage2} />
+          <Text style={commonstyles.balanceIcon}>₹</Text>
+          <Text style={commonstyles.balanceText}>{userBalance}</Text>
         </View>
       </View>
 

@@ -1,18 +1,14 @@
-// src/screens/HomeScreen.tsx
 import React, { useState } from 'react';
 import { Image, View } from 'react-native';
 import AppHeader from '../../../components/common/AppHeader';
 import SidebarMenuScreen from '../../profile/SidebarMenuScreen';
 import { styles } from './HomeScreen.styles';
 import { useNavigation } from '@react-navigation/native';
-import Icon from 'react-native-vector-icons/Feather';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import {
   FlatList,
   Modal,
   TouchableOpacity,
   Text,
-  Dimensions,
 } from 'react-native';
 import AnimatedSidebar from '../../profile/SidebarMenuScreen/AnimatedSidebar';
 import info from '../../../assets/icons/fi-rr-info.png';
@@ -215,8 +211,12 @@ const HomeScreen: React.FC = () => {
       >
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
-            <TouchableOpacity style={styles.modalClose} onPress={closeModal}>
-              <Image source={CloseIcon} style={styles.pillIconLeft} />
+            <TouchableOpacity
+              style={styles.modalClose}
+              onPress={closeModal}
+              activeOpacity={0.7}
+            >
+              <Image source={CloseIcon} style={styles.closeIcon} />
             </TouchableOpacity>
             <Text style={styles.modalTitle}>{selectedGame?.name}</Text>
             <Text style={styles.modalDate}>

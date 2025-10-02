@@ -74,7 +74,7 @@ const DigitOneDashboard: React.FC<NavigationProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container}>
             <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <TouchableOpacity style={styles.headerIcon}>
+          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.headerIcon}>
             <Image source={backarrow} style={styles.illusImage} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>DIGIT ONE DASHBOARD</Text>

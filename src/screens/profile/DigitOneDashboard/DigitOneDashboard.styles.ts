@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
    illusImage2: {
-    width: 25,
+    width: 15,
     height: 25,
     resizeMode: 'contain',
     marginRight:5
@@ -47,7 +47,7 @@ export const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   headerTitle: {
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: 'bold',
     color: '#FFFFFF',
     letterSpacing: 1,
@@ -60,13 +60,14 @@ export const styles = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: '#FFFFFF',
+    width:70
   },
   balanceIcon: {
     fontSize: 14,
     color: '#FFFFFF',
   },
   balanceText: {
-    fontSize: 14,
+    fontSize: 10,
     fontWeight: 'bold',
     color: '#FFFFFF',
   },

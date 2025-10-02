@@ -143,6 +143,8 @@ export const styles = StyleSheet.create({
     backgroundColor: '#D2042D',
     paddingVertical: 16,
     paddingHorizontal: 16,
+    height:80,
+    justifyContent:'flex-end'
   },
   backButton: {
     flexDirection: 'row',

@@ -154,68 +154,67 @@ export const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'right',
   },
-  pagination: {
+pagination: {
+    backgroundColor: '#1A1A2E',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#333333',
-    borderRadius: 30,
-    paddingHorizontal: 20,
+    paddingHorizontal: 16,
     paddingVertical: 12,
-    marginHorizontal: 20,
-    marginTop: 10,
-    marginBottom: 20,
+    borderRadius: 30,
+    width: '100%',
+    alignSelf: 'center',
+    marginBottom:80
   },
   paginationButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 5,
-  },
-  paginationArrow: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
-    marginHorizontal: 5,
-  },
-  paginationText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '600',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
   },
   disabledButton: {
     opacity: 0.5,
   },
+  paginationText: {
+    color: '#FFFFFF',
+    fontSize: 8,
+    fontWeight: '600',
+  },
   disabledText: {
-    color: '#999999',
+    color: '#999',
+  },
+  arrowIcon: {
+    width: 16,
+    height: 16,
+    tintColor: '#FFFFFF',
+    marginHorizontal: 4,
+  },
+  disabledArrow: {
+    tintColor: '#999',
   },
   pageNumbers: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 8,
   },
-  pageButton: {
+  pageNumber: {
     width: 32,
     height: 32,
     borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 2,
+    backgroundColor: 'transparent',
   },
-  activePageButton: {
-    backgroundColor: '#D70F2F',
+  activePageNumber: {
+    backgroundColor: '#D2042D',
   },
-  pageText: {
+  pageNumberText: {
     color: '#FFFFFF',
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: '500',
   },
-  activePageText: {
+  activePageNumberText: {
     color: '#FFFFFF',
-  },
-  ellipsis: {
-    color: '#FFFFFF',
-    fontSize: 14,
     fontWeight: '600',
-    marginHorizontal: 8,
   },
 });

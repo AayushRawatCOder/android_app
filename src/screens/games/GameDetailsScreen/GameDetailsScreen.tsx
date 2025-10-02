@@ -30,7 +30,6 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
     { id: 'jodi', name: 'Jodi Digit', minAmount: 10 },
     { id: 'single_pana', name: 'Single Pana', minAmount: 10 },
     { id: 'double_pana', name: 'Double Pana', minAmount: 10 },
-    { id: 'triple_pana', name: 'Triple Pana', minAmount: 10 },
   ];
 
   const quickAmounts = [10, 50, 100, 500, 1000];
@@ -90,7 +89,7 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Image source={backarrow} style={styles.backButtonText}/>
+          <Image source={backarrow} style={styles.backButtonIcon} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Game Details</Text>
         <View style={styles.placeholder} />
@@ -99,7 +98,9 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
       <ScrollView style={styles.content}>
         <View style={styles.gameInfoCard}>
           <View style={styles.gameHeader}>
-            <Text style={styles.gameName}>{game.name}</Text>
+            <Text style={styles.gameName} numberOfLines={2} ellipsizeMode="tail">
+              {game.name}
+            </Text>
             <View style={[styles.statusBadge, { backgroundColor: getStatusColor(game.status) }]}>
               <Text style={styles.statusText}>{game.status.toUpperCase()}</Text>
             </View>
@@ -108,7 +109,7 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
           <View style={styles.gameDetails}>
             <View style={styles.detailItem}>
               <Text style={styles.detailLabel}>Market Time:</Text>
-              <Text style={styles.detailValue}>
+              <Text style={styles.detailValue} numberOfLines={2}>
                 {game.openTime ? `Open: ${game.openTime} - Close: ${game.closeTime}` : game.time}
               </Text>
             </View>
@@ -130,7 +131,7 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
               >
                 <Text
                   style={[styles.betTypeName, selectedBetType === type.id && styles.selectedBetTypeName]}
-                  numberOfLines={1}
+                  numberOfLines={2}
                   ellipsizeMode="tail"
                 >
                   {type.name}
@@ -206,7 +207,7 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
                       modalContent.confirmAction?.();
                     }}
                   >
-                    <Text style={[styles.modalButtonText, { color: "#FFFFFF" }]}>Confirm</Text>
+                    <Text style={[styles.modalButtonText, { color: '#FFFFFF' }]}>Confirm</Text>
                   </TouchableOpacity>
                 </>
               ) : (
@@ -214,7 +215,7 @@ const GameDetailsScreen: React.FC<NavigationProps> = ({ navigation, route }) => 
                   style={[styles.modalButton, styles.modalConfirmButton]}
                   onPress={() => setModalVisible(false)}
                 >
-                  <Text style={[styles.modalButtonText, { color: "#FFFFFF" }]}>OK</Text>
+                  <Text style={[styles.modalButtonText, { color: '#FFFFFF' }]}>OK</Text>
                 </TouchableOpacity>
               )}
             </View>

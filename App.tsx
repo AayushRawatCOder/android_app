@@ -129,6 +129,8 @@ import DigitOneSingleDigitBulkScreen from './src/screens/profile/DigitOneDashboa
 import DigitOneOddEvenScreen from './src/screens/profile/DigitOneDashboard/OddEvenScreen';
 import NandiniMorningSingleDigitScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSingleDigitScreen';
 import NandiniMorningSingleDigitBulkScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSingleDigitBulkScreen';
+import PassbookScreen from './src/screens/passbook/PassbookScreen';
+
 import NandiniMorningScreenJodiScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningScreenJodiScreen';
 import NandiniMorningJodiBulkScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningJodiBulkScreen';
 import NandiniMorningSinglePanaScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSinglePanaScreen';
@@ -145,6 +147,7 @@ import NandiniMorningChoicePanaScreen from './src/screens/games/NANDINI_MORNING/
 import NandiniMorningSPDPTPTPScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSPDPTPTPScreen';
 import NandiniMorningOTCDigitScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningOTCDigitScreen';
 import NandiniMorningDigitBasedJodiScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningDigitBasedJodiScreen';
+
 
 // CORRECTED: Fix the import path for BidHistoryScreen
 
@@ -623,6 +626,10 @@ const App: React.FC = () => {
               name="DigitOneResultHistory"
               component={DigitOneResultHistory}
             />
+
+            {/* passbookScreens */}
+
+            <Stack.Screen name="PassbookScreen" component={PassbookScreen}/>
           </Stack.Navigator>
         </NavigationContainer>
       </SafeAreaProvider>
