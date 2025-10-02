@@ -1,9 +1,12 @@
 // NandiniMorningSingleDigitScreen.tsx
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, TextInput, ScrollView, Modal } from 'react-native';
+import { View, Text, TouchableOpacity, TextInput, ScrollView, Modal, Image } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './NandiniMorningSingleDigitScreen.styles';
+import {commonstyles } from './common.style'
+import backarrow from "../../../assets/icons/backarrow.png";
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
 
 const NandiniMorningSingleDigitScreen = () => {
   const route = useRoute<any>();
@@ -63,18 +66,19 @@ const NandiniMorningSingleDigitScreen = () => {
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.container}>
         {/* Header */}
-        <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-            <Text style={styles.backText}>←</Text>
+                          <View style={commonstyles.header}>
+        <View style={commonstyles.headerLeft}>
+          <TouchableOpacity onPress={() => navigation.goBack()} style={commonstyles.headerIcon}>
+            <Image source={backarrow} style={commonstyles.illusImage} />
           </TouchableOpacity>
-          <View style={styles.headerTitleContainer}>
-            <Text style={styles.headerTitle}>NANDINI MORNING - SINGLE DIGIT</Text>
-            <View style={styles.timeContainer}>
-              <Text style={styles.timeIcon}>$</Text>
-              <Text style={styles.timeText}>100</Text>
-            </View>
-          </View>
+          <Text style={commonstyles.headerTitle}>NANDNI MORNING - SINGLE DIGIT</Text>
         </View>
+        <View style={commonstyles.balanceContainer}>
+          <Image source={WalletIcon} style={commonstyles.illusImage2} />
+          <Text style={commonstyles.balanceIcon}>₹</Text>
+          <Text style={commonstyles.balanceText}>100.0</Text>
+        </View>
+      </View>
 
         {/* Game Type Selector */}
         <View style={styles.gameTypeContainer}>

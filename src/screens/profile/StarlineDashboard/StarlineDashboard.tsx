@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './StarlineDashboard.styles';
 import { NavigationProps } from '../../../types';
+import backarrow from '../../../assets/icons/backarrow.png'
+import WalletIcon from '../../../assets/icons/icon _wallet_.png';
 
 const gamesData = [
   {
@@ -49,15 +51,16 @@ const StarlineDashboard: React.FC<NavigationProps> = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container}>
       {/* HEADER */}
-      <View style={styles.header}>
+       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backIcon}>←</Text>
+          <Image source={backarrow} style={styles.backIcon}/>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>STARLINE DASHBOARD</Text>
-        <View style={styles.balanceContainer}>
-          <Text style={styles.walletIcon}>👛</Text>
-          <Text style={styles.balance}>₹100</Text>
-        </View>
+           <View style={styles.balanceContainer}>
+                  <Image source={WalletIcon} style={styles.illusImage2} />
+                  <Text style={styles.balanceIcon}>₹</Text>
+                  <Text style={styles.balanceText}>100.0</Text>
+                </View>
       </View>
 
       {/* Banner */}

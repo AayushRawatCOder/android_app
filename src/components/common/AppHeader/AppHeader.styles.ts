@@ -1,4 +1,3 @@
-
 import { StyleSheet, Platform, StatusBar } from 'react-native';
 
 const shadow = {
@@ -12,11 +11,9 @@ const shadow = {
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: '#FFFFFF',
-
     ...shadow,
     zIndex: 1000,
   },
-
   headerContent: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -41,7 +38,7 @@ export const styles = StyleSheet.create({
     marginRight: 10,
     padding: 8,
     borderRadius: 10,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#bbbcbfff',
   },
   dashboardGrid: {
     width: 24,
@@ -64,7 +61,6 @@ export const styles = StyleSheet.create({
     width: 18,
     height: 18,
     resizeMode: 'contain',
-
   },
   rightSection: {
     flexDirection: 'row',
@@ -124,7 +120,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: '#D32F2F',
     fontWeight: '700',
-    marginLeft:10
-
+    marginLeft: 10,
   },
 });

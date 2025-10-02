@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     color: '#FFFFFF',
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: '600',
   },
 balanceContainer: {
@@ -45,14 +45,14 @@ balanceContainer: {
     borderWidth: 1,
     borderColor: '#FFFFFF',
     marginLeft:20,
-    width:80
+    width:70
   },
   balanceIcon: {
     fontSize: 12,
     color: '#FFFFFF',
   },
   balanceText: {
-    fontSize: 14,
+    fontSize: 10,
     fontWeight: 'bold',
     color: '#FFFFFF',
   },

@@ -129,6 +129,7 @@ import DigitOneSingleDigitBulkScreen from './src/screens/profile/DigitOneDashboa
 import DigitOneOddEvenScreen from './src/screens/profile/DigitOneDashboard/OddEvenScreen';
 import NandiniMorningSingleDigitScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSingleDigitScreen';
 import NandiniMorningSingleDigitBulkScreen from './src/screens/games/NANDINI_MORNING/NandiniMorningSingleDigitBulkScreen';
+import PassbookScreen from './src/screens/passbook/PassbookScreen';
 
 // CORRECTED: Fix the import path for BidHistoryScreen
 

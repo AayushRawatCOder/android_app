@@ -1,37 +1,75 @@
-// StarlineTimeSlotDashboard.styles.ts
-
 export const styles = {
   container: {
     flex: 1,
-    backgroundColor: '#fff', // White background for the main screen
+    backgroundColor: '#fff',
   },
   
-  // --- Header Styles ---
   header: {
+    backgroundColor: '#D2042D',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    height: 90,
+  },
+  headerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-    backgroundColor: '#DC143C', // Red header color from the image
-    // Note: The image header is quite tall, which might be due to implicit padding/height.
   },
-  backButton: {
-    paddingRight: 15,
+  headerIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
   },
-  backText: {
-    fontSize: 24,
-    color: 'white',
-    fontWeight: 'bold',
+  illusImage: {
+    width: 20,
+    height: 20,
+    resizeMode: 'contain',
+  },
+  illusImage2: {
+    width: 15,
+    height: 25,
+    resizeMode: 'contain',
+    marginRight: 5,
+  },
+  headerIconText: {
+    fontSize: 16,
+    color: '#FFFFFF',
   },
   headerTitle: {
-    flex: 1, // Take up remaining space
     fontSize: 16,
-    fontWeight: '600',
-    color: 'white',
-    textAlign: 'left',
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    letterSpacing: 1,
+  },
+  balanceContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#FFFFFF',
+    width: 70,
+  },
+  balanceIcon: {
+    fontSize: 14,
+  },
+  balanceText: {
+    fontSize: 8,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
 
-  // --- Grid/Card Styles ---
   gridContainer: {
     padding: 10,
   },
@@ -41,43 +79,35 @@ export const styles = {
     justifyContent: 'space-between',
   },
   card: {
-    width: '48%', // Approx half the width for two columns with space
+    width: '48%',
     backgroundColor: 'white',
     borderRadius: 8,
     padding: 15,
     marginVertical: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    // Subtle shadow for the card borders as seen in the image
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
     elevation: 2,
     borderWidth: 1,
-    borderColor: '#eee', // Very light border
-    minHeight: 120, // Ensure cards are rectangular
+    borderColor: '#eee',
+    minHeight: 120,
   },
   cardPlaceholder: {
     width: '48%',
     marginVertical: 8,
-    // This makes the last card take up space but remain invisible
   },
   cardIconContainer: {
-    // Red circle for the icon background
-    backgroundColor: 'white', 
     width: 45,
     height: 45,
     borderRadius: 22.5,
     borderWidth: 2,
-    borderColor: '#DC143C', // Red border
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,
-  },
-  cardIconText: {
-    fontSize: 20,
-    color: '#DC143C', // Red icon color
+    backgroundColor: '#DC143C',
   },
   cardText: {
     fontSize: 13,

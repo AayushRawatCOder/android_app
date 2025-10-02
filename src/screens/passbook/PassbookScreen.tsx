@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   FlatList,
   StatusBar,
   Image,
+  Keyboard,
 } from 'react-native';
 import { styles } from './passbookScreen.style';
 import backIcon from '../../assets/icons/backarrow.png';
@@ -38,6 +39,20 @@ const PassbookScreen: React.FC<NavigationProps> = ({ navigation }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
+
+  useEffect(() => {
+    const showSubscription = Keyboard.addListener('keyboardDidShow', () => {
+      setKeyboardVisible(true);
+    });
+    const hideSubscription = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardVisible(false);
+    });
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
 
   const transactions: Transaction[] = [
     {
@@ -141,37 +156,30 @@ const PassbookScreen: React.FC<NavigationProps> = ({ navigation }) => {
     const totalPages = 67;
     const maxPagesToShow = 5;
     const pages = [];
-
     if (totalPages <= maxPagesToShow) {
       for (let i = 1; i <= totalPages; i++) {
         pages.push(i);
       }
       return pages;
     }
-
     const startPage = Math.max(2, currentPage - 2);
     const endPage = Math.min(totalPages - 1, currentPage + 2);
-
     pages.push(1);
     if (startPage > 2) {
       pages.push(0);
     }
-
     for (let i = startPage; i <= endPage; i++) {
       pages.push(i);
     }
-
     if (endPage < totalPages - 1) {
       pages.push(0);
     }
     pages.push(totalPages);
-
     return pages;
   };
 
   const renderTransactionItem = ({ item }: { item: Transaction }) => {
     const isSelected = selectedTransaction === item.id;
-
     return (
       <View>
         <TouchableOpacity
@@ -199,12 +207,10 @@ const PassbookScreen: React.FC<NavigationProps> = ({ navigation }) => {
             </View>
           </View>
         </TouchableOpacity>
-
         <View style={styles.transactionFooter}>
           <Text style={styles.footerText}>{item.date}</Text>
           <Text style={styles.footerText}>Previous Balance : {item.previousBalance}</Text>
         </View>
-
         {isSelected && item.bidId && (
           <View style={styles.detailsCard}>
             <Text style={styles.detailsTitle}>Transaction Details:</Text>
@@ -215,7 +221,6 @@ const PassbookScreen: React.FC<NavigationProps> = ({ navigation }) => {
             <Text style={styles.detailsText}>BID ID = {item.bidId}</Text>
           </View>
         )}
-
         <View style={styles.divider} />
       </View>
     );
@@ -254,41 +259,43 @@ const PassbookScreen: React.FC<NavigationProps> = ({ navigation }) => {
         contentContainerStyle={styles.listContainer}
         showsVerticalScrollIndicator={false}
       />
-      <View style={styles.pagination}>
-        <TouchableOpacity
-          style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
-          onPress={handlePreviousPage}
-          disabled={currentPage === 1}
-        >
-          <Image source={leftIcon} style={[styles.arrowIcon, currentPage === 1 && styles.disabledArrow]} />
-          <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>Previous</Text>
-        </TouchableOpacity>
-        <View style={styles.pageNumbers}>
-          {getPageNumbers().map((page, index) =>
-            page === 0 ? (
-              <Text key={`ellipsis-${index}`} style={styles.pageNumberText}>...</Text>
-            ) : (
-              <TouchableOpacity
-                key={page}
-                style={[styles.pageNumber, currentPage === page && styles.activePageNumber]}
-                onPress={() => handlePageClick(page)}
-              >
-                <Text style={[styles.pageNumberText, currentPage === page && styles.activePageNumberText]}>
-                  {page}
-                </Text>
-              </TouchableOpacity>
-            )
-          )}
+      {!isKeyboardVisible && (
+        <View style={styles.pagination}>
+          <TouchableOpacity
+            style={[styles.paginationButton, currentPage === 1 && styles.disabledButton]}
+            onPress={handlePreviousPage}
+            disabled={currentPage === 1}
+          >
+            <Image source={leftIcon} style={[styles.arrowIcon, currentPage === 1 && styles.disabledArrow]} />
+            <Text style={[styles.paginationText, currentPage === 1 && styles.disabledText]}>Previous</Text>
+          </TouchableOpacity>
+          <View style={styles.pageNumbers}>
+            {getPageNumbers().map((page, index) =>
+              page === 0 ? (
+                <Text key={`ellipsis-${index}`} style={styles.pageNumberText}>...</Text>
+              ) : (
+                <TouchableOpacity
+                  key={page}
+                  style={[styles.pageNumber, currentPage === page && styles.activePageNumber]}
+                  onPress={() => handlePageClick(page)}
+                >
+                  <Text style={[styles.pageNumberText, currentPage === page && styles.activePageNumberText]}>
+                    {page}
+                  </Text>
+                </TouchableOpacity>
+              )
+            )}
+          </View>
+          <TouchableOpacity
+            style={[styles.paginationButton, currentPage === 67 && styles.disabledButton]}
+            onPress={handleNextPage}
+            disabled={currentPage === 67}
+          >
+            <Text style={[styles.paginationText, currentPage === 67 && styles.disabledText]}>Next</Text>
+            <Image source={rightIcon} style={[styles.arrowIcon, currentPage === 67 && styles.disabledArrow]} />
+          </TouchableOpacity>
         </View>
-        <TouchableOpacity
-          style={[styles.paginationButton, currentPage === 67 && styles.disabledButton]}
-          onPress={handleNextPage}
-          disabled={currentPage === 67}
-        >
-          <Text style={[styles.paginationText, currentPage === 67 && styles.disabledText]}>Next</Text>
-          <Image source={rightIcon} style={[styles.arrowIcon, currentPage === 67 && styles.disabledArrow]} />
-        </TouchableOpacity>
-      </View>
+      )}
       {isSidebarOpen && (
         <SidebarMenuScreen
           navigation={navigation}

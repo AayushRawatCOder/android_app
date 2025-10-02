@@ -3,11 +3,6 @@ import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './AppHeader.styles';
 
-import appsIcon from '../../../assets/icons/firrapps.png';
-import WalletIcon from '../../../assets/icons/icon _wallet_.png';
-import BellIcon from '../../../assets/icons/icon _bell_.png';
-import LogoImage from '../../../assets/images/Logo.png';
-
 type Props = {
   balance?: number;
   navigation?: any;
@@ -30,39 +25,32 @@ const AppHeader: React.FC<Props> = ({
         <View style={styles.leftSection}>
           {showMenuButton ? (
             <TouchableOpacity style={styles.menuButton} onPress={onMenuPress}>
-              <Image source={appsIcon} style={styles.illusImage} />
+              <Image source={require('../../../assets/icons/firrapps.png')} style={styles.illusImage} />
             </TouchableOpacity>
           ) : (
             <TouchableOpacity style={styles.dashboardButton} onPress={handleProfilePress}>
               <View style={styles.dashboardGrid}>
                 <View style={[styles.gridSquare, { backgroundColor: '#D32F2F' }]} />
-
                 <View style={[styles.gridSquare, { backgroundColor: '#6E6E78' }]} />
                 <View style={[styles.gridSquare, { backgroundColor: '#6E6E78' }]} />
-
                 <View style={[styles.gridSquare, { backgroundColor: '#D32F2F' }]} />
               </View>
             </TouchableOpacity>
           )}
-
-          <Image source={LogoImage} style={styles.logoImage} resizeMode="contain" />
-
+          <Image source={require('../../../assets/images/Logo.png')} style={styles.logoImage} resizeMode="contain" />
         </View>
-
         <View style={styles.rightSection}>
           <View style={styles.balanceContainer}>
             <View style={styles.walletIconContainer}>
-              <Image source={WalletIcon} style={styles.illusImage} />
+              <Image source={require('../../../assets/icons/icon _wallet_.png')} style={styles.illusImage} />
             </View>
             <Text style={styles.balanceText}>₹{balance}</Text>
           </View>
-
           <TouchableOpacity style={styles.notificationButton} onPress={handleNotificationPress}>
-            <Image source={BellIcon} style={styles.illusImage} />
+            <Image source={require('../../../assets/icons/icon _bell_.png')} style={styles.illusImage} />
           </TouchableOpacity>
         </View>
       </View>
-
       <View style={styles.taglineWrap}>
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.taglineText}>
           Sana777 ” India’s Trusted Matka Platform Trusted by Mil
